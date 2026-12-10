@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "eu.baddieblue.app",
+        "sha256_cert_fingerprints": ["47:A8:A8:28:A9:2E:4D:32:AA:B0:FB:12:FD:A1:16:58:23:5A:B2:85:E8:44:94:B4:3F:F5:B7:25:65:CF:3B:BB"]
+      }
+    }]
