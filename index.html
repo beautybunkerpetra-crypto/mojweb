@@ -1,1 +1,245 @@
-<h1>Funguje to</h1>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baddie Blue – határhúzás szeretettel: játék, regény, képregény</title>
+<meta name="description" content="Tanulj meg kedvesen, de határozottan nemet mondani a családban, az anyósnak, az ünnepeken. Ingyenes képregény-játék, regény és képregény a határhúzásról.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&family=Playfair+Display:ital,wght@1,500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* VOICE  occasion: a warm storybook landing page, playful but gentle
+   IDEA   the game's own winter town: the site is the game box, opened
+   PICTURE the painted snowy town with the heroine, the mother-in-law and Pamacs
+   COLOUR game blue #1f4fd8 ground, white storybook panels, sunny yellow #ffd23f buttons
+   TYPE   Baloo 2 headings + Nunito text, Playfair italic for storybook lines
+   LAYOUT laptop: title over a full-width town scene; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#1f4fd8,#0e2470);--bg2:light-dark(#3a6cf5,#183a9e);--ink:#14151f;--panel:light-dark(#ffffff,#f4f6ff);--mute:#4d536e;--sun:#ffd23f;--rose:#d65b86;--mint:#2a9d8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(circle at 20% 0,var(--bg2),var(--bg) 55%) fixed,var(--bg);color:#fff;font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,72px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.18)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-height:64px}
+.logo{font:800 26px/1 "Baloo 2",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--sun)}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;margin-left:auto;font-weight:700;font-size:15px}
+.links a{text-decoration:none;opacity:.9;padding:10px 2px}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:999px;font:800 18px/1.1 "Baloo 2",sans-serif;text-decoration:none;color:var(--ink);background:#fff;border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(8,18,80,.28);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.ch:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.main{background:linear-gradient(180deg,#ffe57a,#ffcf3a);border-color:rgba(160,110,0,.35)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75);box-shadow:none}
+.hero{padding-top:clamp(28px,4vw,52px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-bottom:26px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:34em;opacity:.95;margin-top:14px}
+.story{font:italic 500 clamp(20px,2.4vw,26px)/1.35 "Playfair Display",Georgia,serif;color:#fff7d6}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.scene{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:2/1;box-shadow:0 18px 40px rgba(8,18,80,.4);border:1px solid rgba(255,255,255,.6);background:#26346f}
+.scene>.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig{position:absolute;bottom:0;height:62%;width:auto;max-width:none;filter:drop-shadow(0 8px 10px rgba(10,10,40,.45))}
+.f-hero{right:4%;transform:scaleX(-1)}
+.f-mil{left:5%}
+.dog{position:absolute;bottom:4%;left:27%;width:clamp(70px,12%,140px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--ink),0 8px 16px rgba(10,10,40,.4);animation:bob 2.2s ease-in-out infinite}
+.bub{position:absolute;max-width:min(42%,360px);background:linear-gradient(#fffdf6,#fff1c9);color:var(--ink);border:2px solid #8a6a12;border-radius:20px;padding:12px 16px 12px;font-weight:700;font-size:clamp(14px,1.5vw,18px);line-height:1.35;box-shadow:0 8px 18px rgba(10,10,40,.3)}
+.bub b{position:absolute;top:-13px;left:14px;background:#9a72c9;color:#fff;border-radius:999px;padding:1px 10px;font:800 13px/1.6 "Baloo 2",sans-serif}
+.bub.b1{left:4%;top:7%}
+.bub.b2{right:4%;top:24%;background:#fff;border-color:#8a8fb0;border-radius:999px;font-style:italic;color:#4a4f72}
+.bub.b2 b{background:#8a8fb0;right:18px;left:auto}
+.snow i{position:absolute;top:-16px;color:#fff;font-style:normal;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px) rotate(220deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.snow,.dog{animation:none}.snow i{display:none}.btn{transition:none}}
+.panel{background:var(--panel);color:var(--ink);border-radius:24px;border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 30px rgba(8,18,80,.28)}
+.pad{padding:clamp(20px,3vw,32px)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.sec-h p{max-width:36em;opacity:.92}
+.game{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.demo{overflow:hidden;display:flex;flex-direction:column}
+.demo .scene{border-radius:0;border:0;box-shadow:none;aspect-ratio:16/10}
+.demo .fig{height:70%}
+.demo .bub.b1{max-width:60%}
+.q{font:800 22px/1.2 "Baloo 2",sans-serif;margin-bottom:10px}
+.chs{display:flex;flex-direction:column;gap:10px}
+.ch{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:16px;border:1.5px solid #cfd6ef;background:#f6f8ff;font:700 16px/1.35 "Nunito",sans-serif;color:var(--ink);cursor:pointer}
+.ch:hover{border-color:var(--bg)}
+.ch .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:#fff;font:800 15px/1 "Baloo 2",sans-serif}
+.ch em{display:block;font-style:normal;font-weight:600;color:var(--mute);font-size:14px}
+.ch[aria-pressed=true]{border-color:var(--bg);background:#e7eeff}
+.ans{margin-top:12px;min-height:84px;border-radius:16px;padding:12px 14px;background:linear-gradient(#f3fffa,#d6f7e9);color:#0d3b2c;display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.ans img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:#c9f5e2}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat{padding:18px 18px 16px}
+.feat h3{font-size:20px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.feat p{font-size:15.5px;color:var(--mute)}
+.ico{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.act{padding:16px;text-align:left;position:relative}
+.act .d{display:inline-block;background:var(--sun);color:var(--ink);font:800 14px/1.7 "Baloo 2",sans-serif;border-radius:999px;padding:0 10px;white-space:nowrap}
+.act h3{margin:10px 0 4px;font-size:20px}
+.act p{font-size:14.5px;color:var(--mute)}
+.count{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-weight:700}
+.count strong{font:800 clamp(30px,4vw,42px)/1 "Baloo 2",sans-serif;color:var(--sun)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.cover{width:118px;aspect-ratio:2/3;border-radius:8px 14px 14px 8px;background:linear-gradient(160deg,#2b56e0,#122a8a);color:#fff;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 10px 18px rgba(8,18,80,.35);font:800 15px/1.1 "Baloo 2",sans-serif}
+.cover.c2{background:linear-gradient(160deg,#fff,#dfe7ff);color:#1f3aa8;border:2px solid #1f3aa8}
+.cover small{font:700 11px/1.2 "Nunito",sans-serif;opacity:.85}
+.tag{display:inline-block;background:#ffe1ea;color:#9a3a5e;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-bottom:6px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who .panel{padding:20px}
+.who p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.news{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials span{background:#eef3ff;border-radius:999px;padding:8px 16px;font-weight:800;color:#1f3aa8}
+.prob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prob .panel{padding:20px}
+.prob .ico{width:44px;height:44px;font-size:22px;margin-bottom:10px}
+.prob p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.calm{margin-top:20px;font-size:clamp(18px,2vw,21px);font-weight:700}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tr .panel{padding:22px}
+.tr .lab{display:inline-block;border-radius:999px;padding:2px 12px;font:800 14px/1.6 "Baloo 2",sans-serif;margin-bottom:8px}
+.tr p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.steps .panel{padding:20px}
+.steps .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font:800 20px/1 "Baloo 2",sans-serif;margin-bottom:10px}
+.steps p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.guide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.guide img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top;background:#e7eeff;border:3px solid #fff;box-shadow:0 0 0 2px var(--bg)}
+.guide p{color:var(--mute);margin-top:8px}
+.final{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.final p{max-width:34em;opacity:.95}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--panel);color:var(--ink);border-radius:18px;padding:14px 18px;border:1px solid rgba(255,255,255,.7)}
+.faq summary{font:800 18px/1.3 "Baloo 2",sans-serif;cursor:pointer;min-height:28px}
+.faq details p{color:var(--mute);margin-top:8px;font-size:15.5px}
+.note{font-size:15px;opacity:.85;margin-top:8px}
+footer{padding-block:40px 56px;border-top:1px solid rgba(255,255,255,.2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer small{opacity:.8;font-size:14px}
+@media(max-width:900px){.game,.news{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.who,.prob,.tr,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:4/3}.scene .bgi{object-position:30% 50%}.fig{height:52%}.bub{max-width:62%;font-size:14px}.bub.b2{right:auto;left:4%;top:53%;bottom:auto;max-width:52%;border-radius:18px}.feats,.duo{grid-template-columns:minmax(0,1fr)}.acts{grid-template-columns:minmax(0,1fr)}.links{display:none}.book{grid-template-columns:minmax(0,1fr)}.cover{width:100px}.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cols3 .panel{padding:22px}
+.cols3 p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.cols3 .ico{width:44px;height:44px;font-size:22px;margin-bottom:10px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.prose{max-width:46em}
+.prose p{margin-top:12px;opacity:.95}
+.prod .panel{display:flex;flex-direction:column;gap:8px}
+.prod .cover{margin-bottom:6px}
+.prod a.more{margin-top:auto;font-weight:800;color:#1f3aa8;text-decoration:none;padding:8px 0}
+.prod a.more:hover{text-decoration:underline}
+.lead2{font-size:clamp(18px,2vw,21px);opacity:.95;max-width:38em}
+.risk{max-width:44em}
+.fcol{display:flex;flex-direction:column;gap:4px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.about img.pic{width:100%;max-width:220px;border-radius:28px;border:4px solid #fff;box-shadow:0 18px 40px rgba(8,18,80,.4);background:#fff;justify-self:center}
+.pillars{display:grid;gap:12px;margin-top:16px}
+.pillars div{display:flex;gap:12px;align-items:flex-start}
+.pillars b.n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font:800 17px/1 "Baloo 2",sans-serif}
+.txt p{color:var(--mute);margin-top:10px}
+.txt h2{color:var(--ink)}
+@media(max-width:900px){.cols3,.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><nav><div class="wrap">
+ <a class="logo" href="/">Baddie <span>Blue</span> 💙</a>
+ <div class="links"><a href="/" aria-current="page">Főoldal</a><a href="/karacsony/">Karácsonyi túlélés</a><a href="#termekek">Játék és könyv</a><a href="/rolam/">Rólam</a></div>
+</div></nav>
+<header class="hero band" id="top"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Határt húzni szeretettel is lehet</h1>
+   <p class="lead">Baddie Blue: képregény-játék, regény és képregény arról, hogyan mondj nemet kedvesen, de határozottan. A játék ingyen kipróbálható a telefonodon, hogy a következő családi ünnepen nyugodt, magabiztos önmagad lehess.</p>
+  </div>
+  <div>
+   <p class="story">„Nem te vagy a rossz. Csak megtanulod megvédeni azt, ami fontos.” 💙</p>
+   <div class="cta"><a class="btn main" href="/karacsony/">Kipróbálom a játékot ✨</a><a class="btn ghost" href="#termekek">Mit találok itt?</a></div>
+   <p class="note">Ingyenes · regisztráció nélkül · telefonon is játszható</p>
+  </div>
+ </div>
+ <div class="scene">
+  <img class="bgi" src="/img/bg_town_tel.webp" alt="Téli kisváros festett képe: házak, havas utcák, karácsonyi fények">
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <img class="dog" src="/img/kutya_1.webp" alt="Pamacs, a kutya">
+  <img class="fig f-hero" src="/img/hero_f1_1.webp" alt="A főhős boldogan nevet">
+  <div class="bub b1"><b>Te</b>Köszönöm, ez most nekem nem fér bele. De vasárnap szívesen átmegyünk! 💙</div>
+  <div class="bub b2"><b>magadban</b>Kedves voltam. És kimondtam.</div>
+ </div>
+</div></header>
+
+<section class="band"><div class="wrap risk">
+ <h2>Ha nem változik semmi…</h2>
+ <p class="lead2" style="margin-top:12px">…a következő ünnep is ugyanúgy telik: lenyelt mondatok, gyomorgörcs, és utána napokig rágódás azon, mit kellett volna mondani. Pedig a határhúzás nem veszekedés, hanem tanulható, mint bármi más.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="sec-h"><h2>Mitől más a Baddie Blue?</h2></div>
+ <div class="cols3">
+  <div class="panel"><span class="ico" style="background:#fff1b8">🎮</span><h3>Gyakorolsz, nem csak olvasol</h3><p>A játékban biztonságban kipróbálhatod, mit mondanál, mielőtt élesben is kimondod.</p></div>
+  <div class="panel"><span class="ico" style="background:#ffe1ea">😂</span><h3>Nevetsz, nem kioktatnak</h3><p>Humorral könnyebb: Pamacs, a kutya és az álomválaszok kiengedik a feszültséget.</p></div>
+  <div class="panel"><span class="ico" style="background:#d6f7e9">🕊️</span><h3>Szelíden, bibliai alapokon</h3><p>Minden jelenetben egy ige és egy szelíd útmutatás: a határ és a szeretet megfér egymás mellett.</p></div>
+ </div>
+ <div class="cta" style="justify-content:center;margin-top:22px"><a class="btn main" href="/karacsony/">Kipróbálom ingyen ✨</a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="panel pad guide">
+  <img src="/img/mentor_1.webp" alt="A mentor, a játék kísérője">
+  <div><h2 style="color:var(--ink)">Ki kísér az úton?</h2>
+  <p>Mgr. Varga Petra vagyok, felnőttképzési szakember (andragógus). Hiszek abban, hogy a határhúzás nem születési adottság, hanem tanulható. Ezért készítettem egy játékot, amelyben ítélkezés nélkül, nevetve gyakorolhatsz.</p>
+  <p><a href="/rolam/" style="color:#1f3aa8;font-weight:800">Bővebben rólam →</a></p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="sec-h"><h2>Így indulj el</h2></div>
+ <div class="steps" style="margin-top:0">
+  <div class="panel"><span class="n">1</span><h3>Próbáld ki a játékot</h3><p>Ingyen, regisztráció nélkül, a telefonodon.</p></div>
+  <div class="panel"><span class="n">2</span><h3>Gyűjtsd a határ-mondataidat</h3><p>Minden jelenet után kapsz egy mondatot, amit magaddal vihetsz.</p></div>
+  <div class="panel"><span class="n">3</span><h3>Mondd ki élesben is</h3><p>A családi asztalnál már tudni fogod, mit mondj. Kedvesen és határozottan.</p></div>
+ </div>
+ <div class="cta" style="justify-content:center;margin-top:22px"><a class="btn main" href="/karacsony/">Kezdem ✨</a></div>
+</div></section>
+
+<section class="band"><div class="wrap prose">
+ <h2>Határhúzás a családban: anyós, szülők, ünnepek</h2>
+ <p>Sokan szeretik a családjukat, mégis nehéz nemet mondaniuk az anyósnak, a szülőknek vagy a rokonoknak. Ha a családban mindig te alkalmazkodsz, ha bűntudatod van, valahányszor a saját igényeidről beszélsz, vagy ha az ünnepek inkább feszültséget hoznak, mint örömet, nem vagy egyedül.</p>
+ <p>A Baddie Blue abban segít, hogy felismerd a bűntudatkeltést, a csapdakérdéseket és a „csak vicc volt” típusú beszólásokat, és megtanuld, hogyan válaszolj rájuk nyugodtan. Nem kiabálva és nem lenyelve, hanem kedvesen, de határozottan. A játékban mindezt biztonságban gyakorolhatod, a regényben és a képregényben pedig végigkövetheted egy hősnő útját.</p>
+</div></section>
+
+<section class="band" id="termekek"><div class="wrap">
+ <div class="sec-h"><h2>Játék, regény, képregény</h2><p>Ugyanaz az üzenet, három formában: játszd, olvasd vagy nézd.</p></div>
+ <div class="cols3 prod">
+  <div class="panel"><div class="cover">Baddie Blue városa<small>játék</small></div><span class="tag" style="background:#d6f7e9;color:#0d3b2c">Ingyenes</span><h3>Karácsonyi túlélés</h3><p>Öt felvonás, december 20–24. Gyakorold, hogyan mondj nemet az anyósnak, bűntudat nélkül.</p><a class="more" href="/karacsony/">Bővebben →</a></div>
+  <div class="panel"><div class="cover">Senki sem jön megmenteni<small>regény</small></div><span class="tag">Hamarosan</span><h3>A regény</h3><p>Egy lány története, aki otthon mindig a „rossz” volt, és egyszer kilép a régi szerepből.</p><a class="more" href="/linkek/">Szólj, ha megjelenik →</a></div>
+  <div class="panel"><div class="cover c2">Senki sem jön megmenteni<small>képregény</small></div><span class="tag">Hamarosan</span><h3>A képregény</h3><p>Kék tintás, kézzel rajzolt stílusban, fejezetről fejezetre.</p><a class="more" href="/linkek/">Kövess, hogy lásd →</a></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap center">
+ <h2>Idén legyen más az ünnep</h2>
+ <a class="btn main" href="/karacsony/">Kipróbálom a játékot ✨</a>
+ <p class="note">Ingyenes · regisztráció nélkül · telefonon is játszható</p>
+</div></section>
+<footer><div class="wrap">
+ <div><p class="story" style="font-size:20px">Kedvesen. Határozottan. Szabadon. 💙</p><small>© 2026 Baddie Blue · Mgr. Varga Petra</small></div>
+ <div class="fcol"><small><b>Oldalak</b></small><small><a href="/">Főoldal</a> · <a href="/karacsony/">Karácsonyi túlélés</a> · <a href="/rolam/">Rólam</a> · <a href="/linkek/">Linkek</a></small></div>
+ <small style="max-width:26em">A játék és a könyv nem helyettesíti a terápiát. Ha nagy a baj: 116 123 (HU, ingyenes), 0800 800 566 (SK), veszélyben 112.</small>
+</div><div class="wrap" style="display:block"><small style="opacity:.8">Beauty Bunker s. r. o. · Biskupická 4, 986 01 Fiľakovo, Slovensko · IČO: 54847419 · <a href="mailto:beautybunkerpetra@gmail.com">beautybunkerpetra@gmail.com</a> · <a href="/privacy/">Adatvédelem / Ochrana súkromia / Privacy</a></small></div></footer><script>{const s=document.getElementById('snow');if(s)s.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*4.7+2)%100}%;font-size:${10+(i%4)*4}px;animation-duration:${8+(i%6)}s;animation-delay:-${(i*1.3)%9}s">❄</i>`).join('')}</script></body></html>
