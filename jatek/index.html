@@ -220,7 +220,7 @@ body.f-lagy .over .bub,body.f-meses .over .bub{font-size:15px;line-height:1.3}
 <div class="app">
   <header>
     <div class="brand">Baddie Blue: Határok városa<small>Karácsonyi túlélés</small></div>
-    <div class="top"><span class="gem" aria-label="Zafírok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4f8dff" stroke="#fff" stroke-width="1.6"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/></svg><span id="gems">0</span></span><button class="ib" id="snd" aria-label="Zene kikapcsolása">🔊</button><button class="ib" id="home" aria-label="Térkép">Térkép</button></div>
+    <div class="top"><span class="gem" aria-label="Zafírok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4f8dff" stroke="#fff" stroke-width="1.6"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/></svg><span id="gems">0</span></span><button class="ib" id="snd" aria-label="Zene bekapcsolása">🔇</button><button class="ib" id="home" aria-label="Térkép">Térkép</button></div>
   </header>
   <main id="stage" aria-live="polite"></main>
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
@@ -566,7 +566,7 @@ function vMentor(){
  <div class="panel pad" style="font-size:14px"><p><b>Minta-szövegek:</b> a végleges kb. 20 kérdést és választ a szerző írja.</p><p>A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat: <b>116 123</b> (ingyenes).</p></div>`}
 /* ================= KARÁCSONYI TÚLÉLÉS (mini-teszt) ================= */
 const XDEF={font:"lagy",fam:"hazas",kids:"nincs",hero:null,pt:null,name:"",pname:"",age:"30-as",lvl:1,deco:[],cards:[],ends:[],acts:{},path:null};
-st.x=Object.assign({},XDEF,st.x||{});st.x.font="lagy";
+st.x=Object.assign({},XDEF,st.x||{});
 const HEROES={f:["f1","f2","f3","f4","f5","f6"],m:["m1","m2","m3","m4","m5","m6"]};
 const EX={calm:0,happy:1,shock:2,angry:3,sad:4,worried:5};
 const xg=()=>st.x.hero&&st.x.hero[0]==="m"?"m":"f";
@@ -1227,11 +1227,11 @@ function vXSetup(){
  const mode=xpick?.mode||(st.x.kmode?"kid":"adult");
  const mtog=`<div class="panel pad fade">${xseg("Mód","xmode",[["adult","Felnőtt"],["kid","Gyerek (8–12 év)"]],mode)}</div>`;
  if(mode==="kid")return `<div class="panel fade xhead"><img src="img/bg_k_osztaly.webp" alt=""><div><h2 class="h2">🎒 Gyerek mód</h2><p>Otthon és a suliban: hogyan állj ki magadért, kedvesen, de bátran.</p></div></div>`+mtog+vKSetup();
- return `<div class="panel fade xhead"><img src="img/bg_town_tel.webp" alt=""><div><h2 class="h2">🎄 Karácsonyi túlélés</h2><p>5 felvonás, dec. 20-tól 24-ig, naponta egy. Te döntöd el, hogyan folytatódik.</p></div></div>
+ return `<div class="panel fade xhead"><img src="img/bg_town_tel.webp" alt=""><div><h2 class="h2">🎄 Karácsonyi túlélés</h2><p>5 felvonás, a történet dec. 20-tól 24-ig tart. Te döntöd el, hogyan folytatódik.</p></div></div>
  ${mtog}<div class="panel pad fade"><p class="lab">Ki vagy te?</p><div class="seg">${[["f","Nő"],["m","Férfi"]].map(([v,t])=>`<button data-xg="${v}" aria-pressed="${g===v}">${t}</button>`).join("")}</div>
  <div class="xgrid">${HEROES[g].map(k=>face(k,me===k,`data-xhero="${k}"`)).join("")}</div>
  <div><p class="lab">A neved</p><input type="text" id="xnm" maxlength="16" placeholder="${g==="f"?"Például: Lili":"Például: Máté"}" value="${esc(xpick?.name??st.x.name)}"></div>
- ${xseg("Családi állapot","xfam",[["hazas",g==="f"?"Férjnél vagyok":"Nős vagyok"],["szingli","Szingli vagyok"],["elvalt","Elvált vagyok"]],fam)}
+ ${xseg("Családi állapot","xfam",[["hazas",g==="f"?"Férjnél vagyok":"Nős vagyok"],["szingli","Szingli vagyok (hamarosan)"],["elvalt","Elvált vagyok (hamarosan)"]],fam)}
  ${xseg("Gyerekek","xkids",[["nincs","Nincs gyerekem"],["terhes",g==="f"?"Várandós vagyok":"Babát várunk"],["egy","1 gyerekem van"],["egyterhes",g==="f"?"1 gyerek + várandós":"1 gyerek + babát várunk"],["tobb","2 vagy több gyerek"]],kids)}
  ${fam==="szingli"?"":`<p class="lab">${pl}</p><div class="xgrid">${opts.map(k=>face(k,(xpick?.pt||st.x.pt)===k,`data-xpt="${k}"`)).join("")}</div>
  <div><p class="lab">${pl} neve</p><input type="text" id="xpn" maxlength="16" placeholder="${g==="f"?"Bence":"Réka"}" value="${esc(xpick?.pname??st.x.pname)}"></div>`}
@@ -1260,7 +1260,7 @@ function vXMap(){
  let fx="";for(let i=0;i<90;i++)fx+=`<circle class="fall" cx="${(R()*W).toFixed(0)}" cy="0" r="${(1.5+R()*2.5).toFixed(1)}" fill="#fff" stroke="#9fb0e0" stroke-width=".6" style="animation-duration:${(6+R()*7).toFixed(1)}s;animation-delay:-${(R()*12).toFixed(1)}s"/>`;
  const svg=`<svg viewBox="0 0 ${W} ${HH}" class="townsvg" role="group" aria-label="A téli városka"><image href="img/bg_town_tel.webp" x="0" y="0" width="${W}" height="${HH}" preserveAspectRatio="xMidYMid slice"/>${hot}<g role="button" tabindex="0" class="mapnode bld" data-xgod="1" aria-label="A galamb"><g class="bob"><g transform="translate(1238 608) scale(1.05)" class="flap">${DOVEP(K)}</g></g></g>${fx}</svg>`;
  const acts=XACTS.map(a=>{const done=st.x.acts[a.n],open=xopenAct(a.n);
-  return `<button class="node" ${open?`data-xact="${a.n}"`:`data-soon="${a.t} · ${a.d}"`}><span class="dot" style="${done?"background:#7fe0b5":open?"":"background:#d6dbec"}">${done?"✓":open?a.n:"🔒"}</span><span><b>${a.n}. felvonás · ${a.t}</b><br><small>${a.d}${done?(a.n===1?" · kész: "+esc(XPATH[st.x.path]||""):" · kész ✓"):open?" · játszható":" · ekkor nyílik (előbb az előzőt)"}</small></span></button>`}).join("");
+  return `<button class="node" ${open?`data-xact="${a.n}"`:`data-soon="${a.t} · ${a.d}"`}><span class="dot" style="${done?"background:#7fe0b5":open?"":"background:#d6dbec"}">${done?"✓":open?a.n:"🔒"}</span><span><b>${a.n}. felvonás · ${a.t}</b><br><small>${a.d}${done?(a.n===1?" · kész: "+esc(XPATH[st.x.path]||""):" · kész ✓"):open?" · játszható":" · előbb az előzőt játszd végig"}</small></span></button>`}).join("");
  return `<div class="panel fade" style="display:flex;align-items:center;gap:10px;padding:10px"><img class="xav" src="${fimg("you","happy")}" alt=""><div style="flex:1"><h2 class="h2" style="font-size:20px;line-height:1.15">Boldog karácsonyt, ${esc(st.x.name)}!</h2><p style="margin:0;font-size:14px">Karácsonyi visszaszámlálás</p></div><button class="btn" id="xedit">Szereplők</button></div>
  <div class="panel fade mapwrap townwrap" id="town">${svg}</div>
  <p class="small" style="text-align:center">← Húzd oldalra a városkát · koppints Anyósék házára →</p>
@@ -1269,7 +1269,7 @@ function vXMap(){
  <button class="btn main" id="xprac" style="align-self:center">🎯 Gyakorló: minden jelenet külön</button>
  <div class="panel pad fade"><h2 class="h2" style="font-size:20px">Befejezéseim · ${st.x.ends.length}/6</h2><div class="xalb">${XENDS.map(([k,t])=>`<div class="${st.x.ends.includes(k)?"on":""}">${st.x.ends.includes(k)?"🏆 "+(k==="apos"?"Az após szövetsége":t):"❔ ???"}</div>`).join("")}</div>
  <h2 class="h2" style="font-size:20px;margin-top:8px">Kártyáid · ${st.x.cards.length}</h2>${st.x.cards.length?st.x.cards.map(c=>`<details><summary>🃏 ${XCARDS[c].t}</summary><p>${XCARDS[c].d}</p><div class="take"><b>Határ-mondat</b><q>${XCARDS[c].s}</q></div></details>`).join(""):`<p style="font-size:14px">Még nincs kártyád. Játszd végig az 1. felvonást!</p>`}</div>
- <button class="btn" id="xclassic" style="align-self:center">Klasszikus mód: az anyós konyhája</button>`}
+`}
 const XDOGIMG=true;const xnode=()=>XS[xr.act||1][xr.id];const fv=v=>typeof v==="function"?v(xr):v;const xopenAct=n=>n===1||!!st.x.acts[n-1];const xnextAct=()=>{for(let n=1;n<=5;n++)if(!st.x.acts[n])return xopenAct(n)?n:1;return 5};
 function xIcons(n,tl){
  const d=(tl*2.4+.4).toFixed(1),b=[];
@@ -1305,7 +1305,7 @@ function vXStory(){
  if(n.card)h+=`<div class="pad seq xcard" style="animation-delay:${del}s"><b>🃏 Új kártya: ${XCARDS[n.card].t}</b><span>${XCARDS[n.card].d}</span></div>`;
  if(n.dream)return h+`<div class="pad seq" style="animation-delay:${((talk.length+1)*2.4+.4).toFixed(1)}s"><button class="btn main" id="xreal">Vissza a valóságba</button></div></div>`;
  if(n.end&&xkact())return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><button class="btn main" id="xkfin">Kész!</button></div></div>`;
- if(n.end)return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s">${n.fin?`<p><b>Boldog karácsonyt! 🎄</b> Ez volt a történet vége. A Befejezéseim között megnézheted, melyik befejezést érted el.</p><button class="btn main" id="xfin">A történet vége</button>`:`<p><b>Folytatás holnap…</b> 🕊️ A ${xr.act+1}. felvonás (${XACTS[xr.act].t}) ${XACTS[xr.act].d.slice(0,-1)}-én nyílik.</p><button class="btn main" id="xfin">Felvonás vége</button>`}</div></div>`;
+ if(n.end)return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s">${n.fin?`<p><b>Boldog karácsonyt! 🎄</b> Ez volt a történet vége. A Befejezéseim között megnézheted, melyik befejezést érted el.</p><button class="btn main" id="xfin">A történet vége</button>`:`<p><b>Szép munka!</b> 🕊️ A ${xr.act+1}. felvonás (${XACTS[xr.act].t}) már vár rád.</p><button class="btn main" id="xfin">Felvonás vége</button>`}</div></div>`;
  if(n.next)return h+`<div class="pad seq" style="animation-delay:${del}s"><button class="btn main" id="xnext" data-n="${fv(n.next)}">Tovább →</button></div></div>`;
  if(xr.practice!=null&&xr.pick!=null&&!n.dream)return h+`</div><div class="panel fade">${vXPick(n)}</div>`;
  const gd=fv(n.god),god=!gd?"":xr.god===xr.id?`<div class="bub godb fade" style="max-width:100%"><b>${DOVE} A Szentlélek súgja</b><i>„${esc(gd.v)}”</i> <small>(${esc(gd.ref)})</small><br>${esc(gd.tip)}</div>`:`<button class="btn dovebtn" id="xgod">${DOVE} Mit súg neked Isten?</button>`;
@@ -1394,7 +1394,7 @@ body.intro header,body.intro .app>.small{display:none}
 .bbi>*{position:relative;z-index:2}.bbi .xsnowf{position:absolute;inset:0;z-index:3;pointer-events:none}
 .bbt{text-align:center;color:#fff;text-shadow:0 3px 0 #1d2350,0 0 18px rgba(79,141,255,.9);animation:bbin 1.4s ease-out both}
 .bbt b{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:46px;line-height:1;color:#9cc2ff;letter-spacing:.5px}
-.bbt span{display:block;font-family:"Playfair Display",Georgia,serif;font-size:30px;letter-spacing:6px;text-transform:uppercase}
+.bbt span{display:block;font-family:"Playfair Display",Georgia,serif;font-size:24px;letter-spacing:2px;text-transform:uppercase}
 .bbh{display:flex;align-items:flex-end;justify-content:center;gap:0;margin-top:auto;animation:bbin 1.4s .5s ease-out both}
 .bbh img{height:190px;width:auto;margin:0 -14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}.bbh img.d{height:80px}
 .bbl{display:flex;flex-direction:column;gap:9px;width:100%;max-width:280px;margin-top:12px;animation:bbin 1.4s 1s ease-out both}
@@ -1491,7 +1491,7 @@ const MUS=(()=>{
   csengo:{e:.2,o:0,bar:8,m:[[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[76,2],[74,2],[74,2],[76,2],[74,4],[79,4],[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[79,2],[79,2],[77,2],[74,2],[72,8]],b:[48,48,48,48,41,48,43,43,48,48,48,48,41,48,43,48]}
  };
  let ctx=null,out=null,cur=null,want=null,i=0,bi=0,tn=0,tb=0,timer=null;
- const on=()=>st.snd!==false;
+ const on=()=>st.snd===true;
  const hz=m=>440*Math.pow(2,(m-69)/12);
  function bell(m,t,d){const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d+.7);g.connect(out);
   [[1,"sine",1],[2,"sine",.18],[1,"triangle",.25]].forEach(([k,ty,v])=>{const o=ctx.createOscillator(),gg=ctx.createGain();o.type=ty;o.frequency.value=hz(m)*k;gg.gain.value=v;o.connect(gg);gg.connect(g);o.start(t);o.stop(t+d+.8)})}
@@ -1519,9 +1519,9 @@ const LANGS=[["en","🇬🇧","English"],["sk","🇸🇰","Slovenčina"],["hu","
 var XNEXT;
 function vIntro(){const h=st.x.hero||"f1",ph=(st.x.pt||"m1");
  return `<div class="bbi fade"><img class="bg" src="img/bg_town.webp" alt=""><div class="xsnowf">${"❄".repeat(16).split("").map((c,i)=>`<i style="left:${(i*6.3+2)%100}%;animation-delay:-${(i*0.8)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div>
- <div class="bbt"><b>Baddie Blue</b><span>Town</span></div>
+ <div class="bbt"><b>Baddie Blue</b><span>Határok városa</span></div>
  <div class="bbh"><img src="img/x/hero_f1_1.webp" alt=""><img src="img/x/hero_m1_1.webp" alt=""></div>
- <div class="bbl">${LANGS.map(([k,f,n])=>`<button data-lang="${k}" class="${st.lang===k?"on":""}"><span>${f}</span>${n}</button>`).join("")}<small>Choose your language · Vyber si jazyk · Válassz nyelvet</small></div></div>`}
+ <div class="bbl"><button data-lang="hu" class="on">▶ Kezdjük!</button></div></div>`}
 function render(){
  stage.classList.remove("fast");
  document.getElementById("gems").textContent=st.gems;
