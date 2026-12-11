@@ -219,6 +219,13 @@ body.f-lagy .over .bub,body.f-meses .over .bub{font-size:15px;line-height:1.3}
 .xsc .xbar .xicons{margin:0;padding:0;gap:6px}
 .xsc .xic{width:40px;height:40px;animation:none}.xsc .xic img{width:36px;height:36px}.xsc .xic svg{width:26px;height:26px}.xsc .xic span{font-size:19px}.xsc .xic small{display:none}
 @media(max-width:430px){.bsub,.brand small{display:none}.brand{font-size:21px;white-space:nowrap}}
+
+/* háttér: sötétkék éjszaka + fehér fejléc-gombok (2026-12-11) */
+:root{--bg:#1d2350;--bg2:#34408f}
+body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
+.gem,body.soft .gem{background:#fff;border:0;color:#1d2350;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ib,body.soft .ib{background:#fff;border:0;color:#1d2350;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ib:disabled{opacity:.55}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d2350">
