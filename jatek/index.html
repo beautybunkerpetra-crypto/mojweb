@@ -242,7 +242,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=1"></script>
+<script src="en.js?v=2"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1366,7 +1366,7 @@ function vXEnd(){
  <p>${msg}</p>
  ${xSaid()}
  ${xBator()}
- ${st.x.kmode?"":`<details style="font-size:14px"><summary>${TX("🤝 Kihez fordulhatsz?")}</summary><p style="margin:6px 0">${TX("A játék nem pótolja a segítséget. Ha otthon bántanak (szóban, testileg vagy pénzzel), nem vagy egyedül: beszélj segítő szakemberrel, lelkésszel, vagy hívd az Országos Kríziskezelő és Információs Telefonszolgálatot:")} <b>${LANG==="en"?"0808 2000 247":"06 80 20 55 20"}</b> ${TX("(ingyenes, éjjel-nappal). Lelki elsősegély:")} <b>116 123</b>${TX(". Veszélyben:")} <b>${LANG==="en"?"999":"112"}</b>.</p></details>`}
+ ${st.x.kmode?"":`<details style="font-size:14px"><summary>${TX("🤝 Kihez fordulhatsz?")}</summary><p style="margin:6px 0">${TX("A játék nem pótolja a segítséget. Ha otthon bántanak (szóban, testileg vagy pénzzel), nem vagy egyedül: beszélj segítő szakemberrel, lelkésszel, vagy hívd az Országos Kríziskezelő és Információs Telefonszolgálatot:")} <b>${LANG==="en"?"0808 2000 247":"06 80 20 55 20"}</b> ${TX("(ingyenes, éjjel-nappal). Lelki elsősegély:")} <b>116 123</b>${TX(". Veszélyben:")} <b>${LANG==="en"?"999 / 112":"112"}</b>.</p></details>`}
  ${xr.lvlup?(xr.picked?`<div class="take"><b>${TX("Kész! A díszed már a házadon van. 🏡")}</b></div>`:`<div class="take"><b>${LANG==="en"?"Your house got prettier! ★ Level "+L+". Choose a decoration:":"A házad szépült! ★ "+L+". szint. Válassz egy díszt:"}</b><div class="seg" style="margin-top:6px">${free.map(d=>`<button data-xdeco="${d[0]}">${d[1]} ${d[2]}</button>`).join("")}</div></div>`):xr.up?`<div class="take"><b>${TX("Ezt a felvonást már végigjátszottad, a házad szintje marad. Próbálj ki más utat!")}</b></div>`:`<div class="bub godb" style="max-width:100%"><b>${DOVE} ${TX("A galamb súgja")}</b>${(xr.act||1)===1?TX("A „Még megbeszélem a pároddal…” vagy az „Idén otthon szeretnénk lenni” válasz is ott volt. Próbáld ki legközelebb!"):TX("A kedves, de világos válasz is ott volt minden jelenetben. Próbáld ki legközelebb!")} ${TX("A házad akkor szépül, ha kiállsz magadért.")}</div>`}
  <div class="row"><button class="btn main" id="xtomap">${TX("Vissza a városkába")}</button><button class="btn" data-xact="${xr.act||1}">${TX("Újrajátszom másképp")}</button></div></div></div>`}
 
