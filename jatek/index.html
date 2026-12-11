@@ -242,7 +242,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=2"></script>
+<script src="en.js?v=3"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1093,19 +1093,19 @@ const KX1={
   ch:[[TX("Jó, akkor tartsd meg."),TX("Hagyom"),"s2",{h:-1}],[TX("Ez az enyém. Kérlek, kérdezz meg, mielőtt elveszed."),TX("Nyugodt határ"),"s2",{h:2}],[TX("Kikapom a kezéből, és rákiabálok."),TX("Elszakad a cérna"),"s2",{h:1,b:-2}],[TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre."),TX("Álomválasz"),"d1",null,null,1]]},
  d1:{dream:1,back:"s1",bg:"k_konyha",L:{w:"tesok",e:0},R:{w:"you",e:5},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:[["you","{nev}",TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre.")],["mil",TX("Nővéred"),"…"]],txt:TX("Jó volt elképzelni, ugye? 😄 De nézzük, mit mondanál a valóságban!")},
- s2:{bg:"k_nappali",L:{w:TX("anya"),e:1},R:{w:"you",e:"sad"},card:"kossz",
+ s2:{bg:"k_nappali",L:{w:"anya",e:1},R:{w:"you",e:"sad"},card:"kossz",
   cap:TX("Délután. Anya a bizonyítványos jegyeidről beszél."),
   talk:[["mil",TX("Anya"),TX("Bezzeg a nővéred mindig ötöst hozott matekból. Te miért csak hármast?")],["think",TX("{nev}, magadban"),TX("Pedig annyit gyakoroltam…")]],
   god:{ref:TX("Zsoltár 139:14"),v:TX("Magasztallak téged, hogy csodálatosan megkülönböztettél. Csodálatosak a te cselekedeteid, és lelkem jól tudja ezt."),tip:TX("Isten egyedinek teremtett. Nem kell a tesódnak lenned. Te is értékes vagy.")},
   q:TX("Mit mondasz Anyának?"),hint:TX("Anya szerethet téged, de az összehasonlítás nem jó módszer. Nem te vagy a kevesebb. Elmondhatod nyugodtan, hogy rosszul esik."),
   ch:[[TX("Elsírom magam, és kimegyek a szobából."),TX("Lenyelem"),"s3",{h:-1}],[TX("Anya, rosszul esik, amikor összehasonlítasz. Én is igyekszem, és szeretném, ha ezt is látnád."),TX("Kimondom, mit érzek"),"s3",{h:2}],[TX("Akkor legyen ő a gyereked!"),TX("Kiabálok"),"s3",{h:1,b:-2}]]},
- s3:{bg:"k_nappali",L:{w:TX("apa"),e:1},R:{w:"you",e:"shock"},card:"kcimke",
+ s3:{bg:"k_nappali",L:{w:"apa",e:1},R:{w:"you",e:"shock"},card:"kcimke",
   cap:TX("Este. A telefonodon nézel egy videót, és közben kiborul a kakaód."),
   talk:[["mil",TX("Apa"),TX("Már megint a telefonodat nyomkodod! Semmire sem vagy jó!")],["think",TX("{nev}, magadban"),TX("Csak kiborult egy kis kakaó… Tényleg semmire sem vagyok jó?")]],
   god:{ref:TX("Ézsaiás 43:4"),v:TX("Mivelhogy drága voltál szemeimben, becsültté lettél, és én szerettelek."),tip:TX("Egy kiborult kakaó nem mondja meg, ki vagy. Isten szemében drága vagy.")},
   q:TX("Mit teszel?"),hint:TX("Apa most mérges. Nem kell vitatkoznod vele. Takarítsd fel, és mondd el nyugodtan, mi esett rosszul. Ha most nem megy, később is elmondhatod."),
   ch:[[TX("Hallgatok, és arra gondolok: igaza van, semmire sem vagyok jó."),TX("Elhiszem"),"kend",{h:-2}],[TX("Bocsánat, feltakarítom. De kérlek, ne mondd, hogy semmire sem vagyok jó. Ez nagyon fáj."),TX("Felelősség + határ"),"kend",{h:2}],[TX("Te is mindig a telefonodat nézed!"),TX("Visszaszólok"),"kend",{h:1,b:-2}]]},
- kend:{bg:"k_nappali",L:{w:TX("anya"),e:0},R:{w:"you",e:"happy"},cap:TX("Este, lefekvés előtt."),
+ kend:{bg:"k_nappali",L:{w:"anya",e:0},R:{w:"you",e:"happy"},cap:TX("Este, lefekvés előtt."),
   talk:[["mil",TX("Anya"),TX("Hallottam, mi történt. Szeretünk, akkor is, ha valami nem sikerül.")],["think",TX("{nev}, magadban"),TX("Jó, hogy kimondtam, mi bánt.")]],end:1}
 };
 const KX2={
