@@ -210,6 +210,15 @@ body.f-meses,body.f-meses :is(*):not(svg *){font-family:"Playfair Display",Georg
 body.f-kezi,body.f-kezi :is(*):not(svg *){font-family:"Patrick Hand",cursive!important}
 body.f-kezi{font-size:18px}
 body.f-lagy .over .bub,body.f-meses .over .bub{font-size:15px;line-height:1.3}
+
+/* elrendezés 2026-12-11: buborékok a kép alatt, kis ikonok a sarokban */
+.talk.over.under{position:static;padding:14px 10px 10px;gap:10px;background:linear-gradient(180deg,#fff8e6,#fff1cc)}
+.talk.under .bub::after{display:none}
+.talk.under .bub{max-width:88%}
+.xsc .xbar{position:absolute;top:8px;right:8px;background:none;padding:0;min-height:0;z-index:4}
+.xsc .xbar .xicons{margin:0;padding:0;gap:6px}
+.xsc .xic{width:40px;height:40px;animation:none}.xsc .xic img{width:36px;height:36px}.xsc .xic svg{width:26px;height:26px}.xsc .xic span{font-size:19px}.xsc .xic small{display:none}
+@media(max-width:430px){.bsub,.brand small{display:none}.brand{font-size:21px;white-space:nowrap}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d2350">
@@ -219,7 +228,7 @@ body.f-lagy .over .bub,body.f-meses .over .bub{font-size:15px;line-height:1.3}
 <body>
 <div class="app">
   <header>
-    <div class="brand">Baddie Blue: Határok városa<small>Karácsonyi túlélés</small></div>
+    <div class="brand">Baddie Blue<span class="bsub">: Határok városa</span><small>Karácsonyi túlélés</small></div>
     <div class="top"><span class="gem" aria-label="Zafírok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4f8dff" stroke="#fff" stroke-width="1.6"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/></svg><span id="gems">0</span></span><button class="ib" id="snd" aria-label="Zene bekapcsolása">🔇</button><button class="ib" id="home" aria-label="Térkép">Térkép</button></div>
   </header>
   <main id="stage" aria-live="polite"></main>
@@ -1286,8 +1295,8 @@ function xScene(n){
  const fig=(p,side)=>!p?"":p.w==="kutya"&&!XDOGIMG?`<div class="xdog ${side}${p.phone?" ph":""}"><span>🐶</span><i>${["","💕","👃","🗯️","💧","🍖"][typeof p.e==="number"?p.e:0]}</i></div>`:p.w==="kutya"&&!p.phone?`<img class="xdogc ${side}" src="${fimg(p.w,p.e)}" alt="Pamacs">`:p.phone?`<div class="xph ${side}"><img src="${fimg(p.w,p.e)}" alt=""><span>📞</span></div>`:`<img class="xf ${side}${p.w==="you"?" flip":""}${p.w==="you"&&xpreg()?" preg":""}" src="${fimg(p.w,p.e)}" alt="">`;
  return `<div class="scw xsc${n.dream?" xdream":""}"><img class="xbg" src="img/bg_${n.bg}.webp" alt="">${fig(pic.L,"l")}${fig(pic.R,"r")}${fig(pic.C,"c")}<div class="xsnow"></div>
  ${xPop(n)}
- <div class="talk over" title="Koppints, ha gyorsabban olvasol">${talk.map((t,i)=>{const d=i*2.4+.6;return `<div class="bub ${t[0]}${t[3]?" "+t[3]:""} seq xslow" style="animation-delay:${d.toFixed(1)}s,${(d+.9).toFixed(1)}s"><b>${xfill(t[1])}</b><span class="xtx seq" style="animation-delay:${(d+.5).toFixed(1)}s">${xfill(t[2])}</span></div>`}).join("")}</div></div>
- ${xIcons(n,talk.length)?`<div class="xbar${n.dream?" dream":""}">${xIcons(n,talk.length)}</div>`:""}`}
+ ${xIcons(n,talk.length)?`<div class="xbar${n.dream?" dream":""}">${xIcons(n,talk.length)}</div>`:""}</div>
+ ${talk.length?`<div class="talk over under" title="Koppints, ha gyorsabban olvasol">${talk.map((t,i)=>{const d=i*2.4+.6;return `<div class="bub ${t[0]}${t[3]?" "+t[3]:""} seq xslow" style="animation-delay:${d.toFixed(1)}s,${(d+.9).toFixed(1)}s"><b>${xfill(t[1])}</b><span class="xtx seq" style="animation-delay:${(d+.5).toFixed(1)}s">${xfill(t[2])}</span></div>`}).join("")}</div>`:""}`}
 function xFb(d){const h=d.h||0,b=d.b||0,p=d.p||0,k=st.x.kmode;
  if(p>=2)return "✅ Csapatban erősebbek vagytok!";
  if(p<=-2)return k?"🔸 Ő a te csapatodban van. Kérj tőle segítséget!":"🔸 Te és a párod egy csapat vagytok. Kérj tőle segítséget!";
@@ -1310,7 +1319,7 @@ function vXStory(){
  if(xr.practice!=null&&xr.pick!=null&&!n.dream)return h+`</div><div class="panel fade">${vXPick(n)}</div>`;
  const gd=fv(n.god),god=!gd?"":xr.god===xr.id?`<div class="bub godb fade" style="max-width:100%"><b>${DOVE} A Szentlélek súgja</b><i>„${esc(gd.v)}”</i> <small>(${esc(gd.ref)})</small><br>${esc(gd.tip)}</div>`:`<button class="btn dovebtn" id="xgod">${DOVE} Mit súg neked Isten?</button>`;
  const tip=!n.hint?"":xr.hint===xr.id?`<div class="bub mentor fade" style="max-width:100%"><b>Baddie Blue tippje</b>${esc(fv(n.hint))}</div>`:`<button class="btn" id="xhint" style="background:#e6fff4">Nem vagy biztos? Baddie Blue tippje</button>`;
- return h+`</div><div class="seq" style="display:flex;flex-direction:column;gap:12px;animation-delay:${del}s"><p class="q">${n.q}</p>${n.ask?"":`<p class="xichint">Elakadtál? Koppints a képen a 🕊️ vagy a Baddie Blue ikonra!</p>`}<div class="list">${fv(n.ch).map((c,i)=>{const ok=c[6]?c[6](xr):true;
+ return h+`</div><div class="seq" style="display:flex;flex-direction:column;gap:12px;animation-delay:${del}s"><p class="q">${n.q}</p>${n.ask||(xr.act||1)>1||Object.keys(xr.seen).length>3?"":`<p class="xichint">Elakadtál? Koppints a képen a 🕊️ vagy a Baddie Blue ikonra!</p>`}<div class="list">${fv(n.ch).map((c,i)=>{const ok=c[6]?c[6](xr):true;
   return ok===true?`<button class="choice${c[5]?" spicy":""}" data-xc="${i}"><span class="k">${c[5]?"!":"ABCD"[i]}</span><span>${xfill(c[0])}<em>${xfill(c[1])}</em></span></button>`:`<div class="choice xlocked" aria-disabled="true"><span class="k">🔒</span><span>${xfill(c[0])}<em>${esc(ok)}</em></span></div>`}).join("")}</div></div>`}
 const XBATOR={
  1:"Az időkérés is határ. Nem kell azonnal igent mondanod: „Még megbeszélem a párommal, és visszahívlak.” Ezzel nem utasítasz el senkit, csak nyersz egy kis időt, hogy átgondolhasd a választ.",
