@@ -581,7 +581,7 @@ function vMentor(){
  if(st.conf<5){st.conf=5;save();setTimeout(()=>toast(TX("Az önbizalmad újra tele 💙")),300)}
  return `<div class="panel fade"><div class="scw">${scene({bg:"mentor",mil:"calm",you:"calm",top:1})}<div class="talk over"><div class="bub mentor seq" style="animation-delay:.3s,.8s"><b>${TX("Baddie Blue")}</b>${TX("Szia,")} ${esc(st.char.name)}${TX("! Ülj le nyugodtan. Miben segíthetek ma?")}</div></div></div><div class="caption" style="background:#7fe0b5">${TX("Mentor-szoba")}</div></div>
  <div class="list">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>
- <div class="panel pad" style="font-size:14px"><p><b>${TX("Minta-szövegek:")}</b> ${TX("a végleges kb. 20 kérdést és választ a szerző írja.")}</p><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>116 123</b> ${TX("(ingyenes).")}</p></div>`}
+ <div class="panel pad" style="font-size:14px"><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>116 123</b> ${TX("(ingyenes).")}</p></div>`}
 /* ================= KARÁCSONYI TÚLÉLÉS (mini-teszt) ================= */
 const XDEF={font:"lagy",fam:"hazas",kids:"nincs",hero:null,pt:null,name:"",pname:"",age:"30-as",lvl:1,deco:[],cards:[],ends:[],acts:{},path:null};
 st.x=Object.assign({},XDEF,st.x||{});
