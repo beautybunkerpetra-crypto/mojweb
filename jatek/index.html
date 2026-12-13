@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=18"></script>
+<script src="en.js?v=19"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -583,7 +583,7 @@ function confBar(){return `<div class="conf" aria-label="Önbizalom: ${st.conf} 
 function allVerseRefs(){const r=new Set();try{Object.values(XGOD).forEach(g=>g&&g.ref&&r.add(g.ref));[1,2,3,4,5].forEach(a=>Object.values(XS[a]||{}).forEach(n=>{if(n&&n.god&&typeof n.god!=="function"&&n.god.ref)r.add(n.god.ref)}))}catch(e){}return r}
 function vIsten(){
  const got=st.x.verses||{},keys=Object.keys(got),all=allVerseRefs();keys.forEach(k=>all.add(k));const left=Math.max(0,all.size-keys.length);
- return `<div class="panel fade isten"><div class="istenh"><div class="istend">🕊️</div><h2 class="h2">${TX("Isten háza")}</h2><p>${TX("Itt gyűlnek össze az igék, amelyeket a játék közben kaptál. Olvasd el őket bármikor, amikor erőt szeretnél.")}</p><small>${keys.length} / ${all.size} ${TX("ige")}</small></div></div>
+ return `<div class="panel fade isten"><div class="scw bbcafe"><img class="bgc" src="img/bg_isten_belso.webp" alt=""></div><div class="istenh"><h2 class="h2">🕊️ ${TX("Isten háza")}</h2><p>${TX("Itt gyűlnek össze az igék, amelyeket a játék közben kaptál. Olvasd el őket bármikor, amikor erőt szeretnél.")}</p><small>${keys.length} / ${all.size} ${TX("ige")}</small></div></div>
  <button class="btn" id="tomap" style="align-self:flex-start">${TX("← Vissza a városkába")}</button>
  <div class="list">${keys.map(k=>`<div class="panel pad istenv"><b>${esc(k)}</b><i>„${esc(got[k].v)}”</i>${got[k].tip?`<p>${esc(got[k].tip)}</p>`:""}</div>`).join("")}
  ${left?`<div class="panel pad istenv lock"><b>🔒 ${left} ${TX("ige még vár rád")}</b><p>${TX("Játssz tovább, és minden új jelenetben kaphatsz egy újat.")}</p></div>`:""}</div>`}
