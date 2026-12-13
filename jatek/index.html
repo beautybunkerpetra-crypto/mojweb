@@ -242,7 +242,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=5"></script>
+<script src="en.js?v=6"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -617,7 +617,9 @@ const X1={
   talk:[["phone",TX("Anyós, sóhajtva"),TX("Jó. Nem baj. Majd egyedül töltöm a karácsonyt. Úgyis hozzá vagyok már szokva, hogy mindig magamra hagynak.")],["think",TX("{nev}, magadban"),TX("Most rossz ember vagyok?")]],
   q:TX("És most?"),hint:TX("Mielőtt válaszolsz: állj meg, és vegyél egy mély levegőt. A bűntudat még egyáltalán nem bizonyítja, hogy valamit rosszul tettél! Csak azt jelzi, hogy a másik oldal szomorú. De az az ő érzése, nem a tiéd: nem tudhatjuk előre, ki hogyan érzi magát, ha megvédjük magunkat, és nem a mi dolgunk mindenkit boldoggá tenni, ha közben nekünk árt."),
   god:{ref:TX("Máté 5:37"),v:TX("Ellenben ha igent mondotok, az legyen igen, ha pedig nemet, az legyen nem, minden további szó a gonosztól van."),tip:TX("A nemet nem kell tíz érvvel megvédened. Egy tiszta, kedves NEM is elég.")},
-  ch:[[TX("Jaj, ne haragudj… jó, akkor megyünk."),TX("Nem bírom, ha így beszél"),"a2",{h:-2,b:1},"A"],[TX("Értem, hogy szomorú vagy. Szenteste otthon leszünk, 25-én délután szívesen átmegyünk hozzád."),TX("Együttérzés + a döntés marad"),"a2",{h:2,b:1},"B"],[TX("Hát akkor hajrá! Ha ennyire szereted sajnálni magad."),TX("Elszakad a cérna"),"a2",{h:1,b:-2},"C3"]]},
+  ch:[[TX("Jaj, ne haragudj… jó, akkor megyünk."),TX("Nem bírom, ha így beszél"),"a2",{h:-2,b:1},"A"],[TX("Értem, hogy szomorú vagy. Szenteste otthon leszünk, 25-én délután szívesen átmegyünk hozzád."),TX("Együttérzés + a döntés marad"),"a2",{h:2,b:1},"B"],[TX("Hát akkor hajrá! Ha ennyire szereted sajnálni magad."),TX("Elszakad a cérna"),"a2",{h:1,b:-2},"C3"],[TX("Egyedül? Dehogy! Videón bekapcsollak a vacsorához. Pontosan öt percre."),TX("Álomválasz"),"dreamc",null,null,1]]},
+ dreamc:{dream:1,back:"c",bg:"otthon_nappali",L:{w:"anyos",e:"shock",phone:1},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
+  talk:[["you","{nev}",TX("Egyedül? Dehogy! Videón bekapcsollak a vacsorához. Pontosan öt percre.")],["phone",TX("Anyós"),"…","suttog"]],txt:TX("Az öt perc már a naptárban van. 😂 Na, mit mondanál a valóságban?")},
  a2:{bg:"halo",L:{w:"pt",e:"worried"},R:{w:"you",e:"worried"},cap:TX("Este. {P} hazaér, a telefonja még a kezében."),
   talk:x=>[x.f==="C3"?["pt","{P}",TX("Mit mondtál anyunak?! Fél órája zokog a telefonban!"),"kiabal"]:x.f==="B"?["pt","{P}",TX("Anyu hívott. Sírt. Azt mondta, el akarod venni tőle a karácsonyt.")]:["pt","{P}",TX("Anyu mondta, hogy mégis hozzájuk megyünk. Azt hittem, otthon akartál lenni…")],x.f==="C3"?["think",TX("{nev}, magadban"),TX("Lehet, hogy túllőttem a célon… De valakinek ki kellett mondania.")]:x.f==="B"?["think",TX("{nev}, magadban"),TX("Már megint én vagyok a rossz.")]:["think",TX("{nev}, magadban"),TX("Akartam. Csak nem mertem nemet mondani.")]],
   pic:x=>({L:{w:"pt",e:x.f==="C3"?"angry":x.f==="B"?"sad":"shock"}}),
