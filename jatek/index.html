@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=22"></script>
+<script src="en.js?v=23"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1586,7 +1586,7 @@ function vIntro(){const h=st.x.hero||"f1",ph=(st.x.pt||"m1");
 function render(){
  stage.classList.remove("fast");
  document.getElementById("gems").textContent=st.gems;
- document.getElementById("home").disabled=!st.char&&!st.x.hero&&!st.x.khero;
+ {const hb=document.getElementById("home"),off=!st.char&&!st.x.hero&&!st.x.khero;hb.disabled=off;hb.style.display=off?"none":""}
  document.body.classList.toggle("intro",screen==="intro");
  stage.innerHTML=screen==="intro"?vIntro():screen==="xprac"?vXPractice():screen==="xsetup"?vXSetup():screen==="xmap"?(st.x.kmode?vKMap():vXMap()):screen==="xkend"?vKEnd():screen==="xstory"?vXStory():screen==="xend"?vXEnd():screen==="create"?vCreate():screen==="map"?vMap():screen==="mentor"?vMentor():screen==="isten"?vIsten():vStory();
  window.scrollTo({top:0});
