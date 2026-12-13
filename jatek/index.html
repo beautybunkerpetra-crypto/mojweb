@@ -247,7 +247,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=35"></script>
+<script src="en.js?v=36"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1119,7 +1119,7 @@ const XJ={
   talk:[["mil",TX("Madame Zafira"),TX("Egy idősebb nő árnyéka van a házadon. És van valaki az életedben, akit nagyon szeretsz, és meg akarod védeni. Hamarosan válaszút elé kerülsz.")],["think",TX("{nev}, magadban"),TX("{P}… Őt akarom megvédeni! Ez a nő mindent tud!")],["mil",TX("Madame Zafira"),TX("Ne félj: ez a védőtalizmán mindentől megóv. Csak 49,90 €. A QR-kód ott van az asztalon.")]],
   god:{ref:TX("Habakuk 2:19"),v:TX("Jaj annak, aki fának mondja: Serkenj fel! néma kőnek: Ébredj fel! Taníthat-é ez? Ímé, borítva van aranynyal és ezüsttel, lélek pedig nincs benne semmi!"),tip:TX("A kristály csillog, de nem beszél. Isten igen, és ő nem kér érte 49,90 €-t.")},
   q:TX("Mit teszel?"),hint:TX("Figyeld meg: ezek a mondatok bárkire ráillenek. Mindenkinek van valakije, aki „rosszat akar”, és mindenki áll valamilyen válaszút előtt. A fejed rögtön az anyósra és a párodra gondol, ezért érzed úgy, hogy a jósnő mindent tud. A megoldás nem egy talizmánban van, hanem egy őszinte beszélgetésben a pároddal."),
-  ch:[[TX("Elhiszem, és megveszem a talizmánt."),TX("Hátha segít"),"tal",{h:-1}],[TX("Köszönöm, de a gondjainkat mégis inkább {parommal} beszélem meg, nem egy kristálygömbbel."),TX("Én formálom az életem"),"haza",{h:2,p:1}],[TX("Ha ennyire lát mindent, akkor azt is tudja, hogy nem fogok fizetni."),TX("Csípősen"),"csip",{h:1,b:-1}],[TX("Válaszút elé kerülök? Igen: balra a kijárat, jobbra a mosdó."),TX("Álomválasz"),"dreamz",null,null,1]]},
+  ch:[[TX("Elhiszem, és megveszem a talizmánt."),TX("Hátha segít"),"tal",{h:-1},null,null,null,null,TX("🔸 A megoldást egy talizmánra bíztad. A félelmed ára most 49,90 € lett.")],[TX("Köszönöm, de a gondjainkat mégis inkább {parommal} beszélem meg, nem egy kristálygömbbel."),TX("Én formálom az életem"),"haza",{h:2,p:1},null,null,null,null,TX("✅ Te döntesz, nem a kristálygömb. Kedvesen, de határozottan.")],[TX("Ha ennyire lát mindent, akkor azt is tudja, hogy nem fogok fizetni."),TX("Csípősen"),"csip",{h:1,b:-1},null,null,null,null,TX("🔸 Igazad van, de a csípős hangtól most Madame Zafira lett a főszereplő, nem a ti gondotok.")],[TX("Válaszút elé kerülök? Igen: balra a kijárat, jobbra a mosdó."),TX("Álomválasz"),"dreamz",null,null,1]]},
  dreamz:{dream:1,back:"s2",bg:"josno_belso",L:{w:"josno",e:"shock"},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:[["you","{nev}",TX("Válaszút elé kerülök? Igen: balra a kijárat, jobbra a mosdó.")],["mil",TX("Madame Zafira"),"…","suttog"]],txt:TX("Ezt Madame Zafira nem látta előre. 😂 Na, mit mondanál a valóságban?")},
  tal:{bg:"josno_belso",L:{w:"josno",e:"happy"},R:{w:"you",e:"happy"},cap:TX("Beolvasod a QR-kódot. Pitty: 49,90 € levonva. Garancia: 0 nap. 😄"),
@@ -1544,7 +1544,7 @@ function xClick(b){
  if(b.dataset.xact){const n=+b.dataset.xact||1;if(!xopenAct(n)){toast(TX("Előbb játszd végig az előző felvonást!"));return 1}xStart(n);render();return 1}
  if(b.dataset.xc!=null&&xr.practice!=null&&!fv(xnode().ch)[+b.dataset.xc][5]){xr.pick=+b.dataset.xc;st.x.prac=st.x.prac||{};st.x.prac[xpKey(XP[xr.practice])]=1;render();window.scrollTo(0,0);return 1}
  if(b.dataset.xc!=null){const n=xnode(),c=fv(n.ch)[+b.dataset.xc];xr.said=xr.said||[];xr.h.push({id:xr.id,m:Object.assign({},xr.m),f:xr.f,path:xr.path,sn:xr.said.length,sub:xr.sub||0,loud:xr.loud||0});if(!c[5]){const d=c[3]||{};xr.said.push({t:c[0],g:(d.h||0)>0&&(d.b||0)>-2,l:(d.b||0)<=-2})}
-  if(c[3]){for(const k in c[3])xr.m[k]+=c[3][k];if(c[3].h<0)xr.sub=(xr.sub||0)+1;if((c[3].b||0)<=-2)xr.loud=(xr.loud||0)+1}if(c[4])xr.f=c[4];if(c[7])xr.path=c[7];xr.id=fv(c[2]);xr.god=xr.hint=null;xr.fb=c[3]&&!c[5]?{t:xFb(c[3]),id:xr.id}:null;
+  if(c[3]){for(const k in c[3])xr.m[k]+=c[3][k];if(c[3].h<0)xr.sub=(xr.sub||0)+1;if((c[3].b||0)<=-2)xr.loud=(xr.loud||0)+1}if(c[4])xr.f=c[4];if(c[7])xr.path=c[7];xr.id=fv(c[2]);xr.god=xr.hint=null;xr.fb=c[3]&&!c[5]?{t:c[8]||xFb(c[3]),id:xr.id}:null;
   const nn=xnode();if(nn.flag)xr.f=xr.f||nn.flag;render();return 1}
  if(b.id==="xnext"){xr.h.push({id:xr.id,m:Object.assign({},xr.m),f:xr.f,path:xr.path});if(xnode().flag&&!xr.f)xr.f=xnode().flag;xr.id=b.dataset.n;render();return 1}
  if(b.id==="xreal"){xr.h.push({id:xr.id,m:Object.assign({},xr.m),f:xr.f,path:xr.path});xr.id=xnode().back;render();return 1}
