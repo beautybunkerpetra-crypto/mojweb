@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=29"></script>
+<script src="en.js?v=30"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1111,22 +1111,22 @@ const XJ={
  start:{bg:"josno",L:{w:"josno",e:"happy"},R:{w:"you",e:"worried"},
   cap:TX("Az anyós miatt napok óta feszült a csend köztetek. {P} alig szól hozzád. Este kimész a tópartra, hogy kiszellőztesd a fejed. A part mentén egy színes vándorkocsi áll, az ablakában kristálygömb ragyog. Az ajtón tábla: „Madame Zafira – megmutatom, mi vár rád.” Egy pillanatig habozol, aztán bekopogsz."),
   talk:[["mil",TX("Madame Zafira"),TX("Gyere csak, kedvesem. Már vártalak. A kártyák szóltak, hogy jössz.")],["mil",TX("Madame Zafira"),TX("Van valaki a környezetedben, aki rosszat akar neked.")],["think",TX("{nev}, magadban"),TX("Az anyós! Honnan tudja?!")]],next:"s2"},
- s2:{bg:"josno",L:{w:"josno",e:"calm"},R:{w:"you",e:"shock"},card:"barnum",
+ s2:{bg:"josno_belso",L:{w:"josno",e:"calm"},R:{w:"you",e:"shock"},card:"barnum",
   hid:TX("Ezek a mondatok szinte mindenkire igazak. Az arcodról olvasom le, hogy talált. Te mesélsz, én csak visszamondom."),
   talk:[["mil",TX("Madame Zafira"),TX("Egy idősebb nő árnyéka van a házadon. És van valaki, akit nagyon szeretsz, és meg akarod védeni.")],["think",TX("{nev}, magadban"),TX("{P}… Őt akarom megvédeni! Ez a nő mindent tud!")],["mil",TX("Madame Zafira"),TX("Válaszút előtt állsz. De ne félj: ez a védőtalizmán mindentől megóv. Csak 49,90 €. A QR-kód ott van az asztalon.")]],
   god:{ref:TX("Habakuk 2:19"),v:TX("Jaj annak, aki fának mondja: Serkenj fel! néma kőnek: Ébredj fel! Taníthat-é ez? Ímé, borítva van aranynyal és ezüsttel, lélek pedig nincs benne semmi!"),tip:TX("A kristály csillog, de nem beszél. Isten igen, és ő nem kér érte 49,90 €-t.")},
   q:TX("Mit teszel?"),hint:TX("Figyeld meg: ezek a mondatok bárkire ráillenek. Mindenkinek van valakije, aki „rosszat akar”, és mindenki áll valamilyen válaszút előtt. A fejed rögtön az anyósra és a párodra gondol, ezért érzed úgy, hogy a jósnő mindent tud. A megoldás nem egy talizmánban van, hanem egy őszinte beszélgetésben a pároddal."),
   ch:[[TX("Elhiszem, és megveszem a talizmánt."),TX("Hátha segít"),"tal",{h:-1}],[TX("Köszönöm, de a gondjainkat {parommal} beszélem meg, nem egy kristálygömbbel."),TX("Én formálom az életem"),"haza",{h:2,p:1}],[TX("Ha ennyire lát mindent, akkor azt is tudja, hogy nem fogok fizetni."),TX("Csípősen"),"csip",{h:1,b:-1}],[TX("Válaszút előtt állok? Igen: balra a kijárat, jobbra a mosdó."),TX("Álomválasz"),"dreamz",null,null,1]]},
- dreamz:{dream:1,back:"s2",bg:"josno",L:{w:"josno",e:"shock"},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
+ dreamz:{dream:1,back:"s2",bg:"josno_belso",L:{w:"josno",e:"shock"},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:[["you","{nev}",TX("Válaszút előtt állok? Igen: balra a kijárat, jobbra a mosdó.")],["mil",TX("Madame Zafira"),"…","suttog"]],txt:TX("Ezt Madame Zafira nem látta előre. 😂 Na, mit mondanál a valóságban?")},
- tal:{bg:"josno",L:{w:"josno",e:"happy"},R:{w:"you",e:"happy"},cap:TX("Beolvasod a QR-kódot. Pitty: 49,90 € levonva. Garancia: 0 nap."),
+ tal:{bg:"josno_belso",L:{w:"josno",e:"happy"},R:{w:"you",e:"happy"},cap:TX("Beolvasod a QR-kódot. Pitty: 49,90 € levonva. Garancia: 0 nap."),
   hid:TX("Minél jobban félsz, annál többet fizetsz. A félelem a legjobb vevőm."),
   talk:[["mil",TX("Madame Zafira"),TX("Bölcs döntés, kedvesem. Ez egy holdfényben feltöltött ametiszt, hét gyógynövénnyel és egy titkos varázsigével.")],["mil",TX("Madame Zafira"),TX("Hordd a szíved fölött, és aki rosszat akar neked, annak a szava lepereg rólad.")],["think",TX("{nev}, magadban"),TX("Végre valami, ami megvéd. Most már nem is kell beszélnem senkivel…")],["mil",TX("Madame Zafira"),TX("Jövő héten gyere vissza. A második talizmán még erősebb. A harmadik pedig már családi csomag."),"suttog"]],next:"tal2"},
  tal2:{bg:"otthon_nappali",L:{w:"anyos",e:"happy",phone:1},R:{w:"you",e:"worried"},cap:TX("Este. A talizmán a nyakadban lóg, még mindig kicsit melegnek érzed. Megszólal a telefon."),
   talk:[["phone",TX("Anyós"),TX("Szia, drágám! Holnap reggel átmegyek, és átrendezem a konyhátokat. Úgyis rossz helyen van minden.")],["think",TX("{nev}, magadban"),TX("Nyugi. Itt a talizmán. Most majd lepereg rólam…")],["phone",TX("Anyós"),TX("Nyolckor ott vagyok. Főzz kávét, de ne abból a vacak fajtából.")],["think",TX("{nev}, magadban"),TX("A talizmán… nem működik? 🫣 Ő ugyanúgy jön, én meg ugyanúgy hallgatok.")],["mentor",TX("Baddie Blue"),TX("A talizmán nem beszél helyetted. Az ötven eurót odaadtad, de a mondatot, amit ki kellett volna mondanod, megtartottad. Nézzük, mit tanultunk ebből!")]],next:"vege"},
  haza:{bg:"otthon_nappali",L:{w:"pt",e:"worried"},R:{w:"you",e:"calm"},cap:TX("Kilépsz a kocsiból. A hideg levegő kitisztítja a fejed. Otthon {P} a kanapén ül."),
   talk:[["pt","{P}",TX("Hol voltál ilyen sokáig?")],["you","{nev}",TX("Egy jósnőnél. Majdnem vettem egy ötven eurós talizmánt, hogy megmentsen minket. Aztán rájöttem, hogy inkább veled kellene beszélnem.")],["pt","{P}",TX("…Ülj ide mellém. Én is szeretnék beszélni.")]],pic:()=>({L:{w:"pt",e:"happy"}}),next:"vege"},
- csip:{bg:"josno",L:{w:"josno",e:"angry"},R:{w:"you",e:"calm"},cap:TX("Madame Zafira kristálygömbje hirtelen elhomályosul."),
+ csip:{bg:"josno_belso",L:{w:"josno",e:"angry"},R:{w:"you",e:"calm"},cap:TX("Madame Zafira kristálygömbje hirtelen elhomályosul."),
   talk:[["mil",TX("Madame Zafira"),TX("A szellemek nem szeretik az ilyen hangot!")],["think",TX("{nev}, magadban"),TX("A szellemek talán nem, de a pénztárcám igen. Inkább hazamegyek, és {parommal} beszélek.")]],next:"vege"},
  vege:{end:1,bg:"josno",L:{w:"mentor",e:1},R:{w:"you",e:"calm"},
   talk:[["mentor",TX("Baddie Blue"),TX("Madame Zafira nem látott bele a jövődbe. Te mondtál el neki mindent: az arcod, a bólintásod, a könnyeid. Ezt hívják hideg olvasásnak.")],["mentor",TX("Baddie Blue"),TX("Válságban nem egy idegen lát bele a jövődbe. A megoldás a ti kezetekben van: beszélgetés a pároddal, és ha kell, párterapeuta vagy lelkész.")],["mentor",TX("Baddie Blue"),TX("„Amit nem nézel meg magadban, az kívülről fog utolérni, és sorsnak hívod majd.” (C. G. Jung gondolata nyomán)")]],
