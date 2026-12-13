@@ -125,6 +125,7 @@ details p{margin:0;padding:0 14px 14px}
 @keyframes pu{50%{transform:scale(1.18);opacity:.4}}
 .seq{opacity:0;animation:pop .4s ease-out forwards}
 .isten{background:linear-gradient(#fffdf4,#fff3c9);text-align:center}.istenh{padding:18px 16px}.istend{font-size:40px}.istenv{display:flex;flex-direction:column;gap:6px;background:linear-gradient(#fffef8,#fff7dc)}.istenv b{color:#9a6b00}.istenv i{font-family:Lora,Georgia,serif;line-height:1.45}.istenv p{margin:0;color:var(--mute,#555);font-size:14px}.istenv.lock{opacity:.75}
+.bbsec>summary{font:800 18px "Baloo 2";cursor:pointer;list-style:none}.bbsec>summary::-webkit-details-marker{display:none}.bbsec[open]>summary{margin-bottom:8px}.bbstats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.bbst{background:#f3f6ff;border-radius:12px;padding:6px 2px;text-align:center;display:flex;flex-direction:column}.bbst span{font-size:20px}.bbst b{font:800 15px "Baloo 2"}.bbst small{font-size:11px;color:#5a6080}.bblock{opacity:.7;font-weight:700;padding:8px 0}.breath{display:grid;place-items:center;height:130px}.breath i{width:60px;height:60px;border-radius:50%;background:radial-gradient(#9fd3ff,#4a7bd8);animation:brz 14s ease-in-out infinite}@keyframes brz{0%{transform:scale(.6)}28%{transform:scale(1.5)}57%{transform:scale(1.5)}100%{transform:scale(.6)}}
 .bbcafe{aspect-ratio:3/2;overflow:hidden;border-radius:18px 18px 0 0}.bbcafe .bgc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bbcafe .bbf{position:absolute;left:22%;bottom:0;height:58%;max-width:34%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 6px rgba(20,15,40,.45))}
 .scw{position:relative}
 .talk.over{position:absolute;left:0;right:0;top:0;padding:8px 8px 0;gap:8px}
@@ -245,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=17"></script>
+<script src="en.js?v=18"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -591,8 +592,23 @@ function vMentor(){
  if(st.conf<5){st.conf=5;save();setTimeout(()=>toast(TX("Az önbizalmad újra tele 💙")),300)}
  return `<div class="panel fade"><div class="scw bbcafe"><img class="bgc" src="img/bg_bb_kavezo.webp" alt=""><img class="bbf" src="img/x/mentor_1.webp" alt="${TX("Baddie Blue")}"></div><div class="talk" style="padding:10px 12px"><div class="bub mentor seq" style="animation-delay:.3s,.8s"><b>${TX("Baddie Blue")}</b>${TX("Szia,")} ${esc(st.x.name||st.char.name||"")}${TX("! Ülj le nyugodtan. Miben segíthetek ma?")}</div></div><div class="caption" style="background:#7fe0b5">${TX("Baddie Blue kedvenc helye")}<br><small style="font-weight:600">${TX("Beszéljetek meg mindent egy finom kávé vagy limonádé mellett.")}</small></div></div>
  <button class="btn" id="tomap" style="align-self:flex-start">${TX("← Vissza a városkába")}</button>
- <div class="list">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>
+ ${bbCafe()}
  <div class="panel pad" style="font-size:14px"><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>116 123</b> ${TX("(ingyenes).")}</p></div>`}
+function bbCafe(){
+ const X=st.x||{},acts=Object.keys(X.acts||{}).length,ends=(X.ends||[]).length,cards=X.cards||[],nc=Object.keys(XCARDS).length,vs=Object.keys(X.verses||{}).length,va=allVerseRefs().size,lv=X.lvl||1;
+ const msg=acts===0?TX("Még csak most kezdted. Az első lépés a legnehezebb, de te már itt vagy! Anyósék háza vár rád."):acts<5?`${TX("Már")} ${acts} ${TX("felvonást végigjátszottál, és")} ${vs} ${TX("igét gyűjtöttél. Látom, egyre bátrabb vagy!")}`:TX("Végigértél a karácsonyon! Büszke vagyok rád. Próbáld ki a többi befejezést is, hátha más utat választasz.");
+ const stat=(ic,t,v)=>`<div class="bbst"><span>${ic}</span><b>${v}</b><small>${t}</small></div>`;
+ const EXS=[[TX("Nyugodt légzés"),0,`<div class="breath"><i></i></div><p>${TX("Lélegezz be 4 másodpercig, tartsd bent 4-ig, aztán fújd ki lassan 6 másodperc alatt. Kövesd a kört, és ismételd négyszer.")}</p>`],
+  [TX("5-4-3-2-1: itt és most"),1,`<p>${TX("Ha elönt a feszültség, nézz körül, és keress: 5 dolgot, amit látsz; 4-et, amit megérinthetsz; 3-at, amit hallasz; 2-t, aminek érzed az illatát; és 1-et, aminek az ízét érzed. Ez visszahoz a jelenbe.")}</p>`],
+  [TX("Igés légzés"),2,`<div class="breath"><i></i></div><p>${TX("Belégzésre mondd magadban: „Az Úr az én pásztorom;” kilégzésre: „nem szűkölködöm.” (Zsoltárok 23:1) Ismételd, amíg megnyugszol.")}</p>`],
+  [TX("Mielőtt válaszolsz"),3,`<p>${TX("1. Állj meg egy pillanatra. 2. Vegyél egy mély levegőt. 3. Kérdezd meg magadtól: mit szeretnék valójában? 4. Válaszolj röviden és kedvesen, vagy kérj időt: „Átgondolom, és szólok.”")}</p>`]];
+ const exs=EXS.map(([t,need,body])=>acts>=need?`<details><summary>🧘 ${t}</summary>${body}</details>`:`<div class="bblock">🔒 ${t} <small>· ${LANG==="en"?"unlocks after Act "+need:need+". felvonás után nyílik"}</small></div>`).join("");
+ const crd=cards.length?cards.map(c=>XCARDS[c]?`<details><summary>🃏 ${XCARDS[c].t}</summary><p>${XCARDS[c].d}</p><div class="take"><b>${TX("Határ-mondat")}</b><q>${XCARDS[c].s}</q></div></details>`:"").join(""):`<p style="font-size:14px">${TX("Még nincs kártyád. Játszd végig az 1. felvonást!")}</p>`;
+ return `<details class="panel pad bbsec" open><summary>🌱 ${TX("Az én fejlődésem")}</summary><div class="bub mentor" style="max-width:100%"><b>${TX("Baddie Blue")}</b>${msg}</div><div class="bbstats">${stat("🎄",TX("felvonás"),acts+"/5")}${stat("🏆",TX("befejezés"),ends+"/6")}${stat("🃏",TX("kártya"),cards.length)}${stat("🕊️",TX("ige"),vs+"/"+va)}${stat("🏡",TX("házad"),"★".repeat(lv))}</div>${X.path&&XPATH[X.path]?`<p style="font-size:14px;margin:6px 0 0">${TX("Az utolsó utad:")} <b>${esc(XPATH[X.path])}</b></p>`:""}</details>
+ <details class="panel pad bbsec"><summary>🃏 ${TX("Megszerzett kártyáim")} · ${cards.length}</summary>${crd}</details>
+ <details class="panel pad bbsec"><summary>🧘 ${TX("Gyakorlatok")} · ${EXS.filter(e=>acts>=e[1]).length}/${EXS.length}</summary>${exs}</details>
+ <details class="panel pad bbsec"><summary>💬 ${TX("Baddie Blue tanácsai")}</summary><div class="list">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></details>
+ ${X.kmode?"":`<div class="panel pad bbsec" style="opacity:.7;font-weight:700">🛍️ ${TX("Bolt")} <small>· ${TX("hamarosan: a könyv és új történetek")}</small></div>`}`}
 /* ================= KARÁCSONYI TÚLÉLÉS (mini-teszt) ================= */
 const XDEF={font:"lagy",fam:"hazas",kids:"nincs",hero:null,pt:null,name:"",pname:"",age:"30-as",lvl:1,deco:[],cards:[],ends:[],acts:{},path:null};
 st.x=Object.assign({},XDEF,st.x||{});
