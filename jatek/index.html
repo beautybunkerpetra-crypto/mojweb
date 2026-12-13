@@ -201,7 +201,8 @@ body.soft .take{border:1.5px dashed rgba(31,79,216,.45)}
 body.soft .xface{border:0;border-radius:20px;background:linear-gradient(#eef3ff,#fff);box-shadow:0 3px 10px rgba(8,18,80,.16);transition:transform .15s}
 body.soft .xface[aria-pressed=true]{outline:3px solid #ffcf3a;outline-offset:2px;box-shadow:0 0 0 7px rgba(255,207,58,.3),0 6px 16px rgba(8,18,80,.25);transform:scale(1.04)}
 body.soft .xhead img,body.soft .xav{border:2px solid #fff;box-shadow:0 3px 10px rgba(8,18,80,.2)}
-body.soft .xcard{border-top:0}
+body.soft .xcnew{position:relative;background:linear-gradient(160deg,#fffaf0,#fbe9b8)!important;border:2.5px solid #d9a93a!important;box-shadow:0 0 0 4px rgba(255,210,63,.25),0 8px 22px rgba(160,110,10,.25)}.xcbadge{position:absolute;top:-12px;right:14px;background:#ffd23f;color:#5a3d00;font:800 13px/1 "Baloo 2",sans-serif;font-style:normal;padding:6px 10px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.2);animation:xcsh 1.6s ease-in-out infinite}@keyframes xcsh{50%{transform:scale(1.08)}}.xcpop{position:fixed;inset:0;z-index:90;background:rgba(10,14,45,.72);display:grid;place-items:center;padding:20px;opacity:0;animation:xcpin .5s ease-out forwards}@keyframes xcpin{to{opacity:1}}.xcpc{max-width:360px;width:100%;background:linear-gradient(165deg,#fffaf0,#f6e2b0);border:3px solid #d9a93a;border-radius:24px;padding:22px 20px;text-align:center;color:#3a2a10;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:xcpop .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:inherit}@keyframes xcpop{from{transform:scale(.6) rotate(-6deg)}to{transform:none}}.xcpt{font:800 18px/1.3 "Baloo 2",sans-serif;color:#8a5a00}.xcpn{font:800 26px/1.2 "Baloo 2",sans-serif;margin:10px 0 6px;color:#1d2350}.xcpc p{margin:8px 0;font-size:16px;line-height:1.45}.xcps{background:#fff;border-radius:14px;padding:10px 12px}.xcpc small{display:block;margin:6px 0 14px;color:#6b5a3a}
+.xcard{border-top:0}
 body.soft .xhouse .xhimg,body.soft .xlvl{border-bottom:0}
 body.soft .xmeter i{border:0;background:#e6eaf6}
 body.soft .xalb div.on{border:1px solid rgba(30,42,110,.2)}
@@ -246,7 +247,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=34"></script>
+<script src="en.js?v=35"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1388,7 +1389,9 @@ function vXStory(){
  const cap=n.capf?n.capf(xr):n.cap,fbb=xr.fb&&xr.fb.id===xr.id&&xr.fb.t&&xr.practice==null?`<div class="xfb fade">${xr.fb.t}</div>`:"";
  if(cap&&!n.dream&&!xr.seen[xr.id])return top+fbb+`<div class="panel fade xintro"><img class="xibg" src="img/bg_${n.bg}.webp" alt=""><div class="xsnowf">${"❄".repeat(14).split("").map((c,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:-${(i*0.9)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div><div class="xicard"><div class="xiorn">✦ ❄ ✦</div><p class="xit">${xfill(cap)}</p><div class="xiorn">✦</div><button class="btn main xigo" id="xseen">${TX("Tovább ✨")}</button></div></div>`;
  let h=top+fbb+`<div class="panel fade">${xScene(n)}`;
- if(n.card)h+=`<div class="pad seq xcard" style="animation-delay:${del}s"><b>${TX("🃏 Új kártya:")} ${XCARDS[n.card].t}</b><span>${XCARDS[n.card].d}</span></div>`;
+ if(n.card){const cnew=!st.x.cards.includes(n.card),C=XCARDS[n.card];
+  h+=`<div class="pad seq xcard${cnew?" xcnew":""}" style="animation-delay:${del}s">${cnew?`<i class="xcbadge">✨ ${TX("Új!")}</i>`:""}<b>🃏 ${cnew?TX("Új kártya:"):TX("Kártya:")} ${C.t}</b><span>${C.d}</span></div>`;
+  if(cnew&&!st.x.card1&&xr.practice==null&&!st.x.kmode)h+=`<div class="xcpop" id="xcpop" style="animation-delay:${(+del+.6).toFixed(1)}s"><div class="xcpc"><div class="xcpt">🃏 ${TX("Megszerezted az első kártyádat!")}</div><div class="xcpn">${C.t}</div><p>${C.d}</p><p class="xcps"><b>${TX("Határ-mondat:")}</b> ${C.s}</p><small>${TX("A kártyáidat a kávézóban, Baddie Blue-nál bármikor megnézheted.")}</small><button class="btn main" id="xcardok">${TX("Megtartom 💙")}</button></div></div>`}
  if(n.dream)return h+`<div class="pad seq" style="animation-delay:${((talk.length+1)*2.4+.4).toFixed(1)}s"><button class="btn main" id="xreal">${TX("Vissza a valóságba")}</button></div></div>`;
  if(n.end&&xr.act==="j")return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p><b>${TX("Szép munka!")}</b> 🔮 ${TX("Ezt te döntöd el, nem a csillagok.")}</p><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div>`;
  if(n.end&&xkact())return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><button class="btn main" id="xkfin">${TX("Kész!")}</button></div></div>`;
@@ -1547,6 +1550,7 @@ function xClick(b){
  if(b.id==="xreal"){xr.h.push({id:xr.id,m:Object.assign({},xr.m),f:xr.f,path:xr.path});xr.id=xnode().back;render();return 1}
  if(b.id==="xback"){const p=xr.h.pop();if(p){Object.assign(xr,{id:p.id,m:p.m,f:p.f,path:p.path,god:null,hint:null});if(xr.said&&p.sn!=null){xr.said.length=p.sn;xr.sub=p.sub;xr.loud=p.loud}}render();return 1}
  if(b.id==="xgod"){xr.god=xr.id;render();stage.classList.add("fast");return 1}
+ if(b.id==="xcardok"){st.x.card1=1;save();const c=document.getElementById("xcpop");if(c)c.remove();return 1}
  if(b.id==="xseen"){xr.seen[xr.id]=1;render();window.scrollTo(0,0);return 1}
  if(b.dataset.xpop){xr.pop=b.dataset.xpop;xr.popId=xr.id;const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
  if(b.id==="xpopx"){xr.pop=null;const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
