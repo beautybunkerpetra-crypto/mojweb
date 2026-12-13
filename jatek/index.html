@@ -242,7 +242,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=4"></script>
+<script src="en.js?v=5"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -598,8 +598,9 @@ const XCARDS={megboc:{t:TX("Kikényszerített megbocsátás"),d:TX("Elvárja, ho
  bunt:{t:TX("Bűntudatkeltés"),d:TX("Az ő szomorúságáért téged tesz felelőssé, hogy visszavond a döntésed. „Majd egyedül töltöm a karácsonyt.”"),s:TX("Értem, hogy szomorú vagy. A döntésünk ettől még marad.")}};
 const XDECO=[["koszoru","🎀",TX("Koszorú az ajtón")],["fenyfuzer","✨",TX("Fényfüzér")],["hoember","⛄",TX("Hóember")],["gyertya","🕯️",TX("Gyertya az ablakban")],["madar","🕊️",TX("Madáretető")],["fa","🎄",TX("Kis fenyő a kertben")]];
 let xr=null,xpick=null,xopen=null;
+const huVal=n=>{n=(n||"").trim();if(!n)return n;const lo=n.toLowerCase(),last=lo.slice(-1),vs=(lo.match(/[aáoóuúeéiíöőüű]/g)||[]).filter(v=>!"ií".includes(v)),lv=vs.length?vs[vs.length-1]:"e",back="aáoóuú".includes(lv),suf=back?"a":"e";if(last==="a")return n.slice(0,-1)+"ával";if(last==="e")return n.slice(0,-1)+"ével";if("áéiíoóöőuúüűy".includes(last))return n+"v"+suf+"l";const di=["dzs","sz","zs","cs","gy","ly","ny","ty"].find(d=>lo.endsWith(d));if(di)return n.slice(0,-di.length)+di[0]+n.slice(-di.length)+suf+"l";return (lo.slice(-2,-1)===last?n:n+last)+suf+"l"};
 const xfill=t=>{const P=st.x.pname||(xg()==="f"?TX("Bence"):TX("Réka"));
- return esc(t).replace(/\{nev\}/g,esc((st.x.kmode?st.x.kname:st.x.name)||TX("Te"))).replace(/\{P\}/g,esc(P)).replace(/\{parod\}/g,xg()==="f"?TX("a férjed"):TX("a feleséged")).replace(/\{parommal\}/g,xg()==="f"?TX("a férjemmel"):TX("a feleségemmel")).replace(/\{fiamon\}/g,xg()==="f"?TX("a fiamon"):TX("a lányomon")).replace(/\{fia\}/g,xg()==="f"?TX("a fiam"):TX("a lányom")).replace(/\{fiat\}/g,xg()==="f"?TX("a fiát"):TX("a lányát")).replace(/\{anyanak\}/g,xg()==="m"?TX("apának"):TX("anyának")).replace(/\{Anya\}/g,xg()==="m"?TX("Apa"):TX("Anya")).replace(/\{anya\}/g,xg()==="m"?TX("apa"):TX("anya")).replace(/\{Ph\}/g,xg()==="f"?"his":"her").replace(/\{Pe\}/g,xg()==="f"?"he":"she")};
+ return esc(t).replace(/\{nev\}/g,esc((st.x.kmode?st.x.kname:st.x.name)||TX("Te"))).replace(/\{P\}/g,esc(P)).replace(/\{parod\}/g,xg()==="f"?TX("a férjed"):TX("a feleséged")).replace(/\{parommal\}/g,esc(huVal(P))).replace(/\{fiamon\}/g,xg()==="f"?TX("a fiamon"):TX("a lányomon")).replace(/\{fia\}/g,xg()==="f"?TX("a fiam"):TX("a lányom")).replace(/\{fiat\}/g,xg()==="f"?TX("a fiát"):TX("a lányát")).replace(/\{anyanak\}/g,xg()==="m"?TX("apának"):TX("anyának")).replace(/\{Anya\}/g,xg()==="m"?TX("Apa"):TX("Anya")).replace(/\{anya\}/g,xg()==="m"?TX("apa"):TX("anya")).replace(/\{Ph\}/g,xg()==="f"?"his":"her").replace(/\{Pe\}/g,xg()==="f"?"he":"she")};
 /* ---- az 1. felvonás ---- */
 const X1={
  start:{bg:"otthon_nappali",hid:TX("Ha nem jöttök, mindenki megtudja, milyen hálátlanok vagytok! A karácsony az enyém, én szabom meg a szabályokat!"),L:{w:"anyos",e:"happy",phone:1},R:{w:"you",e:"worried"},
@@ -1172,12 +1173,12 @@ const XP=[
  [2,"mstart",TX("Élő fenyő és az előző udvarló"),TX("Összehasonlítás"),"m"],
  [2,"menu",TX("A menü: „olyan… érdekes volt”"),TX("Bókba csomagolt sértés"),"f"],
  [2,"mmenu",TX("„A főzés nem férfinak való”"),TX("Bókba csomagolt sértés"),"m"],
- [2,"kutya",TX("Anyós és Pamacs beugranak"),TX("Határsértés: unoka, terhesség"),"all"],
+ [2,"kutya",TX("Anyós és a kutyája beugranak"),TX("Határsértés: unoka, terhesség"),"all"],
  [2,"lista",TX("Az ajándéklista"),TX("Beleszólás, közös döntés"),"all"],
  [2,"kuzenet",TX("„Mondd meg anyának…”"),TX("A gyereken keresztül üzen"),"kid"],
  [3,"start",TX("Az ültetés: a kutya a helyeden"),TX("Háttérbe szorítás"),"all"],
  [3,"palinka",TX("Pálinka az apóssal"),TX("Csoportnyomás"),"m"],
- [3,"pkutya",TX("Pamacs feldönt"),TX("Fordított sajnálat"),"preg"],
+ [3,"pkutya",TX("A kutya feldönt"),TX("Fordított sajnálat"),"preg"],
  [3,"leves",TX("„Mi hiányzik a levesből?”"),TX("Csapdakérdés"),"all"],
  [3,"pszag",TX("Rosszul leszel a szagoktól"),TX("Mindenen való megsértődés"),"preg"],
  [3,"kalacs","A kocsonya",TX("Etetés mint kontroll"),"f"],
@@ -1188,7 +1189,7 @@ const XP=[
  [3,"penz",TX("„Mennyit keresel?”"),TX("„Nem vagy elég jó”"),"m"],
  [3,"hit",TX("„Minek a templom?”"),TX("A hit kigúnyolása"),"all"],
  [3,"rokon",TX("Laci bácsi, a részeg rokon"),TX("A hallgatás szabálya"),"all"],
- [4,"start",TX("Pamacs ledönti a fát"),TX("Lekicsinylés"),"all"],
+ [4,"start",TX("A kutya ledönti a fát"),TX("Lekicsinylés"),"all"],
  [4,"rossz",TX("A rossz ajándék"),TX("„Csak vicc volt”"),"all"],
  [4,"sal",TX("A visszakapott sál"),TX("Lekicsinylés"),"all"],
  [4,"arany",TX("„Kata bezzeg…”"),TX("Aranygyerek"),"all"],
@@ -1240,20 +1241,20 @@ function vXPick(n){const c=fv(n.ch)[xr.pick],e=c[3]||{},h=e.h||0,b=e.b||0;
 function vXSetup(){
  const g=xpick?.g||xg();const me=xpick?.hero||st.x.hero;
  const opts=g==="f"?HEROES.m:[...HEROES.f,"feleseg"];
- const fam=xpick?.fam||st.x.fam,kids=xpick?.kids||st.x.kids,pl=LANG==="en"?(fam==="elvalt"?"Your ex-":"Your ")+(g==="f"?"husband":"wife"):(fam==="elvalt"?"A volt ":"A ")+(g==="f"?"férjed":"feleséged");
+ const fam=xpick?.fam||st.x.fam,kids=xpick?.kids||st.x.kids,pl=LANG==="en"?(fam==="elvalt"?"Your ex-partner":"Your partner"):(fam==="elvalt"?"A volt párod":"A párod");
  const face=(k,sel,attr)=>`<button class="xface" ${attr} aria-pressed="${sel}"><img src="img/x/${k==="feleseg"?"feleseg":"hero_"+k}_0.webp" alt=""></button>`;
  const mode=xpick?.mode||(st.x.kmode?"kid":"adult");
  const mtog=`<div class="panel pad fade">${xseg(TX("Mód"),"xmode",[["adult",TX("Felnőtt")],["kid",TX("Gyerek (8–12 év)")]],mode)}</div>`;
  if(mode==="kid")return `<div class="panel fade xhead"><img src="img/bg_k_osztaly.webp" alt=""><div><h2 class="h2">${TX("🎒 Gyerek mód")}</h2><p>${TX("Otthon és a suliban: hogyan állj ki magadért, kedvesen, de bátran.")}</p></div></div>`+mtog+vKSetup();
- return `<div class="panel fade xhead"><img src="img/bg_town_tel.webp" alt=""><div><h2 class="h2">${TX("🎄 Karácsonyi túlélés")}</h2><p>${TX("5 felvonás, a történet dec. 20-tól 24-ig tart. Te döntöd el, hogyan folytatódik.")}</p></div></div>
+ return `<div class="panel fade xhead"><img src="img/bg_town_tel.webp" alt=""><div><h2 class="h2">${TX("🎄 Karácsonyi túlélés")}</h2><p>${TX("5 felvonás. Te döntöd el, hogyan folytatódik.")}</p></div></div>
  ${mtog}<div class="panel pad fade"><p class="lab">${TX("Ki vagy te?")}</p><div class="seg">${[["f",TX("Nő")],["m",TX("Férfi")]].map(([v,t])=>`<button data-xg="${v}" aria-pressed="${g===v}">${t}</button>`).join("")}</div>
  <div class="xgrid">${HEROES[g].map(k=>face(k,me===k,`data-xhero="${k}"`)).join("")}</div>
  <div><p class="lab">${TX("A neved")}</p><input type="text" id="xnm" maxlength="16" placeholder="${g==="f"?TX("Például: Lili"):TX("Például: Máté")}" value="${esc(xpick?.name??st.x.name)}"></div>
- ${xseg(TX("Családi állapot"),"xfam",[["hazas",g==="f"?TX("Férjnél vagyok"):TX("Nős vagyok")],["szingli",TX("Szingli vagyok (hamarosan)")],["elvalt",TX("Elvált vagyok (hamarosan)")]],fam)}
+ ${xseg(TX("Családi állapot"),"xfam",[["hazas",TX("Kapcsolatban vagyok")],["szingli",TX("Szingli vagyok (hamarosan)")],["elvalt",TX("Elvált vagyok (hamarosan)")]],fam)}
  ${xseg(TX("Gyerekek"),"xkids",[["nincs",TX("Nincs gyerekem")],["terhes",g==="f"?TX("Várandós vagyok"):TX("Babát várunk")],["egy",TX("1 gyerekem van")],["egyterhes",g==="f"?TX("1 gyerek + várandós"):TX("1 gyerek + babát várunk")],["tobb",TX("2 vagy több gyerek")]],kids)}
  ${fam==="szingli"?"":`<p class="lab">${pl}</p><div class="xgrid">${opts.map(k=>face(k,(xpick?.pt||st.x.pt)===k,`data-xpt="${k}"`)).join("")}</div>
  <div><p class="lab">${LANG==="en"?pl+"'s name":pl+" neve"}</p><input type="text" id="xpn" maxlength="16" placeholder="${g==="f"?TX("Bence"):TX("Réka")}" value="${esc(xpick?.pname??st.x.pname)}"></div>`}
- ${fam!=="hazas"?`<div class="take"><b>${TX("Hamarosan!")}</b> A ${fam==="szingli"?"szingli":TX("elvált")} ${TX("történet (")}${fam==="szingli"?TX("anyu hív karácsonykor"):TX("a volt anyós hív a gyerekek karácsonya miatt")}${TX(") most készül. A próbában addig a házas történet játszható.")}</div>`:""}
+ ${fam!=="hazas"?`<div class="take"><b>${TX("Hamarosan!")}</b> A ${fam==="szingli"?"szingli":TX("elvált")} ${TX("történet (")}${fam==="szingli"?TX("anyu hív karácsonykor"):TX("a volt anyós hív a gyerekek karácsonya miatt")}${TX(") most készül. Addig a párkapcsolatos történet játszható.")}</div>`:""}
  ${seg2(TX("Korosztály"),"xage",AGES,xpick?.age||st.x.age)}
  <button class="btn main" id="xgo">${TX("Indulhat a karácsony!")}</button></div>`}
 const XFONTS=[["lagy",TX("Lágy"),"Nunito"],["meses",TX("Mesés"),"Playfair Display"],["jatekos",TX("Játékos"),"Baloo 2"],["kezi",TX("Kézírás"),"Patrick Hand"]];
@@ -1273,12 +1274,12 @@ function vXMap(){
  const lock=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="12" fill="#d6dbec" stroke="${K}" stroke-width="2"/><rect x="-6" y="-2" width="12" height="9" rx="1.5" fill="${K}"/><path d="M-3.5 -2 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="${K}" stroke-width="2.2"/></g>`;
  const sp=[["otthon",TX("Az én házam"),30,176,148,150,95,"house"],["anyos",TX("Anyósék háza"),205,176,145,150,278,"open"],["szulok",TX("A szülők háza"),374,172,114,150,430,TX("febr.")],["torony",TX("Munkahely"),512,128,142,200,583,TX("jan.")],["rendelo",TX("Rendelő"),668,192,166,135,750,TX("márc.")],["plaza",TX("Pláza"),842,194,192,135,938,TX("jan.")],["hivatal",TX("Hivatal"),1042,160,236,170,1130,TX("ápr.")],["park","Park",150,390,230,160,255,TX("febr."),548],["mentor",TX("Baddie Blue tornya"),1090,330,170,230,1180,TX("dec. 22."),566]];
  const hot=sp.map(([k,t,x,y,w,h,cx,m,ly])=>{const open=m==="open"||m==="house";
-  const a=m==="open"?`data-xact="${xnextAct()}"`:m==="house"?`data-xhouse="1"`:`data-soon="${esc(t)} · ${m}"`;
-  return `<g role="button" tabindex="0" class="mapnode bld" ${a} aria-label="${esc(t)}${open?"":", hamarosan"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" fill-opacity="0"/>${m==="open"?`<rect class="pulse" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#ffd34d" stroke-width="5"/><g transform="translate(${cx} ${y-6})"><g class="bob"><text text-anchor="middle" font-size="26">🎄</text></g></g>`:m==="house"?`<g transform="translate(${cx} ${y-4})"><text text-anchor="middle" font-size="15" fill="#ffd34d" stroke="${K}" stroke-width=".8">${"★".repeat(st.x.lvl)}</text></g>`:lock(cx,y+4)}${label(cx,ly||349,open?t:t+" · "+m,open)}</g>`}).join("");
+  const a=m==="open"?`data-xact="${xnextAct()}"`:m==="house"?`data-xhouse="1"`:`data-soon="${esc(t)} · ${TX("hamarosan")}"`;
+  return `<g role="button" tabindex="0" class="mapnode bld" ${a} aria-label="${esc(t)}${open?"":", hamarosan"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" fill-opacity="0"/>${m==="open"?`<rect class="pulse" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#ffd34d" stroke-width="5"/><g transform="translate(${cx} ${y-6})"><g class="bob"><text text-anchor="middle" font-size="26">🎄</text></g></g>`:m==="house"?`<g transform="translate(${cx} ${y-4})"><text text-anchor="middle" font-size="15" fill="#ffd34d" stroke="${K}" stroke-width=".8">${"★".repeat(st.x.lvl)}</text></g>`:lock(cx,y+4)}${label(cx,ly||349,t,open)}</g>`}).join("");
  let fx="";for(let i=0;i<90;i++)fx+=`<circle class="fall" cx="${(R()*W).toFixed(0)}" cy="0" r="${(1.5+R()*2.5).toFixed(1)}" fill="#fff" stroke="#9fb0e0" stroke-width=".6" style="animation-duration:${(6+R()*7).toFixed(1)}s;animation-delay:-${(R()*12).toFixed(1)}s"/>`;
  const svg=`<svg viewBox="0 0 ${W} ${HH}" class="townsvg" role="group" aria-label="${TX("A téli városka")}"><image href="img/bg_town_tel.webp" x="0" y="0" width="${W}" height="${HH}" preserveAspectRatio="xMidYMid slice"/>${hot}<g role="button" tabindex="0" class="mapnode bld" data-xgod="1" aria-label="${TX("A galamb")}"><g class="bob"><g transform="translate(1238 608) scale(1.05)" class="flap">${DOVEP(K)}</g></g></g>${fx}</svg>`;
  const acts=XACTS.map(a=>{const done=st.x.acts[a.n],open=xopenAct(a.n);
-  return `<button class="node" ${open?`data-xact="${a.n}"`:`data-soon="${a.t} · ${a.d}"`}><span class="dot" style="${done?"background:#7fe0b5":open?"":"background:#d6dbec"}">${done?"✓":open?a.n:"🔒"}</span><span><b>${ACT(a.n)} · ${a.t}</b><br><small>${a.d}${done?(a.n===1?TX(" · kész: ")+esc(XPATH[st.x.path]||""):TX(" · kész ✓")):open?TX(" · játszható"):TX(" · előbb az előzőt játszd végig")}</small></span></button>`}).join("");
+  return `<button class="node" ${open?`data-xact="${a.n}"`:`data-soon="${a.t} · ${TX("előbb az előzőt játszd végig")}"`}><span class="dot" style="${done?"background:#7fe0b5":open?"":"background:#d6dbec"}">${done?"✓":open?a.n:"🔒"}</span><span><b>${ACT(a.n)} · ${a.t}</b><br><small>${done?(a.n===1?TX("kész: ")+esc(XPATH[st.x.path]||""):TX("kész ✓")):open?TX("játszható"):TX("előbb az előzőt játszd végig")}</small></span></button>`}).join("");
  return `<div class="panel fade" style="display:flex;align-items:center;gap:10px;padding:10px"><img class="xav" src="${fimg("you","happy")}" alt=""><div style="flex:1"><h2 class="h2" style="font-size:20px;line-height:1.15">${TX("Boldog karácsonyt,")} ${esc(st.x.name)}!</h2><p style="margin:0;font-size:14px">${TX("Karácsonyi visszaszámlálás")}</p></div><button class="btn" id="xedit">${TX("Szereplők")}</button></div>
  <div class="panel fade mapwrap townwrap" id="town">${svg}</div>
  <p class="small" style="text-align:center">${TX("← Húzd oldalra a városkát · koppints Anyósék házára →")}</p>
@@ -1373,7 +1374,7 @@ function vXEnd(){
 const XCSS=`.xhead{display:flex;gap:10px;align-items:center;padding:10px}.xhead img{width:110px;height:74px;object-fit:cover;border-radius:10px;border:2.5px solid var(--ink)}.xhead p{margin:0;font-size:14px}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .xface{padding:0;border:3px solid var(--ink);border-radius:14px;background:linear-gradient(#e8f0ff,#fff);aspect-ratio:1;overflow:hidden;cursor:pointer;display:grid;place-items:end center}
-.xface img{width:100%;height:100%;object-fit:cover;object-position:top}.xface[aria-pressed=true]{outline:4px solid var(--sun);box-shadow:0 0 0 7px var(--ink);transform:scale(1.03)}
+.xface img{width:100%;height:100%;object-fit:contain;object-position:center bottom;padding-top:7%;box-sizing:border-box}.xface[aria-pressed=true]{outline:4px solid var(--sun);box-shadow:0 0 0 7px var(--ink);transform:scale(1.03)}
 .xav{width:62px;height:62px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;object-position:top;background:#dfe8ff}
 .xsc{aspect-ratio:1/1;overflow:hidden;border-bottom:3px solid var(--ink);background:#223}
 .xbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1460,7 +1461,7 @@ function xClick(b){
  if(b.id==="xkfin"){st.x.kacts=st.x.kacts||{};st.x.kacts[xr.act]=1;xr.cards.forEach(c=>{if(!st.x.cards.includes(c))st.x.cards.push(c)});st.gems+=xr.m.h>=2?5:2;save();screen="xkend";render();return 1}
  if(b.id==="xgo"){xkeep();const p=xpick||{},g=p.g||xg(),hero=p.hero||st.x.hero,pt=p.pt||st.x.pt;
   if(!hero||HEROES[g].indexOf(hero)<0){toast(TX("Válaszd ki, ki vagy te!"));return 1}
-  const fam=p.fam||st.x.fam;if(fam!=="szingli"&&(!pt||(g==="f"?HEROES.m:[...HEROES.f,"feleseg"]).indexOf(pt)<0)){toast(g==="f"?TX("Válaszd ki a férjedet!"):TX("Válaszd ki a feleségedet!"));return 1}
+  const fam=p.fam||st.x.fam;if(fam!=="szingli"&&(!pt||(g==="f"?HEROES.m:[...HEROES.f,"feleseg"]).indexOf(pt)<0)){toast(TX("Válaszd ki a párodat!"));return 1}
   Object.assign(st.x,{kmode:false,hero,pt,name:(p.name??st.x.name).trim()||(g==="f"?TX("Lili"):TX("Máté")),pname:(p.pname??st.x.pname).trim()||(g==="f"?TX("Bence"):TX("Réka")),age:p.age||st.x.age,fam,kids:p.kids||st.x.kids});xpick=null;save();screen="xmap";render();return 1}
  if(b.id==="xedit"){xpick={g:xg(),hero:st.x.hero,pt:st.x.pt,name:st.x.name,pname:st.x.pname,age:st.x.age,mode:st.x.kmode?"kid":"adult",khero:st.x.khero,kname:st.x.kname};screen="xsetup";render();return 1}
  if(b.dataset.xhouse){xopen=xopen==="house"?null:"house";render();setTimeout(()=>document.querySelector(".xhouse")?.scrollIntoView({behavior:"smooth",block:"center"}),50);return 1}
