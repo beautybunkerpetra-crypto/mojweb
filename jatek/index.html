@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=33"></script>
+<script src="en.js?v=34"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1110,7 +1110,9 @@ const X5={
 const XJ={
  start:{bg:"josno",L:{w:"josno",e:"happy"},R:{w:"you",e:"worried"},
   cap:TX("Az anyós miatt napok óta feszült a csend köztetek. {P} alig szól hozzád. Este kimész a tópartra, hogy kiszellőztesd a fejed. A part mentén egy színes vándorkocsi áll, az ablakában kristálygömb ragyog. Az ajtón tábla: „Madame Zafira – megmutatom, mi vár rád.” Egy pillanatig habozol, aztán bekopogsz."),
-  talk:[["mil",TX("Madame Zafira"),TX("Gyere csak, kedvesem. Már vártalak. Láttam a kristálygömbben, hogy jössz.")],["mil",TX("Madame Zafira"),TX("Van valaki a környezetedben, aki rosszat akar neked.")],["think",TX("{nev}, magadban"),TX("Az anyós! Honnan tudja?!")]],next:"s2"},
+  talk:[["mil",TX("Madame Zafira"),TX("Gyere csak, kedvesem. Már vártalak. Láttam a kristálygömbben, hogy jössz.")]],next:"bent"},
+ bent:{bg:"josno_belso",L:{w:"josno",e:"calm"},R:{w:"you",e:"worried"},
+  talk:[["mil",TX("Madame Zafira"),TX("Van valaki a környezetedben, aki rosszat akar neked.")],["think",TX("{nev}, magadban"),TX("Az anyós! Honnan tudja?!")]],next:"s2"},
  s2:{bg:"josno_belso",L:{w:"josno",e:"calm"},R:{w:"you",e:"shock"},card:"barnum",
   hid:TX("Ezek a mondatok szinte mindenkire igazak. Az arcodról olvasom le, hogy talált. Te mesélsz, én csak visszamondom."),
   talk:[["mil",TX("Madame Zafira"),TX("Egy idősebb nő árnyéka van a házadon. És van valaki az életedben, akit nagyon szeretsz, és meg akarod védeni. Hamarosan válaszút elé kerülsz.")],["think",TX("{nev}, magadban"),TX("{P}… Őt akarom megvédeni! Ez a nő mindent tud!")],["mil",TX("Madame Zafira"),TX("Ne félj: ez a védőtalizmán mindentől megóv. Csak 49,90 €. A QR-kód ott van az asztalon.")]],
