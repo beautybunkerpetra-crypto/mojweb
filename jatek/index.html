@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=31"></script>
+<script src="en.js?v=32"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1487,7 +1487,7 @@ body.intro header,body.intro .app>.small{display:none}
 .bbl button{font:inherit;font-size:18px;font-weight:700;padding:11px 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink)}
 .bbl button.lang2{font-size:15px;padding:8px 12px;background:#eef2ff}.bbl button.on{background:#ffe27a}.bbl small{color:#fff;text-align:center;font-size:13px;text-shadow:0 1px 3px #000}
 @keyframes bbin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.xintro{position:relative;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center;background:#1d2350}
+.xintro{position:relative;min-height:min(calc(100vw - 32px),560px);clip-path:inset(0 round 22px);padding:18px 0;display:grid;place-items:center;background:#1d2350}
 .xibg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(4px) brightness(.5) saturate(1.2);transform:scale(1.08)}
 .xsnowf i{position:absolute;top:-20px;color:#fff;opacity:.8;font-style:normal;font-size:14px;animation:xsf linear infinite}
 @keyframes xsf{to{transform:translateY(460px) rotate(200deg)}}
