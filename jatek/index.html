@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=26"></script>
+<script src="en.js?v=27"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1332,7 +1332,7 @@ function vXMap(){
  const lock=(x,y)=>`<g transform="translate(${x} ${y}) scale(${Z})"><circle r="12" fill="#d6dbec" stroke="${K}" stroke-width="2"/><rect x="-6" y="-2" width="12" height="9" rx="1.5" fill="${K}"/><path d="M-3.5 -2 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="${K}" stroke-width="2.2"/></g>`;
  const icon=(x,y,e)=>`<g transform="translate(${x} ${y})"><g class="bob"><text text-anchor="middle" font-size="${26*Z}">${e}</text></g></g>`;
  const sp=[["otthon",TX("Az én házam"),715,630,265,270,850,"house",628],["anyos",TX("Anyósék háza"),385,560,305,320,540,"open",560],["iskola",TX("Iskola"),1195,840,373,375,1380,"soon",855],["kavezo",TX("Nézz be Baddie Blue-hoz!"),40,1135,335,280,240,"cafe",1135],["isten",TX("Isten háza"),565,940,315,370,720,"isten",915],
-  ["szulok",TX("A szülők háza"),30,200,320,320,190,"soon",215],["torony",TX("Munkahely"),825,395,230,260,940,"soon",395],["plaza",TX("Pláza"),1060,190,508,240,1300,"soon",200],["rendelo",TX("Rendelő"),1145,560,295,240,1290,"soon",560],["ovoda",TX("Óvoda és játszóház"),130,1410,610,330,440,"soon",1408],["park","Park",360,1700,360,230,530,"soon",1700],["josno",TX("Madame Zafira jóslatai"),505,290,220,200,613,"zafira",290]];
+  ["szulok",TX("A szülők háza"),30,200,320,320,190,"soon",215],["torony",TX("Munkahely"),825,395,230,260,940,"soon",395],["plaza",TX("Pláza"),1060,190,508,240,1300,"soon",200],["rendelo",TX("Rendelő"),1145,560,295,240,1290,"soon",560],["ovoda",TX("Óvoda és játszóház"),130,1410,610,330,440,"soon",1408],["park","Park",360,1700,360,230,530,"soon",1700],["josno",TX("Madame Zafira jóslatai"),505,290,220,200,613,"soon",290]];
  const hot=sp.map(([k,t,x,y,w,h,cx,m,ly])=>{const open=m!=="soon";
   const a=m==="open"?`data-xact="${xnextAct()}"`:m==="house"?`data-xhouse="1"`:m==="cafe"?`data-map="mentor"`:m==="isten"?`id="xisten"`:m==="zafira"?`data-xside="j"`:`data-soon="${esc(t)} · ${TX("hamarosan")}"`;
   const top=m==="open"?`<rect class="pulse" x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="none" stroke="#ffd34d" stroke-width="14"/>`:m==="house"?"":"";
