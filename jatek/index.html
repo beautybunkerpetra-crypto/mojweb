@@ -123,6 +123,7 @@ details p{margin:0;padding:0 14px 14px}
 .pulse{animation:pu 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes pu{50%{transform:scale(1.18);opacity:.4}}
 .seq{opacity:0;animation:pop .4s ease-out forwards}
+.bbcafe{aspect-ratio:3/2;overflow:hidden;border-radius:18px 18px 0 0}.bbcafe .bgc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bbcafe .bbf{position:absolute;left:22%;bottom:0;height:58%;max-width:34%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 6px rgba(20,15,40,.45))}
 .scw{position:relative}
 .talk.over{position:absolute;left:0;right:0;top:0;padding:8px 8px 0;gap:8px}
 .over .bub{position:relative;max-width:70%;font-size:16px;line-height:1.2;padding:6px 10px;box-shadow:2px 3px 0 var(--ink);animation:bpop .5s cubic-bezier(.3,1.7,.5,1) forwards,bflo 3.2s ease-in-out infinite;transform-origin:15% 120%}
@@ -242,7 +243,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=6"></script>
+<script src="en.js?v=7"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -579,7 +580,7 @@ function confBar(){return `<div class="conf" aria-label="Önbizalom: ${st.conf} 
 function vMentor(){
  HOP={};
  if(st.conf<5){st.conf=5;save();setTimeout(()=>toast(TX("Az önbizalmad újra tele 💙")),300)}
- return `<div class="panel fade"><div class="scw">${scene({bg:"mentor",mil:"calm",you:"calm",top:1})}<div class="talk over"><div class="bub mentor seq" style="animation-delay:.3s,.8s"><b>${TX("Baddie Blue")}</b>${TX("Szia,")} ${esc(st.char.name)}${TX("! Ülj le nyugodtan. Miben segíthetek ma?")}</div></div></div><div class="caption" style="background:#7fe0b5">${TX("Mentor-szoba")}</div></div>
+ return `<div class="panel fade"><div class="scw bbcafe"><img class="bgc" src="img/bg_bb_kavezo.webp" alt=""><img class="bbf" src="img/x/mentor_1.webp" alt="${TX("Baddie Blue")}"></div><div class="talk" style="padding:10px 12px"><div class="bub mentor seq" style="animation-delay:.3s,.8s"><b>${TX("Baddie Blue")}</b>${TX("Szia,")} ${esc(st.x.name||st.char.name||"")}${TX("! Ülj le nyugodtan. Miben segíthetek ma?")}</div></div><div class="caption" style="background:#7fe0b5">${TX("Baddie Blue kedvenc helye")}<br><small style="font-weight:600">${TX("Beszéljétek meg mindent egy finom kávé vagy limonádé mellett.")}</small></div></div>
  <div class="list">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>
  <div class="panel pad" style="font-size:14px"><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>116 123</b> ${TX("(ingyenes).")}</p></div>`}
 /* ================= KARÁCSONYI TÚLÉLÉS (mini-teszt) ================= */
