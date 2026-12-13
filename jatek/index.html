@@ -89,7 +89,7 @@ details p{margin:0;padding:0 14px 14px}
 .dovebtn{background:#f3f0ff}.bub.godb{background:#f6f3ff;border-color:#5b4bb5}.bub.godb i{display:block;margin:4px 0;font-size:18px}.bub.godb small{font:700 12px "Baloo 2";color:#5b4bb5}
 .townwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;cursor:grab;scrollbar-width:thin}
 .townwrap.drag{cursor:grabbing}
-.townsvg2{display:block;width:100%;height:auto}.fall2{animation:fal2 linear infinite}@keyframes fal2{from{transform:translateY(-20px)}to{transform:translateY(2400px)}}
+.townsvg2{display:block;width:100%;height:auto}.townbig{height:min(66vh,600px);overflow:auto;-webkit-overflow-scrolling:touch;cursor:grab;scrollbar-width:none}.townbig::-webkit-scrollbar{display:none}.townbig .townsvg2{width:175%;max-width:none}.townbig.drag{cursor:grabbing}.fall2{animation:fal2 linear infinite}@keyframes fal2{from{transform:translateY(-20px)}to{transform:translateY(2400px)}}
 .townsvg{display:block;width:980px;max-width:none;height:auto}
 .bld{cursor:pointer}.bld:focus{outline:none}.bld:focus-visible rect{stroke:#ffd34d}
 .driftw{animation:dftw 80s linear infinite}@keyframes dftw{from{transform:translateX(-60px)}to{transform:translateX(960px)}}
@@ -245,7 +245,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=14"></script>
+<script src="en.js?v=15"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1282,23 +1282,23 @@ function houseCard(){
  <div class="pad"><h2 class="h2">${TX("Az én karácsonyi házam")}</h2><div class="xstars" aria-label="${LANG==="en"?"Level "+L+" of 5":L+". szint az 5-ből"}">${[1,2,3,4,5].map(i=>`<span class="${i<=L?"on":""}">★</span>`).join("")}</div>
  <p style="font-size:14px">${TX("Minden felvonás után szépülhet a házad, ha kiálltál magadért. Szenteste kigyulladhat a gyertya az ablakban. 🕯️")}</p>${dz.length?`<p style="font-size:14px">${dz.map(d=>d[1]+" "+d[2]).join(" · ")}</p>`:""}</div></div>`}
 function vXMap(){
- const W=1568,HH=2352,K="#1e2a6e",R=Math.random,Z=3.4;
+ const W=1568,HH=2352,K="#1e2a6e",R=Math.random,Z=2.3;
  const label=(x,y,t,on)=>`<g transform="translate(${x} ${y}) scale(${Z})"><rect x="${-t.length*3.6-8}" y="-11" width="${t.length*7.2+16}" height="20" rx="10" fill="${on?"#fff":"#eef0f6"}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="12" fill="${on?K:"#6b7190"}">${esc(t)}</text></g>`;
  const lock=(x,y)=>`<g transform="translate(${x} ${y}) scale(${Z})"><circle r="12" fill="#d6dbec" stroke="${K}" stroke-width="2"/><rect x="-6" y="-2" width="12" height="9" rx="1.5" fill="${K}"/><path d="M-3.5 -2 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="${K}" stroke-width="2.2"/></g>`;
  const icon=(x,y,e)=>`<g transform="translate(${x} ${y})"><g class="bob"><text text-anchor="middle" font-size="${26*Z}">${e}</text></g></g>`;
- const sp=[["otthon",TX("Az én házam"),715,630,265,270,850,"house",628],["anyos",TX("Anyósék háza"),385,560,305,320,540,"open",560],["iskola",TX("Iskola"),1195,840,373,375,1380,"soon",855],["kavezo",TX("Kávézó"),40,1135,335,280,210,"cafe",1135],["isten",TX("Isten háza"),565,940,315,370,720,"isten",915],
-  ["szulok",TX("A szülők háza"),30,200,320,320,190,"soon",215],["torony",TX("Munkahely"),825,395,230,260,940,"soon",395],["plaza",TX("Pláza"),1060,190,508,240,1300,"soon",200],["rendelo",TX("Rendelő"),1145,560,295,240,1290,"soon",560],["ovoda",TX("Óvoda és játszóház"),130,1410,610,330,440,"soon",1408],["park","Park",360,1700,360,230,530,"soon",1700],["vasar",TX("Karácsonyi vásár"),1000,1440,560,420,1270,"soon",1455],["telek",TX("Hamarosan"),420,320,420,170,600,"soon",335]];
+ const sp=[["otthon",TX("Az én házam"),715,630,265,270,850,"house",628],["anyos",TX("Anyósék háza"),385,560,305,320,540,"open",560],["iskola",TX("Iskola"),1195,840,373,375,1380,"soon",855],["kavezo",TX("Baddie Blue kávézója"),40,1135,335,280,235,"cafe",1135],["isten",TX("Isten háza"),565,940,315,370,720,"isten",915],
+  ["szulok",TX("A szülők háza"),30,200,320,320,190,"soon",215],["torony",TX("Munkahely"),825,395,230,260,940,"soon",395],["plaza",TX("Pláza"),1060,190,508,240,1300,"soon",200],["rendelo",TX("Rendelő"),1145,560,295,240,1290,"soon",560],["ovoda",TX("Óvoda és játszóház"),130,1410,610,330,440,"soon",1408],["park","Park",360,1700,360,230,530,"soon",1700],["telek",TX("Hamarosan"),420,320,420,170,600,"soon",335]];
  const hot=sp.map(([k,t,x,y,w,h,cx,m,ly])=>{const open=m!=="soon";
   const a=m==="open"?`data-xact="${xnextAct()}"`:m==="house"?`data-xhouse="1"`:m==="cafe"?`data-map="mentor"`:m==="isten"?`id="xisten"`:`data-soon="${esc(t)} · ${TX("hamarosan")}"`;
   const top=m==="open"?`<rect class="pulse" x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="none" stroke="#ffd34d" stroke-width="14"/>`:m==="house"?"":"";
   return `<g role="button" tabindex="0" class="mapnode bld" ${a} aria-label="${esc(t)}${open?"":", hamarosan"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="#fff" fill-opacity="0"/>${top}${label(cx,ly,m==="house"?t+" "+"★".repeat(st.x.lvl):t,open)}</g>`}).join("");
- let fx="";for(let i=0;i<110;i++)fx+=`<circle class="fall2" cx="${(R()*W).toFixed(0)}" cy="0" r="${(4+R()*6).toFixed(1)}" fill="#fff" stroke="#9fb0e0" stroke-width="1.5" style="animation-duration:${(9+R()*9).toFixed(1)}s;animation-delay:-${(R()*16).toFixed(1)}s"/>`;
+ let fx="";for(let i=0;i<110;i++)fx+=`<circle class="fall2" cx="${(R()*W).toFixed(0)}" cy="0" r="${(2.5+R()*3.5).toFixed(1)}" fill="#fff" stroke="#9fb0e0" stroke-width="1.5" style="animation-duration:${(9+R()*9).toFixed(1)}s;animation-delay:-${(R()*16).toFixed(1)}s"/>`;
  const svg=`<svg viewBox="0 0 ${W} ${HH}" class="townsvg2" role="group" aria-label="${TX("A téli városka")}"><image href="img/bg_town_map.webp" x="0" y="0" width="${W}" height="${HH}"/>${hot}<g role="button" tabindex="0" class="mapnode bld" data-xgod="1" aria-label="${TX("A galamb")}"><g class="bob"><g transform="translate(1440 2230) scale(3.2)" class="flap">${DOVEP(K)}</g></g></g>${fx}</svg>`;
  const acts=XACTS.map(a=>{const done=st.x.acts[a.n],open=xopenAct(a.n);
   return `<button class="node" ${open?`data-xact="${a.n}"`:`data-soon="${a.t} · ${TX("előbb az előzőt játszd végig")}"`}><span class="dot" style="${done?"background:#7fe0b5":open?"":"background:#d6dbec"}">${done?"✓":open?a.n:"🔒"}</span><span><b>${ACT(a.n)} · ${a.t}</b><br><small>${done?(a.n===1?TX("kész: ")+esc(XPATH[st.x.path]||""):TX("kész ✓")):open?TX("játszható"):TX("előbb az előzőt játszd végig")}</small></span></button>`}).join("");
  return `<div class="panel fade" style="display:flex;align-items:center;gap:10px;padding:10px"><img class="xav" src="${fimg("you","happy")}" alt=""><div style="flex:1"><h2 class="h2" style="font-size:20px;line-height:1.15">${TX("Boldog karácsonyt,")} ${esc(st.x.name)}!</h2><p style="margin:0;font-size:14px">${TX("Karácsonyi visszaszámlálás")}</p></div><button class="btn" id="xedit">${TX("Szereplők")}</button></div>
- <div class="panel fade mapwrap" id="town" style="overflow:hidden">${svg}</div>
- <p class="small" style="text-align:center">${TX("Koppints egy házra! Anyósék háza vár: ott kezdődik a karácsony.")}</p>
+ <div class="panel fade mapwrap townbig" id="town">${svg}</div>
+ <p class="small" style="text-align:center">${TX("Húzd a városkát bármerre, és koppints egy házra! Anyósék háza vár: ott kezdődik a karácsony.")}</p>
  ${xopen==="house"?houseCard():""}
  <button class="node" id="xisten"><span class="dot" style="background:#fff3c4">🕊️</span><span><b>${TX("Isten háza")}</b><br><small>${TX("Az összegyűjtött igéid")} · ${Object.keys(st.x.verses||{}).length}</small></span></button>
  <button class="node" data-map="mentor"><span class="dot" style="background:#7fe0b5">☕</span><span><b>${TX("Baddie Blue kávézója")}</b><br><small>${TX("Beszélgess vele egy limonádé mellett")}</small></span></button>
@@ -1567,6 +1567,7 @@ function render(){
  document.body.classList.toggle("intro",screen==="intro");
  stage.innerHTML=screen==="intro"?vIntro():screen==="xprac"?vXPractice():screen==="xsetup"?vXSetup():screen==="xmap"?(st.x.kmode?vKMap():vXMap()):screen==="xkend"?vKEnd():screen==="xstory"?vXStory():screen==="xend"?vXEnd():screen==="create"?vCreate():screen==="map"?vMap():screen==="mentor"?vMentor():screen==="isten"?vIsten():vStory();
  window.scrollTo({top:0});
+ {const tw=document.querySelector(".townbig");if(tw){tw.scrollLeft=tw.scrollWidth*0.44-tw.clientWidth/2;tw.scrollTop=tw.scrollHeight*0.34-tw.clientHeight/2}}
  MUS.upd();
 }
 stage.addEventListener("click",e=>{
@@ -1598,8 +1599,8 @@ stage.addEventListener("click",e=>{
  if(b.id==="copy"){navigator.clipboard.writeText(S[hist[hist.length-1]].say).then(()=>toast(TX("Kimásolva")),()=>toast(TX("Nem sikerült másolni")))}
 });
 stage.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".mapnode");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
-{let dg=null;stage.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("#town");if(!t||e.pointerType!=="mouse")return;dg={t,x:e.clientX,sl:t.scrollLeft,m:0}});
- window.addEventListener("pointermove",e=>{if(!dg)return;const dx=e.clientX-dg.x;if(Math.abs(dx)>4){dg.m=1;dg.t.classList.add("drag")}dg.t.scrollLeft=dg.sl-dx});
+{let dg=null;stage.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("#town");if(!t||e.pointerType!=="mouse")return;dg={t,x:e.clientX,y:e.clientY,sl:t.scrollLeft,stp:t.scrollTop,m:0}});
+ window.addEventListener("pointermove",e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.abs(dx)+Math.abs(dy)>4){dg.m=1;dg.t.classList.add("drag")}dg.t.scrollLeft=dg.sl-dx;dg.t.scrollTop=dg.stp-dy});
  window.addEventListener("pointerup",()=>{if(dg){dg.t.classList.remove("drag");if(dg.m){const t=dg.t;t.dataset.dragged="1";setTimeout(()=>delete t.dataset.dragged,50)}}dg=null})}
 stage.addEventListener("change",e=>{if(e.target.id==="job")draft.job=e.target.value});
 stage.addEventListener("input",e=>{if(e.target.id==="nm")draft.name=e.target.value});
