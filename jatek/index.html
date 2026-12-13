@@ -244,7 +244,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=11"></script>
+<script src="en.js?v=12"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1267,7 +1267,7 @@ function vXSetup(){
  ${fam==="szingli"?"":`<p class="lab">${pl}</p><div class="xgrid">${opts.map(k=>face(k,(xpick?.pt||st.x.pt)===k,`data-xpt="${k}"`)).join("")}</div>
  <div><p class="lab">${LANG==="en"?pl+"'s name":pl+" neve"}</p><input type="text" id="xpn" maxlength="16" placeholder="${g==="f"?TX("Bence"):TX("Réka")}" value="${esc(xpick?.pname??st.x.pname)}"></div>`}
  ${fam!=="hazas"?`<div class="take"><b>${TX("Hamarosan!")}</b> A ${fam==="szingli"?"szingli":TX("elvált")} ${TX("történet (")}${fam==="szingli"?TX("anyu hív karácsonykor"):TX("a volt anyós hív a gyerekek karácsonya miatt")}${TX(") most készül. Addig a párkapcsolatos történet játszható.")}</div>`:""}
- ${seg2(TX("Korosztály"),"xage",AGES,xpick?.age||st.x.age)}
+ 
  <button class="btn main" id="xgo">${TX("Indulhat a karácsony!")}</button></div>`}
 const XFONTS=[["lagy",TX("Lágy"),"Nunito"],["meses",TX("Mesés"),"Playfair Display"],["jatekos",TX("Játékos"),"Baloo 2"],["kezi",TX("Kézírás"),"Patrick Hand"]];
 const xfontApply=()=>{document.body.classList.add("soft");XFONTS.forEach(f=>document.body.classList.toggle("f-"+f[0],st.x.font===f[0]&&f[0]!=="jatekos"))};
