@@ -123,6 +123,7 @@ details p{margin:0;padding:0 14px 14px}
 .pulse{animation:pu 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes pu{50%{transform:scale(1.18);opacity:.4}}
 .seq{opacity:0;animation:pop .4s ease-out forwards}
+.isten{background:linear-gradient(#fffdf4,#fff3c9);text-align:center}.istenh{padding:18px 16px}.istend{font-size:40px}.istenv{display:flex;flex-direction:column;gap:6px;background:linear-gradient(#fffef8,#fff7dc)}.istenv b{color:#9a6b00}.istenv i{font-family:Lora,Georgia,serif;line-height:1.45}.istenv p{margin:0;color:var(--mute,#555);font-size:14px}.istenv.lock{opacity:.75}
 .bbcafe{aspect-ratio:3/2;overflow:hidden;border-radius:18px 18px 0 0}.bbcafe .bgc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bbcafe .bbf{position:absolute;left:22%;bottom:0;height:58%;max-width:34%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 6px rgba(20,15,40,.45))}
 .scw{position:relative}
 .talk.over{position:absolute;left:0;right:0;top:0;padding:8px 8px 0;gap:8px}
@@ -243,7 +244,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=9"></script>
+<script src="en.js?v=10"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -577,6 +578,13 @@ function vStory(){
  const gd=GOD[id],god=!gd?"":godOpen===id?`<div class="bub godb fade" style="max-width:100%"><b>${DOVE} ${TX("A Szentlélek súgja")}</b>${gd.v?`<i>„${esc(gd.v)}”</i> <small>(${esc(gd.ref)})</small><br>`:`<small>(${esc(gd.ref)})</small><br>`}${esc(gd.tip)}</div>`:`<button class="btn dovebtn" id="god">${DOVE} ${TX("Mit súg neked Isten?")}</button>`;
  return h+`</div><div class="seq" style="display:flex;flex-direction:column;gap:12px;animation-delay:${(n.talk.length*1.1+.3).toFixed(1)}s"><p class="q">${n.q}</p>${god}${tip}<div class="list">${n.ch.map((c,i)=>`<button class="choice${c[3]?" spicy":""}" data-go="${c[2]}"><span class="k">${c[3]?"!":"ABC"[i]}</span><span>${fill(c[0])}<em>${c[1]}</em></span></button>`).join("")}</div></div>`}
 function confBar(){return `<div class="conf" aria-label="Önbizalom: ${st.conf} az 5-ből"><span>${TX("Önbizalom")}</span><div class="hearts">${[1,2,3,4,5].map(i=>heart(i<=st.conf)).join("")}</div></div>`}
+function allVerseRefs(){const r=new Set();try{Object.values(XGOD).forEach(g=>g&&g.ref&&r.add(g.ref));[1,2,3,4,5].forEach(a=>Object.values(XS[a]||{}).forEach(n=>{if(n&&n.god&&typeof n.god!=="function"&&n.god.ref)r.add(n.god.ref)}))}catch(e){}return r}
+function vIsten(){
+ const got=st.x.verses||{},keys=Object.keys(got),all=allVerseRefs();keys.forEach(k=>all.add(k));const left=Math.max(0,all.size-keys.length);
+ return `<div class="panel fade isten"><div class="istenh"><div class="istend">🕊️</div><h2 class="h2">${TX("Isten háza")}</h2><p>${TX("Itt gyűlnek össze az igék, amelyeket a játék közben kaptál. Olvasd el őket bármikor, amikor erőt szeretnél.")}</p><small>${keys.length} / ${all.size} ${TX("ige")}</small></div></div>
+ <button class="btn" id="tomap" style="align-self:flex-start">${TX("← Vissza a városkába")}</button>
+ <div class="list">${keys.map(k=>`<div class="panel pad istenv"><b>${esc(k)}</b><i>„${esc(got[k].v)}”</i>${got[k].tip?`<p>${esc(got[k].tip)}</p>`:""}</div>`).join("")}
+ ${left?`<div class="panel pad istenv lock"><b>🔒 ${left} ${TX("ige még vár rád")}</b><p>${TX("Játssz tovább, és minden új jelenetben kaphatsz egy újat.")}</p></div>`:""}</div>`}
 function vMentor(){
  HOP={};
  if(st.conf<5){st.conf=5;save();setTimeout(()=>toast(TX("Az önbizalmad újra tele 💙")),300)}
@@ -1288,6 +1296,7 @@ function vXMap(){
  <div class="panel fade mapwrap townwrap" id="town">${svg}</div>
  <p class="small" style="text-align:center">${TX("← Húzd oldalra a városkát · koppints Anyósék házára →")}</p>
  ${xopen==="house"?houseCard():""}
+ <button class="node" id="xisten"><span class="dot" style="background:#fff3c4">🕊️</span><span><b>${TX("Isten háza")}</b><br><small>${TX("Az összegyűjtött igéid")} · ${Object.keys(st.x.verses||{}).length}</small></span></button>
  <button class="node" data-map="mentor"><span class="dot" style="background:#7fe0b5">☕</span><span><b>${TX("Baddie Blue kávézója")}</b><br><small>${TX("Beszélgess vele egy limonádé mellett")}</small></span></button>
  <div class="list">${acts}</div>
  <button class="btn main" id="xprac" style="align-self:center">${TX("🎯 Gyakorló: minden jelenet külön")}</button>
@@ -1322,6 +1331,7 @@ function xFb(d){const h=d.h||0,b=d.b||0,p=d.p||0,k=st.x.kmode;
 function vXStory(){
  const n=xnode(),talk=typeof n.talk==="function"?n.talk(xr):n.talk,del=(talk.length*2.4+.4).toFixed(1);
  if(n.card&&!xr.cards.includes(n.card))xr.cards.push(n.card);
+ if(n.god&&xr.practice==null){try{const g=fv(n.god);if(g&&g.ref){st.x.verses=st.x.verses||{};if(!st.x.verses[g.ref]){st.x.verses[g.ref]={v:g.v||"",tip:g.tip||""};save()}}}catch(e){}}
  const top=xr.practice!=null?`<div class="row" style="justify-content:space-between;align-items:center"><button class="ib" id="xplist">${TX("← Jelenetek")}</button><span class="xact">${TX("Gyakorlás ·")} ${XP[xr.practice][2]}</span></div>`:`<div class="row" style="justify-content:space-between;align-items:center"><button class="ib" id="xback" ${xr.h.length?"":"disabled"}>${TX("← Vissza")}</button><span class="xact">${xkact()?XK[xr.act].ic+" "+XK[xr.act].t:ACT(xr.act||1)+" · "+XACTS[(xr.act||1)-1].t}</span></div>`;
  const cap=n.capf?n.capf(xr):n.cap,fbb=xr.fb&&xr.fb.id===xr.id&&xr.fb.t&&xr.practice==null?`<div class="xfb fade">${xr.fb.t}</div>`:"";
  if(cap&&!n.dream&&!xr.seen[xr.id])return top+fbb+`<div class="panel fade xintro"><img class="xibg" src="img/bg_${n.bg}.webp" alt=""><div class="xsnowf">${"❄".repeat(14).split("").map((c,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:-${(i*0.9)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div><div class="xicard"><div class="xiorn">✦ ❄ ✦</div><p class="xit">${xfill(cap)}</p><div class="xiorn">✦</div><button class="btn main xigo" id="xseen">${TX("Tovább ✨")}</button></div></div>`;
@@ -1551,7 +1561,7 @@ function render(){
  document.getElementById("gems").textContent=st.gems;
  document.getElementById("home").disabled=!st.char&&!st.x.hero&&!st.x.khero;
  document.body.classList.toggle("intro",screen==="intro");
- stage.innerHTML=screen==="intro"?vIntro():screen==="xprac"?vXPractice():screen==="xsetup"?vXSetup():screen==="xmap"?(st.x.kmode?vKMap():vXMap()):screen==="xkend"?vKEnd():screen==="xstory"?vXStory():screen==="xend"?vXEnd():screen==="create"?vCreate():screen==="map"?vMap():screen==="mentor"?vMentor():vStory();
+ stage.innerHTML=screen==="intro"?vIntro():screen==="xprac"?vXPractice():screen==="xsetup"?vXSetup():screen==="xmap"?(st.x.kmode?vKMap():vXMap()):screen==="xkend"?vKEnd():screen==="xstory"?vXStory():screen==="xend"?vXEnd():screen==="create"?vCreate():screen==="map"?vMap():screen==="mentor"?vMentor():screen==="isten"?vIsten():vStory();
  window.scrollTo({top:0});
  MUS.upd();
 }
@@ -1578,6 +1588,7 @@ stage.addEventListener("click",e=>{
  if(b.id==="back"){if(hist.length>1){hist.pop();st.conf=Math.max(0,Math.min(5,st.conf-(dl.pop()||0)));save();hintOpen=null;godOpen=null;render()}return}
  if(b.id==="god"){godOpen=hist[hist.length-1];render();stage.classList.add("fast");return}
  if(b.id==="hint"){if(st.gems<HINT_COST){toast(`${TX("Ehhez")} ${HINT_COST} ${TX("zafír kell")}`);return}st.gems-=HINT_COST;save();hintOpen=hist[hist.length-1];render();stage.classList.add("fast");return}
+ if(b.id==="xisten"){screen="isten";render();return}
  if(b.id==="tomap"){screen=(st.x.hero||st.x.khero)?"xmap":"map";render();return}
  if(b.id==="again"||b.id==="real"){hist=["start"];dl=[];hintOpen=null;godOpen=null;render();return}
  if(b.id==="copy"){navigator.clipboard.writeText(S[hist[hist.length-1]].say).then(()=>toast(TX("Kimásolva")),()=>toast(TX("Nem sikerült másolni")))}
