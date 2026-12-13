@@ -243,7 +243,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=8"></script>
+<script src="en.js?v=9"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -581,6 +581,7 @@ function vMentor(){
  HOP={};
  if(st.conf<5){st.conf=5;save();setTimeout(()=>toast(TX("Az önbizalmad újra tele 💙")),300)}
  return `<div class="panel fade"><div class="scw bbcafe"><img class="bgc" src="img/bg_bb_kavezo.webp" alt=""><img class="bbf" src="img/x/mentor_1.webp" alt="${TX("Baddie Blue")}"></div><div class="talk" style="padding:10px 12px"><div class="bub mentor seq" style="animation-delay:.3s,.8s"><b>${TX("Baddie Blue")}</b>${TX("Szia,")} ${esc(st.x.name||st.char.name||"")}${TX("! Ülj le nyugodtan. Miben segíthetek ma?")}</div></div><div class="caption" style="background:#7fe0b5">${TX("Baddie Blue kedvenc helye")}<br><small style="font-weight:600">${TX("Beszéljetek meg mindent egy finom kávé vagy limonádé mellett.")}</small></div></div>
+ <button class="btn" id="tomap" style="align-self:flex-start">${TX("← Vissza a városkába")}</button>
  <div class="list">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>
  <div class="panel pad" style="font-size:14px"><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>116 123</b> ${TX("(ingyenes).")}</p></div>`}
 /* ================= KARÁCSONYI TÚLÉLÉS (mini-teszt) ================= */
@@ -1275,10 +1276,10 @@ function vXMap(){
  const W=1288,HH=644,K="#1e2a6e",R=Math.random;
  const label=(x,y,t,on)=>`<g transform="translate(${x} ${y})"><rect x="${-t.length*3.6-8}" y="-11" width="${t.length*7.2+16}" height="20" rx="10" fill="${on?"#fff":"#eef0f6"}" stroke="${K}" stroke-width="2"/><text y="4" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="12" fill="${on?K:"#6b7190"}">${esc(t)}</text></g>`;
  const lock=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="12" fill="#d6dbec" stroke="${K}" stroke-width="2"/><rect x="-6" y="-2" width="12" height="9" rx="1.5" fill="${K}"/><path d="M-3.5 -2 v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="${K}" stroke-width="2.2"/></g>`;
- const sp=[["otthon",TX("Az én házam"),30,176,148,150,95,"house"],["anyos",TX("Anyósék háza"),205,176,145,150,278,"open"],["szulok",TX("A szülők háza"),374,172,114,150,430,TX("febr.")],["torony",TX("Munkahely"),512,128,142,200,583,TX("jan.")],["rendelo",TX("Rendelő"),668,192,166,135,750,TX("márc.")],["plaza",TX("Pláza"),842,194,192,135,938,TX("jan.")],["hivatal",TX("Hivatal"),1042,160,236,170,1130,TX("ápr.")],["park","Park",150,390,230,160,255,TX("febr."),548],["mentor",TX("Baddie Blue tornya"),1090,330,170,230,1180,TX("dec. 22."),566]];
- const hot=sp.map(([k,t,x,y,w,h,cx,m,ly])=>{const open=m==="open"||m==="house";
-  const a=m==="open"?`data-xact="${xnextAct()}"`:m==="house"?`data-xhouse="1"`:`data-soon="${esc(t)} · ${TX("hamarosan")}"`;
-  return `<g role="button" tabindex="0" class="mapnode bld" ${a} aria-label="${esc(t)}${open?"":", hamarosan"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" fill-opacity="0"/>${m==="open"?`<rect class="pulse" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#ffd34d" stroke-width="5"/><g transform="translate(${cx} ${y-6})"><g class="bob"><text text-anchor="middle" font-size="26">🎄</text></g></g>`:m==="house"?`<g transform="translate(${cx} ${y-4})"><text text-anchor="middle" font-size="15" fill="#ffd34d" stroke="${K}" stroke-width=".8">${"★".repeat(st.x.lvl)}</text></g>`:lock(cx,y+4)}${label(cx,ly||349,t,open)}</g>`}).join("");
+ const sp=[["otthon",TX("Az én házam"),30,176,148,150,95,"house"],["anyos",TX("Anyósék háza"),205,176,145,150,278,"open"],["szulok",TX("A szülők háza"),374,172,114,150,430,TX("febr.")],["torony",TX("Munkahely"),512,128,142,200,583,TX("jan.")],["rendelo",TX("Rendelő"),668,192,166,135,750,TX("márc.")],["plaza",TX("Pláza"),842,194,192,135,938,TX("jan.")],["hivatal",TX("Hivatal"),1042,160,236,170,1130,TX("ápr.")],["park","Park",150,390,230,160,255,TX("febr."),548]];
+ const hot=sp.map(([k,t,x,y,w,h,cx,m,ly])=>{const open=m==="open"||m==="house"||m==="cafe";
+  const a=m==="open"?`data-xact="${xnextAct()}"`:m==="house"?`data-xhouse="1"`:m==="cafe"?`data-map="mentor"`:`data-soon="${esc(t)} · ${TX("hamarosan")}"`;
+  return `<g role="button" tabindex="0" class="mapnode bld" ${a} aria-label="${esc(t)}${open?"":", hamarosan"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" fill-opacity="0"/>${m==="open"?`<rect class="pulse" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#ffd34d" stroke-width="5"/><g transform="translate(${cx} ${y-6})"><g class="bob"><text text-anchor="middle" font-size="26">🎄</text></g></g>`:m==="house"?`<g transform="translate(${cx} ${y-4})"><text text-anchor="middle" font-size="15" fill="#ffd34d" stroke="${K}" stroke-width=".8">${"★".repeat(st.x.lvl)}</text></g>`:m==="cafe"?`<g transform="translate(${cx} ${y-4})"><g class="bob"><text text-anchor="middle" font-size="24">☕</text></g></g>`:lock(cx,y+4)}${label(cx,ly||349,t,open)}</g>`}).join("");
  let fx="";for(let i=0;i<90;i++)fx+=`<circle class="fall" cx="${(R()*W).toFixed(0)}" cy="0" r="${(1.5+R()*2.5).toFixed(1)}" fill="#fff" stroke="#9fb0e0" stroke-width=".6" style="animation-duration:${(6+R()*7).toFixed(1)}s;animation-delay:-${(R()*12).toFixed(1)}s"/>`;
  const svg=`<svg viewBox="0 0 ${W} ${HH}" class="townsvg" role="group" aria-label="${TX("A téli városka")}"><image href="img/bg_town_tel.webp" x="0" y="0" width="${W}" height="${HH}" preserveAspectRatio="xMidYMid slice"/>${hot}<g role="button" tabindex="0" class="mapnode bld" data-xgod="1" aria-label="${TX("A galamb")}"><g class="bob"><g transform="translate(1238 608) scale(1.05)" class="flap">${DOVEP(K)}</g></g></g>${fx}</svg>`;
  const acts=XACTS.map(a=>{const done=st.x.acts[a.n],open=xopenAct(a.n);
@@ -1287,6 +1288,7 @@ function vXMap(){
  <div class="panel fade mapwrap townwrap" id="town">${svg}</div>
  <p class="small" style="text-align:center">${TX("← Húzd oldalra a városkát · koppints Anyósék házára →")}</p>
  ${xopen==="house"?houseCard():""}
+ <button class="node" data-map="mentor"><span class="dot" style="background:#7fe0b5">☕</span><span><b>${TX("Baddie Blue kávézója")}</b><br><small>${TX("Beszélgess vele egy limonádé mellett")}</small></span></button>
  <div class="list">${acts}</div>
  <button class="btn main" id="xprac" style="align-self:center">${TX("🎯 Gyakorló: minden jelenet külön")}</button>
  <div class="panel pad fade"><h2 class="h2" style="font-size:20px">${TX("Befejezéseim ·")} ${st.x.ends.length}/6</h2><div class="xalb">${XENDS.map(([k,t])=>`<div class="${st.x.ends.includes(k)?"on":""}">${st.x.ends.includes(k)?"🏆 "+(k==="apos"?TX("Az após szövetsége"):t):"❔ ???"}</div>`).join("")}</div>
@@ -1576,7 +1578,7 @@ stage.addEventListener("click",e=>{
  if(b.id==="back"){if(hist.length>1){hist.pop();st.conf=Math.max(0,Math.min(5,st.conf-(dl.pop()||0)));save();hintOpen=null;godOpen=null;render()}return}
  if(b.id==="god"){godOpen=hist[hist.length-1];render();stage.classList.add("fast");return}
  if(b.id==="hint"){if(st.gems<HINT_COST){toast(`${TX("Ehhez")} ${HINT_COST} ${TX("zafír kell")}`);return}st.gems-=HINT_COST;save();hintOpen=hist[hist.length-1];render();stage.classList.add("fast");return}
- if(b.id==="tomap"){screen="map";render();return}
+ if(b.id==="tomap"){screen=(st.x.hero||st.x.khero)?"xmap":"map";render();return}
  if(b.id==="again"||b.id==="real"){hist=["start"];dl=[];hintOpen=null;godOpen=null;render();return}
  if(b.id==="copy"){navigator.clipboard.writeText(S[hist[hist.length-1]].say).then(()=>toast(TX("Kimásolva")),()=>toast(TX("Nem sikerült másolni")))}
 });
