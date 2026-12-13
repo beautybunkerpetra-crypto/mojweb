@@ -241,10 +241,10 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
     <div class="top"><span class="gem" aria-label="Zafírok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4f8dff" stroke="#fff" stroke-width="1.6"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/></svg><span id="gems">0</span></span><button class="ib" id="snd" aria-label="Zene bekapcsolása">🔇</button><button class="ib" id="home" aria-label="Térkép">Térkép</button></div>
   </header>
   <main id="stage" aria-live="polite"></main>
-  <p class="small">A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
+  <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=10"></script>
+<script src="en.js?v=11"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1553,7 +1553,7 @@ const LANGS=[["en","🇬🇧","English"],["sk","🇸🇰","Slovenčina"],["hu","
 var XNEXT;
 function vIntro(){const h=st.x.hero||"f1",ph=(st.x.pt||"m1");
  return `<div class="bbi fade"><img class="bg" src="img/bg_town_tel.webp" alt="" style="object-position:8% 50%"><div class="xsnowf">${"❄".repeat(16).split("").map((c,i)=>`<i style="left:${(i*6.3+2)%100}%;animation-delay:-${(i*0.8)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div>
- <div class="bbt"><b>${TX("Baddie Blue")}</b><span>${TX("Határok városa")}</span></div>
+ <div class="bbt"><b>${TX("Baddie Blue")}<sup style="font-size:.4em;vertical-align:super">™</sup></b><span>${TX("Határok városa")}</span></div>
  <div class="bbh"><img class="s" src="img/x/intro_anyos.webp" alt=""><img class="m" src="img/x/intro_hos.webp" alt=""><img class="s" src="img/x/intro_apos.webp" alt=""></div>
  <div class="bbl"><button data-lang="${LANG}" class="on">${TX("▶ Kezdjük!")}</button><button data-lang="${LANG==="en"?"hu":"en"}" class="lang2">${LANG==="en"?"🇭🇺 Magyarul":"🇬🇧 In English"}</button></div></div>`}
 function render(){
