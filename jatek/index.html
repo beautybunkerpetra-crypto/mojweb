@@ -246,7 +246,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=20"></script>
+<script src="en.js?v=21"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -256,6 +256,10 @@ const HINT_COST=2;
 /* önbizalom-változás választásonként */
 const D={a:-1,b:-1,c:1,d:0,b1:-1,b2:1,c1:1,c2:-1};
 let st=Object.assign({},DEF);
+try{if(document.referrer.startsWith("android-app://"))localStorage.setItem("bb_twa","1")}catch(e){}
+const isTWA=()=>{try{return localStorage.getItem("bb_twa")==="1"}catch(e){return false}};
+const PLAYURL="https://play.google.com/store/apps/details?id=eu.baddieblue.app";
+function rateCard(){if(st.x.kmode||!isTWA()||!xr.endk||st.x.rated||(st.x.rateAsk||0)>=2||st.x.rateSkipAt===st.x.ends.length)return"";return`<div class="take" id="ratec" style="text-align:center"><b>${TX("Segített egy kicsit a Baddie Blue? 💙")}</b><p style="margin:6px 0">${TX("Egy rövid értékeléssel sokat segítesz, hogy mások is rátaláljanak, akiknek szintén nehezek az ünnepek.")}</p><div class="row" style="justify-content:center"><button class="btn main" id="xrate">⭐ ${TX("Értékelem")}</button><button class="btn" id="xrlater">${TX("Majd később")}</button></div></div>`}
 try{const s=JSON.parse(localStorage.getItem("bb_game")||"null");if(s)st=Object.assign({},DEF,s)}catch(e){}
 const save=()=>{try{localStorage.setItem("bb_game",JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1404,6 +1408,7 @@ function vXEnd(){
  ${xBator()}
  ${st.x.kmode?"":`<details style="font-size:14px"><summary>${TX("🤝 Kihez fordulhatsz?")}</summary><p style="margin:6px 0">${TX("A játék nem pótolja a segítséget. Ha otthon bántanak (szóban, testileg vagy pénzzel), nem vagy egyedül: beszélj segítő szakemberrel, lelkésszel, vagy hívd az Országos Kríziskezelő és Információs Telefonszolgálatot:")} <b>${LANG==="en"?"0808 2000 247":"06 80 20 55 20"}</b> ${TX("(ingyenes, éjjel-nappal). Lelki elsősegély:")} <b>116 123</b>${TX(". Veszélyben:")} <b>${LANG==="en"?"999 / 112":"112"}</b>.</p></details>`}
  ${xr.lvlup?(xr.picked?`<div class="take"><b>${TX("Kész! A díszed már a házadon van. 🏡")}</b></div>`:`<div class="take"><b>${LANG==="en"?"Your house got prettier! ★ Level "+L+". Choose a decoration:":"A házad szépült! ★ "+L+". szint. Válassz egy díszt:"}</b><div class="seg" style="margin-top:6px">${free.map(d=>`<button data-xdeco="${d[0]}">${d[1]} ${d[2]}</button>`).join("")}</div></div>`):xr.up?`<div class="take"><b>${TX("Ezt a felvonást már végigjátszottad, a házad szintje marad. Próbálj ki más utat!")}</b></div>`:`<div class="bub godb" style="max-width:100%"><b>${DOVE} ${TX("A galamb súgja")}</b>${(xr.act||1)===1?TX("A „Még megbeszélem a pároddal…” vagy az „Idén otthon szeretnénk lenni” válasz is ott volt. Próbáld ki legközelebb!"):TX("A kedves, de világos válasz is ott volt minden jelenetben. Próbáld ki legközelebb!")} ${TX("A házad akkor szépül, ha kiállsz magadért.")}</div>`}
+ ${rateCard()}
  <div class="row"><button class="btn main" id="xtomap">${TX("Vissza a városkába")}</button><button class="btn" data-xact="${xr.act||1}">${TX("Újrajátszom másképp")}</button></div></div></div>`}
 
 const XCSS=`.xhead{display:flex;gap:10px;align-items:center;padding:10px}.xhead img{width:110px;height:74px;object-fit:cover;border-radius:10px;border:2.5px solid var(--ink)}.xhead p{margin:0;font-size:14px}
@@ -1524,6 +1529,8 @@ function xClick(b){
  if(b.dataset.xpf){xpf=b.dataset.xpf;rkeep();return 1}
  if(b.id==="xplist"){xpEnd();render();window.scrollTo(0,0);return 1}
  if(b.id==="xpagain"){xr.pick=null;xr.seen[xr.id]=1;render();window.scrollTo(0,0);return 1}
+ if(b.id==="xrate"){st.x.rated=1;save();try{window.open(PLAYURL,"_blank")}catch(e){location.href=PLAYURL}setTimeout(()=>{const c=document.getElementById("ratec");if(c)c.remove()},400);return 1}
+ if(b.id==="xrlater"){st.x.rateAsk=(st.x.rateAsk||0)+1;st.x.rateSkipAt=st.x.ends.length;save();const c=document.getElementById("ratec");if(c)c.remove();return 1}
  if(b.id==="xtomap"){if(xsave){Object.assign(st.x,xsave);xsave=null;save()}screen="xmap";xopen="house";render();return 1}
  if(b.id==="xclassic"){screen=st.char?"map":"create";render();return 1}
  return 0}
