@@ -247,7 +247,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=39"></script>
+<script src="en.js?v=40"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -657,7 +657,9 @@ const X1={
   pic:x=>({L:{w:"pt",e:x.f==="C3"?"angry":x.f==="B"?"sad":"shock"}}),
   q:TX("Mit mondasz neki?"),hint:TX("Ne az anyósról szóljon a vita, hanem beszéljétek meg, mit szeretnétek ti ketten."),
   god:{ref:TX("1Mózes 2:24"),v:TX("Annakokáért elhagyja a férfiú az ő atyját és az ő anyját, és ragaszkodik feleségéhez: és lesznek egy testté."),tip:TX("Isten szerint a ti szövetségetek az első. Ezt kérheted a párodtól, nem harcként, hanem kettőtök egységeként.")},
-  ch:[[TX("Döntsük el ketten, mi a jó nekünk. Aztán együtt mondjuk meg neki."),TX("Csapat vagyunk"),"pa",{p:2}],[TX("Te mindig az anyád pártját fogod!"),TX("Végre kimondom"),"pb",{p:-2,b:-1}],[TX("Jó, menjünk, csak legyen végre béke."),TX("Feladom"),"pc",{h:-1,b:1}],[TX("Rendben: te anyáddal töltöd a karácsonyt, én a kanapéval. Az legalább nem sír."),TX("Álomválasz"),"dream2",null,null,1]]},
+  ch:x=>x.f==="C3"||x.f==="B"?[[TX("Döntsük el ketten, mi a jó nekünk. Aztán együtt mondjuk meg neki."),TX("Csapat vagyunk"),"pa",{p:2}],[TX("Te mindig az anyád pártját fogod!"),TX("Végre kimondom"),"pb",{p:-2,b:-1}],[TX("Jó, menjünk, csak legyen végre béke."),TX("Feladom"),"pc",{h:-1,b:1}],[TX("Rendben: te anyáddal töltöd a karácsonyt, én a kanapéval. Az legalább nem sír."),TX("Álomválasz"),"dream2",null,null,1]]:[[TX("Igen, igent mondtam… de csak miattad, nem akartam vitatkozni. Valójában itthon szeretnék lenni. Megbeszélhetnénk együtt?"),TX("Őszintén"),"pa",{p:2,h:1}],[TX("Mi mást mondtam volna? Mindenki azt várja tőlem, hogy alkalmazkodjak!"),TX("Szemrehányóan"),"pb",{p:-1,b:-1}],[TX("Hagyjuk. Majd megoldom valahogy."),TX("Lenyelem"),"pc",{h:-1,b:1}],[TX("Igen, azt mondtam. De szenteste reggel majd hirtelen „lebetegszem”. 🤒"),TX("Álomválasz"),"dream3",null,null,1]]},
+ dream3:{dream:1,back:"a2",bg:"halo",L:{w:"pt",e:"shock"},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
+  talk:[["you","{nev}",TX("Igen, azt mondtam. De szenteste reggel majd hirtelen „lebetegszem”. 🤒")]],txt:TX("A hirtelen fejfájás gyógyul a leggyorsabban. 😄 De a kifogás nem old meg semmit: jövőre ugyanitt leszel. Nézzük, mi működne igazán!")},
  dream2:{dream:1,back:"a2",bg:"halo",L:{w:"pt",e:"shock"},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:[["you","{nev}",TX("Rendben: te anyáddal töltöd a karácsonyt, én a kanapéval. Az legalább nem sír.")]],txt:TX("A kanapé tényleg nem sír. 😄 De nézzük, mi visz közelebb egymáshoz!")},
  pa:{bg:"halo",L:{w:"pt",e:"calm"},R:{w:"you",e:"happy"},cap:TX("{P} leül melléd."),talk:[["pt","{P}",TX("…Igazad van. Mi is egy család vagyunk. Mit szeretnél igazából?")]],next:"tr"},
