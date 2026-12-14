@@ -247,7 +247,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=38"></script>
+<script src="en.js?v=39"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1327,6 +1327,7 @@ const seg2=(lab,k,list,cur)=>`<div><p class="lab">${lab}</p><div class="seg">${l
 function houseCard(){
  const L=st.x.lvl,dz=st.x.deco.map(d=>XDECO.find(x=>x[0]===d)).filter(Boolean);
  const pos=[[12,70],[82,62],[24,30],[70,28],[48,78],[90,84]];
+ if(st.x.kmode)return `<div class="panel fade xhouse"><div class="scw bbcafe"><img class="bgc" src="img/bg_gyerekszoba_tel.webp" alt="${TX("A szobád")}"></div><div class="pad"><h2 class="h2">🧸 ${TX("Az én szobám")}</h2><p style="font-size:15px">${TX("Ez a te biztonságos helyed. Itt mindig megpihenhetsz, és ide hazajöhetsz, bármi történt a suliban vagy a játszótéren. 💙")}</p></div></div>`;
  return `<div class="panel fade xhouse"><div class="xhimg"><img src="img/x/otthon_haz_tel_${L}.webp" alt="${LANG==="en"?"Your home, level "+L:"Az otthonod, "+L+". szint"}">${dz.map((d,i)=>`<span class="xdz" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${d[1]}</span>`).join("")}</div>
  <div class="pad"><h2 class="h2">${TX("Az én karácsonyi házam")}</h2><div class="xstars" aria-label="${LANG==="en"?"Level "+L+" of 5":L+". szint az 5-ből"}">${[1,2,3,4,5].map(i=>`<span class="${i<=L?"on":""}">★</span>`).join("")}</div>
  <p style="font-size:14px">${TX("Minden felvonás után szépülhet a házad, ha kiálltál magadért. Szenteste kigyulladhat a gyertya az ablakban. 🕯️")}</p>${dz.length?`<p style="font-size:14px">${dz.map(d=>d[1]+" "+d[2]).join(" · ")}</p>`:""}</div></div>`}
