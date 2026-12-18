@@ -247,7 +247,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=43"></script>
+<script src="en.js?v=44"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -455,12 +455,13 @@ const todayIge=()=>IGE[Math.floor(Date.now()/864e5)%IGE.length];
 let verseOpen=false;
 const ENDS=["a","b1","b2","c1","c2"];
 const MAP=[{id:"konyha",t:TX("Az anyós konyhája"),s:TX("Anyós · 1. jelenet"),open:1},{id:"ebed",t:TX("Vasárnapi ebéd"),s:TX("Anya és gyereke")},{id:"szulinap",t:TX("A tesóm szülinapja"),s:TX("Testvérek")},{id:"unoka",t:TX("A nagyi és a gyerekem"),s:TX("Megvéded a gyereked")},{id:"szalon",t:TX("A problémás vendég"),s:TX("Szolgáltatás: fodrász, körmös")},{id:"karacsony",t:TX("Karácsony"),s:TX("Ünnepi esemény")}];
-const FAQ=[[TX("Bűntudatom van, ha nemet mondok."),TX("A bűntudat nem azt jelenti, hogy rosszat tettél, hanem azt, hogy valami újat csinálsz. Ha gyerekként a nemért szeretetmegvonás járt, a tested most is veszélyt jelez. Mondd ki a nemet röviden, magyarázkodás nélkül, és figyeld meg: tényleg baj lett belőle, vagy csak kellemetlen volt?")],
- [TX("Azt mondják, túlérzékeny vagyok."),TX("Ez a mondat arra jó, hogy a te érzésedről szóljon a beszélgetés, ne arról, amit ő csinált. Nem kell meggyőznöd senkit. Elég ennyi: „Lehet, de engem ez bántott, és kérem, hogy ne csináld.”")],
- [TX("A párom az anyja pártját fogja."),TX("Ne az anyósról szóljon a vita, hanem beszéljétek meg, mit szeretnétek ti ketten. Kérj egyetlen konkrét dolgot (például szóljanak előre, mielőtt jönnek), ne azt, hogy válasszon közted és az anyja között.")],
- [TX("Kivételeznek a testvéremmel."),TX("Ez nem a te értékedről szól, hanem a családi szerepekről: valakinek aranygyereknek kell lennie, valakinek fekete báránynak. A versenyt nem kell megnyerned, ki is léphetsz belőle. A saját tegnapodhoz mérd magad, ne hozzá.")],
- [TX("Nem merek kimaradni a családi ebédről."),TX("Nem kell mindent vagy semmit: mehetsz rövidebb időre, saját autóval, előre megbeszélt indulási idővel. Ha kimaradsz, elég egy rövid, kedves üzenet. Indokolnod nem kell.")],
- [TX("Mit mondjak, ha kérdezik, miért nem beszélek anyámmal?"),TX("Senkinek nem tartozol a teljes történettel. Egy mondat elég: „Ez hosszú történet, és most jobb nekem így.” Aki szeret, nem faggat tovább.")]];
+const FAQC=[["en",TX("🙋 Önmagam")],["csal",TX("👨‍👩‍👧 Család")],["par",TX("💑 Párkapcsolat")],["munka",TX("💼 Munka")],["barat",TX("🤝 Barátok")]];
+const FAQ=[[TX("Bűntudatom van, ha nemet mondok."),TX("A bűntudat nem azt jelenti, hogy rosszat tettél, hanem azt, hogy valami újat csinálsz. Ha gyerekként a nemért szeretetmegvonás járt, a tested most is veszélyt jelez. Mondd ki a nemet röviden, magyarázkodás nélkül, és figyeld meg: tényleg baj lett belőle, vagy csak kellemetlen volt?"),"en"],
+ [TX("Azt mondják, túlérzékeny vagyok."),TX("Ez a mondat arra jó, hogy a te érzésedről szóljon a beszélgetés, ne arról, amit ő csinált. Nem kell meggyőznöd senkit. Elég ennyi: „Lehet, de engem ez bántott, és kérem, hogy ne csináld.”"),"en"],
+ [TX("A párom az anyja pártját fogja."),TX("Ne az anyósról szóljon a vita, hanem beszéljétek meg, mit szeretnétek ti ketten. Kérj egyetlen konkrét dolgot (például szóljanak előre, mielőtt jönnek), ne azt, hogy válasszon közted és az anyja között."),"par"],
+ [TX("Kivételeznek a testvéremmel."),TX("Ez nem a te értékedről szól, hanem a családi szerepekről: valakinek aranygyereknek kell lennie, valakinek fekete báránynak. A versenyt nem kell megnyerned, ki is léphetsz belőle. A saját tegnapodhoz mérd magad, ne hozzá."),"csal"],
+ [TX("Nem merek kimaradni a családi ebédről."),TX("Nem kell mindent vagy semmit: mehetsz rövidebb időre, saját autóval, előre megbeszélt indulási idővel. Ha kimaradsz, elég egy rövid, kedves üzenet. Indokolnod nem kell."),"csal"],
+ [TX("Mit mondjak, ha kérdezik, miért nem beszélek anyámmal?"),TX("Senkinek nem tartozol a teljes történettel. Egy mondat elég: „Ez hosszú történet, és most jobb nekem így.” Aki szeret, nem faggat tovább."),"csal"]];
 
 /* ---------- képernyők ---------- */
 const stage=document.getElementById("stage");
@@ -612,7 +613,7 @@ function bbCafe(){
  return `<details class="panel pad bbsec" open><summary>🌱 ${TX("Az én fejlődésem")}</summary><div class="bub mentor" style="max-width:100%"><b>${TX("Baddie Blue")}</b>${msg}</div><div class="bbstats">${stat("🎄",TX("felvonás"),acts+"/5")}${stat("🏆",TX("befejezés"),ends+"/6")}${stat("🃏",TX("kártya"),cards.length)}${stat("🕊️",TX("ige"),vs+"/"+va)}${stat("🏡",TX("házad"),"★".repeat(lv))}</div>${X.path&&XPATH[X.path]?`<p style="font-size:14px;margin:6px 0 0">${TX("Az utolsó utad:")} <b>${esc(XPATH[X.path])}</b></p>`:""}</details>
  <details class="panel pad bbsec"><summary>🃏 ${TX("Megszerzett kártyáim")} · ${cards.length}</summary>${crd}</details>
  <details class="panel pad bbsec"><summary>🧘 ${TX("Gyakorlatok")} · ${EXS.filter(e=>acts>=e[1]).length}/${EXS.length}</summary>${exs}</details>
- <details class="panel pad bbsec"><summary>💬 ${TX("Baddie Blue tanácsai")}</summary><div class="list">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></details>
+ <details class="panel pad bbsec"><summary>💬 ${TX("Baddie Blue tanácsai")}</summary><div class="list">${FAQC.filter(c=>FAQ.some(f=>f[2]===c[0])).map(c=>`<details class="faqcat"><summary><b>${c[1]}</b></summary><div class="list">${FAQ.filter(f=>f[2]===c[0]).map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></details>`).join("")}</div></details>
  ${X.kmode?"":`<div class="panel pad bbsec" style="opacity:.7;font-weight:700">🛍️ ${TX("Bolt")} <small>· ${TX("hamarosan: a könyv és új történetek")}</small></div>`}`}
 /* ================= KARÁCSONYI TÚLÉLÉS (mini-teszt) ================= */
 const XDEF={font:"lagy",fam:"hazas",kids:"nincs",hero:null,pt:null,name:"",pname:"",age:"30-as",lvl:1,deco:[],cards:[],ends:[],acts:{},path:null};
