@@ -258,9 +258,9 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=48"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=49"><\/script>')})()</script>
 <script>
-{const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Akt "+n,hu:n+". felvonás"});
+{const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Akt "+n,hu:n+". felvonás"});
 
 /* ---------- állapot ---------- */
 const DEF={char:null,gems:20,owned:[],best:{},seen:[],dream:false,conf:5};
@@ -643,8 +643,10 @@ const XCARDS={barnum:{t:TX("Hideg olvasás"),d:TX("Általános, bárkire illő m
 const XDECO=[["koszoru","🎀",TX("Koszorú az ajtón")],["fenyfuzer","✨",TX("Fényfüzér")],["hoember","⛄",TX("Hóember")],["gyertya","🕯️",TX("Gyertya az ablakban")],["madar","🕊️",TX("Madáretető")],["fa","🎄",TX("Kis fenyő a kertben")]];
 let xr=null,xpick=null,xopen=null;
 const huVal=n=>{n=(n||"").trim();if(!n)return n;const lo=n.toLowerCase(),last=lo.slice(-1),vs=(lo.match(/[aáoóuúeéiíöőüű]/g)||[]).filter(v=>!"ií".includes(v)),lv=vs.length?vs[vs.length-1]:"e",back="aáoóuú".includes(lv),suf=back?"a":"e";if(last==="a")return n.slice(0,-1)+"ával";if(last==="e")return n.slice(0,-1)+"ével";if("áéiíoóöőuúüűy".includes(last))return n+"v"+suf+"l";const di=["dzs","sz","zs","cs","gy","ly","ny","ty"].find(d=>lo.endsWith(d));if(di)return n.slice(0,-di.length)+di[0]+n.slice(-di.length)+suf+"l";return (lo.slice(-2,-1)===last?n:n+last)+suf+"l"};
-const xfill=t=>{const P=st.x.pname||(xg()==="f"?TX("Bence"):TX("Réka"));
- return esc(t).replace(/\{nev\}/g,esc((st.x.kmode?st.x.kname:st.x.name)||TX("Te"))).replace(/\{P\}/g,esc(P)).replace(/\{parod\}/g,xg()==="f"?TX("a férjed"):TX("a feleséged")).replace(/\{parommal\}/g,esc(huVal(P))).replace(/\{fiamon\}/g,xg()==="f"?TX("a fiamon"):TX("a lányomon")).replace(/\{fia\}/g,xg()==="f"?TX("a fiam"):TX("a lányom")).replace(/\{fiat\}/g,xg()==="f"?TX("a fiát"):TX("a lányát")).replace(/\{anyanak\}/g,xg()==="m"?TX("apának"):TX("anyának")).replace(/\{Anya\}/g,xg()==="m"?TX("Apa"):TX("Anya")).replace(/\{anya\}/g,xg()==="m"?TX("apa"):TX("anya")).replace(/\{Ph\}/g,xg()==="f"?"his":"her").replace(/\{Pe\}/g,xg()==="f"?"he":"she")};
+const skg=t=>{if(LANG!=="sk")return t;const fem=st.x.kmode?String(st.x.khero||"g")[0]==="g":xg()==="f";return fem?t.replace(/rád\(a\)/g,"rada").replace(/sám\/sama/g,"sama").replace(/(\p{L}+)ý\(á\)/gu,"$1á").replace(/(\p{L}+)\(a\)/gu,"$1a").replace(/(\p{L}+)\(á\)/gu,"$1á"):t.replace(/sám\/sama/g,"sám").replace(/\((a|á)\)/g,"")};
+const xfill=t=>skg(xfill0(t));
+const xfill0=t=>{const P=st.x.pname||(xg()==="f"?TX("Bence"):TX("Réka"));
+ return esc(t).replace(/\{nev\}/g,esc((st.x.kmode?st.x.kname:st.x.name)||TX("Te"))).replace(/\{P\}/g,esc(P)).replace(/\{parod\}/g,xg()==="f"?TX("a férjed"):TX("a feleséged")).replace(/\{parommal\}/g,esc(LANG==="hu"?huVal(P):P)).replace(/\{fiamon\}/g,xg()==="f"?TX("a fiamon"):TX("a lányomon")).replace(/\{fia\}/g,xg()==="f"?TX("a fiam"):TX("a lányom")).replace(/\{fiat\}/g,xg()==="f"?TX("a fiát"):TX("a lányát")).replace(/\{anyanak\}/g,xg()==="m"?TX("apának"):TX("anyának")).replace(/\{Anya\}/g,xg()==="m"?TX("Apa"):TX("Anya")).replace(/\{anya\}/g,xg()==="m"?TX("apa"):TX("anya")).replace(/\{Ph\}/g,xg()==="f"?"his":"her").replace(/\{Pe\}/g,xg()==="f"?"he":"she")};
 /* ---- az 1. felvonás ---- */
 const X1={
  start:{bg:"otthon_nappali",hid:TX("Ha nem jöttök, mindenki megtudja, milyen hálátlanok vagytok! A karácsony az enyém, én szabom meg a szabályokat!"),L:{w:"anyos",e:"happy",phone:1},R:{w:"you",e:"worried"},
