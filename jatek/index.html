@@ -231,6 +231,17 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
 .gem,body.soft .gem{background:#fff;border:0;color:#1d2350;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .ib,body.soft .ib{background:#fff;border:0;color:#1d2350;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .ib:disabled{opacity:.55}
+.xfull{min-height:min(78vh,620px);display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 30%,#3a4290,#1d2350)}
+.xfullc{position:relative;background:linear-gradient(170deg,#fffdf8,#fff1dc);border:3px solid #c9a24a;border-radius:24px;padding:26px 20px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bpop .5s cubic-bezier(.3,1.7,.5,1) both}
+.xfbig{font:700 22px/1.35 "Baloo 2",sans-serif;color:#2f2a48;margin:6px 0 18px}
+.xcardbig .xcpt{font:800 15px "Baloo 2";color:#8a6a1a}.xcardbig .xcpn{font:800 26px/1.15 "Baloo 2";color:#2f2a48;margin:4px 0 10px}.xcardbig p{font-size:17px;line-height:1.45;margin:6px 0}.xcardbig small{display:block;margin:8px 0;color:#6b6480}.xcardbig .xcbadge{position:absolute;top:-14px;right:16px}
+.xsc .xbar{top:auto!important;bottom:6px;left:50%;right:auto!important;transform:translateX(-50%);background:none!important;padding:0!important;min-height:0!important}
+.xsc .xbar .xicons{margin:0!important;padding:0!important}
+.xsc .xic{background:#fff;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.xsc.kid .xf{height:58%;max-width:48%}
+.xsc.spk-l .xf.r,.xsc.spk-r .xf.l,.xsc.spk-l .xph.r,.xsc.spk-r .xph.l{filter:brightness(.7) saturate(.7);transition:filter .3s}
+.xsc.spk-l .xf.l,.xsc.spk-r .xf.r{filter:drop-shadow(0 0 10px #fff8) drop-shadow(0 5px 6px rgba(20,15,40,.45))}
+.xstepbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.xdots{display:flex;gap:6px}.xdots i{width:10px;height:10px;border-radius:50%;background:#d9d4ea}.xdots i.on{background:#4c7bd6}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d2350">
@@ -247,7 +258,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=46"></script>
+<script src="en.js?v=47"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1486,13 +1497,18 @@ function xPop(n){
  if(!xr||xr.pop==null||xr.popId!==xr.id)return "";
  const p=xr.pop,c=p==="god"?`<b>${DOVE} ${TX("A Szentlélek súgja")}</b><i>„${esc(fv(n.god).v)}”</i><small>(${esc(fv(n.god).ref)} ${TX("· bibliai ige)")}</small><p>${esc(fv(n.god).tip)}</p>`:p==="tip"?`<b><img src="img/x/mentor_1.webp" alt=""> ${TX("Baddie Blue tippje")}</b><p>${xfill(fv(n.hint))}</p>`:`<b>${TX("💭 Mit üzen ez a viselkedés?")}</b><p>${xfill(fv(n.hid))}</p><small>${TX("Más fejébe nem láthatsz bele, de a viselkedés sokat elárul. Figyelj arra, mit tesz, ne csak arra, mit mond.")}</small>`;
  return `<div class="xpop ${p} fade" role="dialog">${c}<button class="xpopx" id="xpopx" aria-label="${TX("Bezárás")}">✕</button></div>`}
-function xScene(n){
+const BCOL=[["#ffe9f3","#ffd0e6","#d0508e","#b84a80"],["#fff3e6","#ffe0bf","#e07b22","#c06a1c"],["#ecfbef","#cdf3d6","#2f9a55","#2b7d48"],["#eef4ff","#d6e5ff","#3a6fd0","#33599f"],["#f3f3f6","#e2e3ea","#6b7088","#5b6078"],["#fff9e0","#fff0a8","#c79a00","#a07c00"],["#e9fbfb","#c9f0f0","#1d9a9a","#177c7c"],["#fbeeff","#efd6ff","#8a4fc8","#7442a8"]];
+const BMAP={"Anyós":7,"Mother-in-law":7,"Anya":0,"Mum":0,"Anyuka":0,"Dorka":1,"Bence":2,"Ben":2,"Tanárnő":4,"Miss":4,"Apa":3,"Dad":3,"Após":5,"Father-in-law":5,"Nővéred":6,"Madame Zafira":7};
+function bcol(t){if(!["mil","phone"].includes(t[0]))return "";const nm=String(xfill(t[1])).replace(/^📞\s*/,"").trim();let i=BMAP[nm];if(i==null){i=0;for(const ch of nm)i=(i*31+ch.charCodeAt(0))%BCOL.length}const c=BCOL[i];return `;--bg1:${c[0]};--bg2:${c[1]};--tag:${c[2]};--bc:${c[3]}`}
+function xcomic(){return !!st.x.kmode&&xr.practice==null}
+function xScene(n,only){
  const pic=Object.assign({L:n.L,R:n.R,C:n.C},n.pic?n.pic(xr):{}),talk0=typeof n.talk==="function"?n.talk(xr):n.talk,talk=n.dream&&n.txt?[...talk0,["mentor",TX("Baddie Blue"),n.txt]]:talk0;
  const fig=(p,side)=>!p?"":p.w==="kutya"&&!XDOGIMG?`<div class="xdog ${side}${p.phone?" ph":""}"><span>🐶</span><i>${["","💕","👃","🗯️","💧","🍖"][typeof p.e==="number"?p.e:0]}</i></div>`:p.w==="kutya"&&!p.phone?`<img class="xdogc ${side}" src="${fimg(p.w,p.e)}" alt=TX("Pamacs")>`:p.phone?`<div class="xph ${side}"><img src="${fimg(p.w,p.e)}" alt=""><span>📞</span></div>`:`<img class="xf ${side}${p.w==="you"?" flip":""}${p.w==="you"&&xpreg()?" preg":""}" src="${fimg(p.w,p.e)}" alt="">`;
- return `<div class="scw xsc${n.dream?" xdream":""}"><img class="xbg" src="img/bg_${n.bg}.webp" alt="">${fig(pic.L,"l")}${fig(pic.R,"r")}${fig(pic.C,"c")}<div class="xsnow"></div>
+ const spk=only!=null&&talk[only]?(["you","think"].includes(talk[only][0])?"r":["mil","phone"].includes(talk[only][0])?"l":""):"";
+ return `<div class="scw xsc${n.dream?" xdream":""}${st.x.kmode?" kid":""}${spk?" spk-"+spk:""}"><img class="xbg" src="img/bg_${n.bg}.webp" alt="">${fig(pic.L,"l")}${fig(pic.R,"r")}${fig(pic.C,"c")}<div class="xsnow"></div>
  ${xPop(n)}
- ${xIcons(n,talk.length)?`<div class="xbar${n.dream?" dream":""}">${xIcons(n,talk.length)}</div>`:""}</div>
- ${talk.length?`<div class="talk over under" title="${TX("Koppints, ha gyorsabban olvasol")}">${talk.map((t,i)=>{const d=i*2.4+.6;return `<div class="bub ${t[0]}${t[3]?" "+t[3]:""} seq xslow" style="animation-delay:${d.toFixed(1)}s,${(d+.9).toFixed(1)}s"><b>${xfill(t[1])}</b><span class="xtx seq" style="animation-delay:${(d+.5).toFixed(1)}s">${xfill(t[2])}</span></div>`}).join("")}</div>`:""}`}
+ ${xIcons(n,only!=null?0:talk.length)?`<div class="xbar${n.dream?" dream":""}">${xIcons(n,only!=null?0:talk.length)}</div>`:""}</div>
+ ${talk.length?`<div class="talk over under" title="${TX("Koppints, ha gyorsabban olvasol")}">${(only!=null?[[talk[only],0]]:talk.map((t,i)=>[t,i])).map(([t,i])=>{const d=only!=null?.15:i*2.4+.6;return `<div class="bub ${t[0]}${t[3]?" "+t[3]:""} seq xslow" style="animation-delay:${d.toFixed(1)}s,${(d+.9).toFixed(1)}s${bcol(t)}"><b>${xfill(t[1])}</b><span class="xtx seq" style="animation-delay:${(d+.3).toFixed(1)}s">${xfill(t[2])}</span></div>`}).join("")}</div>`:""}`}
 function xFb(d){const h=d.h||0,b=d.b||0,p=d.p||0,k=st.x.kmode;
  if(p>=2)return TX("✅ Csapatban erősebbek vagytok!");
  if(p<=-2)return k?TX("🔸 Ő a te csapatodban van. Kérj tőle segítséget!"):TX("🔸 Te és a párod egy csapat vagytok. Kérj tőle segítséget!");
@@ -1503,14 +1519,19 @@ function xFb(d){const h=d.h||0,b=d.b||0,p=d.p||0,k=st.x.kmode;
 function xccard(cid,dl){const cnew=!st.x.cards.includes(cid),C=XCARDS[cid];let o=`<div class="pad seq xcard${cnew?" xcnew":""}" style="animation-delay:${dl}s">${cnew?`<i class="xcbadge">✨ ${TX("Új!")}</i>`:""}<b>🃏 ${cnew?TX("Új kártya:"):TX("Kártya:")} ${C.t}</b><span>${C.d}</span></div>`;
  if(cnew&&!st.x.card1&&xr.practice==null&&!st.x.kmode)o+=`<div class="xcpop" id="xcpop" style="animation-delay:${(+dl+.6).toFixed(1)}s"><div class="xcpc"><div class="xcpt">🃏 ${TX("Megszerezted az első kártyádat!")}</div><div class="xcpn">${C.t}</div><p>${C.d}</p><p class="xcps"><b>${TX("Határ-mondat:")}</b> ${C.s}</p><small>${TX("A kártyáidat a kávézóban, Baddie Blue-nál bármikor megnézheted.")}</small><button class="btn main" id="xcardok">${TX("Megtartom 💙")}</button></div></div>`;return o}
 function vXStory(){
- const n=xnode(),talk=typeof n.talk==="function"?n.talk(xr):n.talk,del=(talk.length*2.4+.4).toFixed(1);
+ const n=xnode(),talk=typeof n.talk==="function"?n.talk(xr):n.talk,del=(xcomic()&&talk.length>1&&!n.dream?.4:talk.length*2.4+.4).toFixed(1);
  if(n.card&&!xr.cards.includes(n.card))xr.cards.push(n.card);
  if(n.god&&xr.practice==null){try{const g=fv(n.god);if(g&&g.ref){st.x.verses=st.x.verses||{};if(!st.x.verses[g.ref]){st.x.verses[g.ref]={v:g.v||"",tip:g.tip||""};save()}}}catch(e){}}
  const top=xr.practice!=null?`<div class="row" style="justify-content:space-between;align-items:center"><button class="ib" id="xplist">${TX("← Jelenetek")}</button><span class="xact">${TX("Gyakorlás ·")} ${XP[xr.practice][2]}</span></div>`:`<div class="row" style="justify-content:space-between;align-items:center"><button class="ib" id="xback" ${xr.h.length?"":"disabled"}>${TX("← Vissza")}</button><span class="xact">${xr.act==="j"?"🔮 "+TX("Madame Zafira jóslatai"):xkact()?XK[xr.act].ic+" "+XK[xr.act].t:ACT(xr.act||1)+" · "+XACTS[(xr.act||1)-1].t}</span></div>`;
  const cap=n.capf?n.capf(xr):n.cap,fbb=xr.fb&&xr.fb.id===xr.id&&xr.fb.t&&xr.practice==null?`<div class="xfb fade">${xr.fb.t}</div>`:"";
  const pcard=xr.pc&&xr.pc.id===xr.id&&xr.practice==null?`<div class="panel fade xcwrap">${xccard(xr.pc.c,.3)}</div>`:"";
- if(cap&&!n.dream&&!xr.seen[xr.id])return top+fbb+pcard+`<div class="panel fade xintro"><img class="xibg" src="img/bg_${n.bg}.webp" alt=""><div class="xsnowf">${"❄".repeat(14).split("").map((c,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:-${(i*0.9)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div><div class="xicard"><div class="xiorn">✦ ❄ ✦</div><p class="xit">${xfill(cap)}</p><div class="xiorn">✦</div><button class="btn main xigo" id="xseen">${TX("Tovább ✨")}</button></div></div>`;
- let h=top+fbb+pcard+(cap&&!n.dream?`<div class="xcapmini fade">${xfill(cap)}</div>`:"")+`<div class="panel fade">${xScene(n)}`;
+ if(fbb&&xr.fbAck!==xr.id)return top+`<div class="panel fade xfull"><div class="xfullc"><div class="xiorn">✦ ✦ ✦</div><div class="xfbig">${xr.fb.t}</div><button class="btn main xigo" id="xfbok">${TX("Tovább ✨")}</button></div></div>`;
+ if(pcard&&xr.pcAck!==xr.id){const C=XCARDS[xr.pc.c],cnew=!st.x.cards.includes(xr.pc.c);return top+`<div class="panel fade xfull"><div class="xfullc xcardbig">${cnew?`<i class="xcbadge">✨ ${TX("Új!")}</i>`:""}<div class="xcpt">🃏 ${cnew?TX("Új kártya:"):TX("Kártya:")}</div><div class="xcpn">${C.t}</div><p>${C.d}</p><p class="xcps"><b>${TX("Határ-mondat:")}</b> ${C.s}</p>${st.x.card1?"":`<small>${TX("A kártyáidat a kávézóban, Baddie Blue-nál bármikor megnézheted.")}</small>`}<button class="btn main xigo" id="xpcok">${TX("Megtartom 💙")}</button></div></div>`}
+ if(cap&&!n.dream&&!xr.seen[xr.id])return top+`<div class="panel fade xintro"><img class="xibg" src="img/bg_${n.bg}.webp" alt=""><div class="xsnowf">${"❄".repeat(14).split("").map((c,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:-${(i*0.9)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div><div class="xicard"><div class="xiorn">✦ ❄ ✦</div><p class="xit">${xfill(cap)}</p><div class="xiorn">✦</div><button class="btn main xigo" id="xseen">${TX("Tovább ✨")}</button></div></div>`;
+ const cm=xcomic()&&talk.length>1&&!n.dream;if(cm&&xr.stepId!==xr.id){xr.stepId=xr.id;xr.step=0}
+ const stp=cm?Math.min(xr.step|0,talk.length-1):null;
+ let h=top+(cap&&!n.dream?`<div class="xcapmini fade">${xfill(cap)}</div>`:"")+`<div class="panel fade">${xScene(n,stp)}`;
+ if(cm&&stp<talk.length-1)return h+`<div class="pad xstepbar"><span class="xdots">${talk.map((t,i)=>`<i class="${i<=stp?"on":""}"></i>`).join("")}</span><button class="btn main" id="xstep">${TX("Tovább ▶")}</button></div></div>`;
  if(n.card&&!n.ch)h+=xccard(n.card,del);
  if(n.dream)return h+`<div class="pad seq" style="animation-delay:${((talk.length+1)*2.4+.4).toFixed(1)}s"><button class="btn main" id="xreal">${TX("Vissza a valóságba")}</button></div></div>`;
  if(n.end&&xr.act==="j")return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${xr.m.h<0?TX("Legközelebb próbáld meg te kimondani. 💙"):`<b>${TX("Szép munka!")}</b> 🔮 ${TX("Ezt te döntöd el, nem a csillagok.")}`}</p><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div>`;
@@ -1673,6 +1694,9 @@ function xClick(b){
  if(b.id==="xgod"){xr.god=xr.id;render();stage.classList.add("fast");return 1}
  if(b.id==="xcardok"){st.x.card1=1;save();const c=document.getElementById("xcpop");if(c)c.remove();return 1}
  if(b.id==="xseen"){xr.seen[xr.id]=1;render();window.scrollTo(0,0);return 1}
+ if(b.id==="xfbok"){xr.fbAck=xr.id;render();window.scrollTo(0,0);return 1}
+ if(b.id==="xpcok"){xr.pcAck=xr.id;st.x.card1=1;save();render();window.scrollTo(0,0);return 1}
+ if(b.id==="xstep"){xr.step=(xr.step|0)+1;render();return 1}
  if(b.dataset.xpop){xr.pop=b.dataset.xpop;xr.popId=xr.id;const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
  if(b.id==="xpopx"){xr.pop=null;const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
  if(b.id==="xhid"){xr.hidOn=xr.id;render();stage.classList.add("fast");return 1}
