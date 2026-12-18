@@ -247,7 +247,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=41"></script>
+<script src="en.js?v=42"></script>
 <script>
 {const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
 
@@ -1114,7 +1114,7 @@ const XJ={
  start:{bg:"josno",L:{w:"josno",e:"happy"},R:{w:"you",e:"worried"},
   cap:TX("Az anyós miatt napok óta feszült a csend köztetek. {P} alig szól hozzád. Este kimész a tópartra, hogy kiszellőztesd a fejed. A part mentén egy színes vándorkocsi áll, az ablakában kristálygömb ragyog. Az ajtón tábla: „Madame Zafira – megmutatom, mi vár rád.” Egy pillanatig habozol, aztán bekopogsz."),
   talk:[["mil",TX("Madame Zafira"),TX("Gyere csak, kedvesem. Már vártalak. Láttam a kristálygömbben, hogy jössz.")]],next:"bent"},
- bent:{bg:"josno_belso",L:{w:"josno",e:"calm"},R:{w:"you",e:"worried"},
+ bent:{bg:"josno_belso",L:{w:"josno",e:"calm"},R:{w:"you",e:"worried"},cap:TX("Belépsz a kocsiba. Füstölőillat, bársonyfüggöny, a kristálygömb kéken dereng."),
   talk:[["mil",TX("Madame Zafira"),TX("Van valaki a környezetedben, aki rosszat akar neked.")],["think",TX("{nev}, magadban"),TX("Az anyós! Honnan tudja?!")]],next:"s2"},
  s2:{bg:"josno_belso",L:{w:"josno",e:"calm"},R:{w:"you",e:"shock"},card:"barnum",
   hid:TX("Ezek a mondatok szinte mindenkire igazak. Az arcodról olvasom le, hogy talált. Te mesélsz, én csak visszamondom."),
@@ -1133,7 +1133,7 @@ const XJ={
   talk:[["pt","{P}",TX("Hol voltál ilyen sokáig?")],["you","{nev}",TX("Egy jósnőnél. Majdnem vettem egy ötven eurós talizmánt, hogy megmentsen minket. Aztán rájöttem, hogy inkább veled kellene beszélnem.")],["pt","{P}",TX("…Ülj ide mellém. Én is szeretnék beszélni.")]],pic:()=>({L:{w:"pt",e:"happy"}}),next:"vege"},
  csip:{bg:"josno_belso",L:{w:"josno",e:"angry"},R:{w:"you",e:"calm"},cap:TX("Madame Zafira kristálygömbje hirtelen elhomályosul."),
   talk:[["mil",TX("Madame Zafira"),TX("A szellemek nem szeretik az ilyen hangot!")],["think",TX("{nev}, magadban"),TX("A szellemek talán nem, de a pénztárcám igen. Inkább hazamegyek, és {parommal} beszélek.")]],next:"vege"},
- vege:{end:1,bg:"josno",L:{w:"mentor",e:1},R:{w:"you",e:"calm"},
+ vege:{end:1,bg:"josno",cap:TX("Később, egy csendes pillanatban Baddie Blue melléd ül."),L:{w:"mentor",e:1},R:{w:"you",e:"calm"},
   talk:[["mentor",TX("Baddie Blue"),TX("Madame Zafira nem látott bele a jövődbe. Te mondtál el neki mindent: az arcod, a sóhajod, a tekinteted. Ezt hívják hideg olvasásnak.")],["mentor",TX("Baddie Blue"),TX("Válságban nem egy idegen lát bele a jövődbe. A megoldás a ti kezetekben van: beszélgetés a pároddal, és ha kell, párterapeuta vagy lelkész.")],["mentor",TX("Baddie Blue"),TX("„Amit nem nézel meg magadban, az kívülről fog utolérni, és sorsnak hívod majd.” (C. G. Jung gondolata nyomán)")]],
   god:{ref:TX("5Mózes 30:19"),v:TX("Bizonyságul hívom ellenetek ma az eget és a földet, hogy az életet és a halált adtam előtted, az áldást és az átkot: válaszd azért az életet, hogy élhess mind te, mind a te magod."),tip:TX("Nem a csillagok döntenek. Isten eléd tette a választást, és te dönthetsz.")}}};
 const XS={1:X1,2:X2,3:X3,4:X4,5:X5,j:XJ};
@@ -1155,23 +1155,36 @@ const KX1={
   talk:[["mil",TX("Nővéred"),TX("Mi van? Csak kölcsönvettem! Ne csinálj már ebből ügyet.")],["think",TX("{nev}, magadban"),TX("Megint meg sem kérdezte… És tegnap a töltőmet is elvitte.")]],
   god:{ref:TX("Lukács 6:31"),v:TX("És a mint akarjátok, hogy cselekedjenek veletek az emberek, ti is akképen cselekedjetek azokkal."),tip:TX("Te is kérdezel, mielőtt elveszel valamit. Ugyanezt kérheted a tesódtól is.")},
   q:TX("Mit mondasz?"),hint:TX("Mondd ki nyugodtan, hogy a tiéd, és mit szeretnél. Nem kell kiabálni, és nem kell sírni."),
-  ch:[[TX("Jó, akkor tartsd meg."),TX("Hagyom"),"s2",{h:-1}],[TX("Ez az enyém. Kérlek, kérdezz meg, mielőtt elveszed."),TX("Nyugodt határ"),"s2",{h:2}],[TX("Kikapom a kezéből, és rákiabálok."),TX("Elszakad a cérna"),"s2",{h:1,b:-2}],[TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre."),TX("Álomválasz"),"d1",null,null,1]]},
+  ch:[[TX("Jó, akkor tartsd meg."),TX("Hagyom"),"s1a",{h:-1}],[TX("Ez az enyém. Kérlek, kérdezz meg, mielőtt elveszed."),TX("Nyugodt határ"),"s1b",{h:2}],[TX("Kikapom a kezéből, és rákiabálok."),TX("Elszakad a cérna"),"s1c",{h:1,b:-2}],[TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre."),TX("Álomválasz"),"d1",null,null,1]]},
  d1:{dream:1,back:"s1",bg:"k_konyha",L:{w:"tesok",e:0},R:{w:"you",e:5},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:[["you","{nev}",TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre.")],["mil",TX("Nővéred"),"…"]],txt:TX("Jó volt elképzelni, ugye? 😄 De nézzük, mit mondanál a valóságban!")},
  s2:{bg:"k_nappali",L:{w:"anya",e:1},R:{w:"you",e:"sad"},card:"kossz",
-  cap:TX("Délután. Anya a bizonyítványos jegyeidről beszél."),
+  cap:TX("Délután. Anya a matekdolgozatod hármasáról beszél."),
   talk:[["mil",TX("Anya"),TX("Bezzeg a nővéred mindig ötöst hozott matekból. Te miért csak hármast?")],["think",TX("{nev}, magadban"),TX("Pedig annyit gyakoroltam…")]],
   god:{ref:TX("Zsoltár 139:14"),v:TX("Magasztallak téged, hogy csodálatosan megkülönböztettél. Csodálatosak a te cselekedeteid, és lelkem jól tudja ezt."),tip:TX("Isten egyedinek teremtett. Nem kell a tesódnak lenned. Te is értékes vagy.")},
-  q:TX("Mit mondasz Anyának?"),hint:TX("Anya szerethet téged, de az összehasonlítás nem jó módszer. Nem te vagy a kevesebb. Elmondhatod nyugodtan, hogy rosszul esik."),
-  ch:[[TX("Elsírom magam, és kimegyek a szobából."),TX("Lenyelem"),"s3",{h:-1}],[TX("Anya, rosszul esik, amikor összehasonlítasz. Én is igyekszem, és szeretném, ha ezt is látnád."),TX("Kimondom, mit érzek"),"s3",{h:2}],[TX("Akkor legyen ő a gyereked!"),TX("Kiabálok"),"s3",{h:1,b:-2}]]},
+  q:TX("Mit mondasz Anyának?"),hint:TX("Anya szeret téged, de az összehasonlítás fáj. Nem te vagy a kevesebb. Elmondhatod nyugodtan, hogy rosszul esik."),
+  ch:[[TX("Elsírom magam, és kimegyek a szobából."),TX("Lenyelem"),"s2a",{h:-1}],[TX("Anya, rosszul esik, amikor összehasonlítasz. Én is igyekszem, és szeretném, ha ezt is látnád."),TX("Kimondom, mit érzek"),"s2b",{h:2}],[TX("Akkor legyen ő a gyereked!"),TX("Kiabálok"),"s2c",{h:1,b:-2}]]},
  s3:{bg:"k_nappali",L:{w:"apa",e:1},R:{w:"you",e:"shock"},card:"kcimke",
   cap:TX("Este. A telefonodon nézel egy videót, és közben kiborul a kakaód."),
   talk:[["mil",TX("Apa"),TX("Már megint a telefonodat nyomkodod! Semmire sem vagy jó!")],["think",TX("{nev}, magadban"),TX("Csak kiborult egy kis kakaó… Tényleg semmire sem vagyok jó?")]],
   god:{ref:TX("Ézsaiás 43:4"),v:TX("Mivelhogy drága voltál szemeimben, becsültté lettél, és én szerettelek."),tip:TX("Egy kiborult kakaó nem mondja meg, ki vagy. Isten szemében drága vagy.")},
   q:TX("Mit teszel?"),hint:TX("Apa most mérges. Nem kell vitatkoznod vele. Takarítsd fel, és mondd el nyugodtan, mi esett rosszul. Ha most nem megy, később is elmondhatod."),
-  ch:[[TX("Hallgatok, és arra gondolok: igaza van, semmire sem vagyok jó."),TX("Elhiszem"),"kend",{h:-2}],[TX("Bocsánat, feltakarítom. De kérlek, ne mondd, hogy semmire sem vagyok jó. Ez nagyon fáj."),TX("Felelősség + határ"),"kend",{h:2}],[TX("Te is mindig a telefonodat nézed!"),TX("Visszaszólok"),"kend",{h:1,b:-2}]]},
- kend:{bg:"k_nappali",L:{w:"anya",e:0},R:{w:"you",e:"happy"},cap:TX("Este, lefekvés előtt."),
-  talk:[["mil",TX("Anya"),TX("Hallottam, mi történt. Szeretünk, akkor is, ha valami nem sikerül.")],["think",TX("{nev}, magadban"),TX("Jó, hogy kimondtam, mi bánt.")]],end:1}
+  ch:[[TX("Hallgatok, és arra gondolok: igaza van, semmire sem vagyok jó."),TX("Elhiszem"),"s3a",{h:-2}],[TX("Bocsánat, feltakarítom. De kérlek, ne mondd, hogy semmire sem vagyok jó. Ez nagyon fáj."),TX("Felelősség + határ"),"s3b",{h:2}],[TX("Te is mindig a telefonodat nézed!"),TX("Visszaszólok"),"s3c",{h:1,b:-2}]]},
+ s1a:{bg:"k_konyha",L:{w:"tesok",e:0},R:{w:"you",e:"sad"},talk:[["mil",TX("Nővéred"),TX("Na látod. Így kell ezt.")],["think",TX("{nev}, magadban"),TX("Megint nem szóltam semmit…")]],next:"s2"},
+ s1b:{bg:"k_konyha",L:{w:"tesok",e:0},R:{w:"you",e:"calm"},talk:[["mil",TX("Nővéred"),TX("Jól van, na… Tessék. Legközelebb megkérdezlek.")],["think",TX("{nev}, magadban"),TX("Visszaadta! Nem is volt olyan nehéz kimondani.")]],next:"s2"},
+ s1c:{bg:"k_konyha",L:{w:"tesok",e:0},R:{w:"you",e:"angry"},talk:[["mil",TX("Nővéred"),TX("Hisztis vagy! Anyaaa, megint kiabál!")],["think",TX("{nev}, magadban"),TX("Most meg én leszek a hibás…")]],next:"s2"},
+ s2a:{bg:"k_nappali",L:{w:"anya",e:1},R:{w:"you",e:"sad"},talk:[["mil",TX("Anya"),TX("Most meg mi bajod? Én csak segíteni akarok!")],["think",TX("{nev}, magadban"),TX("Senki sem érti, mennyit gyakoroltam…")]],next:"s3"},
+ s2b:{bg:"k_nappali",L:{w:"anya",e:2},R:{w:"you",e:"calm"},talk:[["mil",TX("Anya"),TX("…Igazad van. Nem akartalak megbántani. Láttam, mennyit gyakoroltál.")],["think",TX("{nev}, magadban"),TX("Meghallotta. Jó érzés.")]],next:"s3"},
+ s2c:{bg:"k_nappali",L:{w:"anya",e:1},R:{w:"you",e:"angry"},talk:[["mil",TX("Anya"),TX("Így beszélsz velem?! Menj a szobádba!")],["think",TX("{nev}, magadban"),TX("Ez most rosszul sült el. Pedig csak azt akartam, hogy lássa: én is igyekszem.")]],next:"s3"},
+ s3a:{bg:"k_nappali",L:{w:"apa",e:1},R:{w:"you",e:"sad"},talk:[["mil",TX("Apa"),TX("Na, takarítsd fel.")],["think",TX("{nev}, magadban"),TX("Igaza van… semmire sem vagyok jó.")]],next:"kendA"},
+ s3b:{bg:"k_nappali",L:{w:"apa",e:2},R:{w:"you",e:"calm"},talk:[["mil",TX("Apa"),TX("…Jó. Hozom a rongyot, segítek.")],["think",TX("{nev}, magadban"),TX("Hű. Nem kiabált tovább.")]],next:"kendB"},
+ s3c:{bg:"k_nappali",L:{w:"apa",e:1},R:{w:"you",e:"angry"},talk:[["mil",TX("Apa"),TX("Ne feleselj! Takarítsd fel, aztán irány a szobád!")],["think",TX("{nev}, magadban"),TX("Megint vita lett belőle…")]],next:"kendC"},
+ kendA:{bg:"k_nappali",L:{w:"anya",e:0},R:{w:"you",e:"sad"},cap:TX("Este, lefekvés előtt. Anya benéz hozzád."),
+  talk:[["mil",TX("Anya"),TX("Hallottam, mi történt. Szeretünk, akkor is, ha valami nem sikerül.")],["think",TX("{nev}, magadban"),TX("Jó lenne, ha legközelebb el tudnám mondani, mi bánt. Egy hiba nem azt jelenti, hogy semmire sem vagyok jó.")]],end:1},
+ kendB:{bg:"k_nappali",L:{w:"apa",e:2},R:{w:"you",e:"happy"},cap:TX("Este, lefekvés előtt. Apa kopog az ajtódon."),
+  talk:[["mil",TX("Apa"),TX("Ne haragudj, mérges voltam. Nem gondolom így. Nagyon is jó vagy valamire.")],["mil",TX("Apa"),TX("Anyával mindketten szeretünk, akkor is, ha valami nem sikerül.")],["think",TX("{nev}, magadban"),TX("Jó, hogy kimondtam, mi bánt.")]],end:1},
+ kendC:{bg:"k_nappali",L:{w:"anya",e:0},R:{w:"you",e:"worried"},cap:TX("Este, lefekvés előtt. Anya leül az ágyad szélére."),
+  talk:[["mil",TX("Anya"),TX("Apa még mérges, de szeret téged. Holnap nyugodtan megbeszélitek, jó?")],["think",TX("{nev}, magadban"),TX("Igazam volt, hogy fájt… de legközelebb nyugodtabban mondom el.")]],end:1}
 };
 const KX2={
  s1:{bg:"k_folyoso",L:{w:"osz_a",e:0},R:{w:"you",e:"sad"},card:"kszeg",
@@ -1203,6 +1216,97 @@ const KX2={
   talk:[["mil",TX("Barátaid"),TX("Szia! Gyere, építsünk hóembert!")],["think",TX("{nev}, magadban"),TX("Ők az igazi barátaim. Velük nem kell semmit megvennem.")]],end:1}
 };
 XS.k1=KX1;XS.k2=KX2;XA.k1={start:()=>"s1"};XA.k2={start:()=>"s1"};
+Object.assign(XCARDS,{
+ kvicc:{t:TX("„Csak vicc volt”"),d:TX("Valaki közönség előtt kinevet, aztán azt mondja, hogy csak vicc volt, és te vagy az érzékeny."),s:TX("Lehet, hogy neked vicc, de nekem rosszul esett.")},
+ kketarc:{t:TX("Kétarcúság"),d:TX("A felnőtt előtt kedves és ártatlan, a háta mögött viszont bánt."),s:TX("Látom, mit csinálsz. Nem fogok rá válaszolni.")},
+ ksegit:{t:TX("Segítségkérés"),d:TX("Ha valaki bánt, nem kell egyedül cipelned. Elmondani nem gyengeség, hanem bátorság."),s:TX("Anya, el szeretnék mondani valamit.")},
+ khiba:{t:TX("Hiba vagy minta?"),d:TX("Aki hibázik, az bocsánatot kér, ha szólsz neki, és figyel rád. Akinél ez minta, az tagad, nevet, és folytatja."),s:TX("Ez most rosszul esett.")}});
+const k3s=x=>{const s=x.said||[];const g=s.filter(z=>z.g).length,l=x.loud||0,q=x.sub||0;return g>=2?"a":l>=2?"d":q>=2?"c":(x.m.a===3?"a":x.m.a===2?"d":"c")};
+const k3sofar=x=>{const s=x.said||[];const g=s.filter(z=>z.g).length,l=x.loud||0,q=x.sub||0;return l>g&&l>=q?"d":g>=q&&g>0?"a":"c"};
+const K3MOM={c:TX("Nem a te hibád, hogy Dorka így viselkedik. Aki másokat kinevet, az általában maga sem érzi jól magát. Holnap mondhatod neki egyszerűen: „Nekem ez fontos.” És ha nem hagyja abba, szólunk a tanárnőnek."),
+ d:TX("Értem, hogy dühös lettél, a dühöd jogos. De amikor visszavágsz, Dorka nyer, mert akkor te leszel a rossz. Próbáljuk ki: egy nyugodt mondat, és továbbmegyünk."),
+ a:TX("Nagyon büszke vagyok rád. Nem kell, hogy Dorka szeressen. Elég, ha te tudod, mi fontos neked, és mi is itt vagyunk melletted.")};
+const KX3={
+ m1:{bg:"k_osztaly",L:{w:"osz_a",e:0},R:{w:"you",e:"shock"},card:"kvicc",
+  cap:TX("Hétfő. Osztálykarácsony: mindenki húzott egy nevet, és annak hozott ajándékot. Te Dorkát húztad ki. Hoztál neki egy saját készítésű könyvjelzőt és egy kis mézeskalácsot dobozban. Tegnap este sokáig díszítetted."),
+  hid:TX("Ha mindenki nevet, én vagyok a menő. Ha ő elpirul, az még jobb."),
+  talk:[["mil",TX("Dorka"),TX("Ez minden? Egy papírkönyvjelző és égett kalács? Én fülhallgatót vettem annak, akit húztam!")],["mil",TX("Néhány osztálytárs"),TX("Hahaha!")],["mil",TX("Dorka"),TX("Jól van már, csak vicc volt. Ne legyél már ilyen érzékeny. 😏")],["think",TX("{nev}, magadban"),TX("Mindenki engem néz. Pedig olyan szép lett…")]],
+  god:{ref:TX("1Sámuel 16:7"),v:TX("Mert nem azt nézi az Isten, a mit az ember néz; mert az ember azt nézi, a mi szeme előtt van, az Úr pedig azt nézi, mi a szívben van."),tip:TX("Az ajándék értékét nem az ár adja, hanem a szív.")},
+  q:TX("Mit teszel?"),hint:TX("Nem kell bocsánatot kérned valamiért, ami szép volt. Egy rövid, nyugodt mondat elég."),
+  ch:[[TX("„Bocsi… majd délután veszek neked valami jobbat.”"),TX("Bocsánatot kérek"),"m1a",{h:-1},"Mc",null,null,null,TX("🔸 Bocsánatot kértél valamiért, ami szép volt.")],
+   [TX("„Akkor add vissza, ha ilyen vagy, nem érdemled meg!”"),TX("Visszavágok"),"m1b",{h:1,b:-2},"Md",null,null,null,TX("🔸 Jogos volt a dühöd, de Dorka pont ezt akarta: most te lettél a rossz.")],
+   [TX("„Ezt én csináltam neked, szívből, sokat dolgoztam rajta. Nem az ár számít.”"),TX("Nyugodtan"),"m1c",{h:2},"Ma",null,null,null,TX("✅ Ügyesen! Nyugodtan kimondtad, hogy amit csináltál, értékes.")],
+   [TX("„Jaj, bocs! Legközelebb a szeretetem mellé árcédulát is ragasztok.” 😏"),TX("Álomválasz"),"md",null,null,1]]},
+ md:{dream:1,back:"m1",bg:"k_osztaly",L:{w:"osz_a",e:0},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
+  talk:[["you","{nev}",TX("Jaj, bocs! Legközelebb a szeretetem mellé árcédulát is ragasztok. 😏")],["mil",TX("Dorka"),"…"]],txt:TX("Jó volt elképzelni, ugye? 😄 De mit mondanál a valóságban?")},
+ m1a:{bg:"k_osztaly",L:{w:"osz_a",e:0},R:{w:"you",e:"sad"},talk:[["mil",TX("Dorka"),TX("Látod? Mindenki ugyanezt gondolja.")],["think",TX("{nev}, magadban"),TX("Bence is lehajtja a fejét, nem szól semmit…")]],next:"mbb"},
+ m1b:{bg:"k_osztaly",L:{w:"tanarno",e:0},R:{w:"you",e:"angry"},talk:[["mil",TX("Dorka"),TX("Tanárnő, látta, milyen velem?")],["mil",TX("Tanárnő"),TX("{nev}, ilyen hangot nem szeretnék még egyszer hallani.")],["think",TX("{nev}, magadban"),TX("Most meg engem szid…")]],next:"mbb"},
+ m1c:{bg:"k_osztaly",L:{w:"tanarno",e:0},R:{w:"you",e:"happy"},talk:[["mil",TX("Dorka"),TX("Mindegy…")],["mil",TX("Tanárnő"),TX("Ez az egyetlen saját készítésű ajándék ma. Nagyon szép, ügyes vagy, {nev}.")],["mil",TX("Bence"),TX("Nekem is csinálsz egyet?")]],next:"mbb"},
+ mbb:{bg:"k_osztaly",L:{w:"mentor",e:1},R:{w:"you",e:"calm"},
+  talk:[["mentor",TX("Baddie Blue"),TX("Aki közönség előtt nevet ki, az nem rajtad akar segíteni, hanem magát akarja menőnek mutatni. Nem neked kell szégyenkezned.")]],next:"w1"},
+ w1:{bg:"k_osztaly",L:{w:"tanarno",e:0},R:{w:"you",e:"calm"},
+  cap:TX("Szerda. Az utolsó óra. A tanárnő körbekérdezi az osztályt, kinél mi a szokás szenteste."),
+  talk:x=>[["mil",TX("Tanárnő"),TX("{nev}, nálatok mi a szokás?")],["you","{nev}",TX("Mielőtt eszünk, imádkozunk egyet. Megköszönjük Jézusnak az ételt és az ajándékokat.")],
+   ["mil",TX("Dorka"),x.f==="Mc"?TX("Imádkoztok?! Mi vagy te, szentfazék?"):x.f==="Md"?TX("Vigyázzatok vele, nehogy megint bekattanjon, és még elátkozzon az imájában!"):TX("Imádkoznak… 🙄")],
+   ["think",TX("{nev}, magadban"),x.f==="Mc"?TX("Sokan nevetnek…"):x.f==="Md"?TX("Már a padtársait is maga mellé hívja…"):TX("Ezt most csak a padtársának súgta. Kevesebben nevetnek.")],
+   ["mil",TX("Tanárnő"),TX("Dorka, elég. Minden családnak más a szokása, és mindet tiszteljük.")],["mil",TX("Dorka"),TX("De tanárnő, én semmi rosszat nem mondtam!")]],next:"w2"},
+ w2:{bg:"k_folyoso",L:{w:"osz_a",e:0},R:{w:"you",e:"worried"},card:"kketarc",
+  cap:TX("Kicsengetnek. A folyosón Dorka megint rákezdi."),
+  hid:TX("A tanárnő előtt kedves vagyok. A szünetben majd folytatom."),
+  talk:[["mil",TX("Dorka"),TX("Na, imádkozós! Ma is megköszönöd Jézusnak az uzsonnádat? 😏")]],
+  god:{ref:TX("1Péter 3:15"),v:TX("Hanem az Úr Istent szenteljétek meg a ti szívetekben; mindenkor készek levén megfelelni mindenkinek, a ki számot kér tőletek a bennetek levő reménységről, szelídséggel és félelemmel."),tip:TX("Nem kell vitatkoznod. Elég, ha nyugodtan elmondod, mi fontos neked.")},
+  q:TX("Mit teszel?"),hint:TX("A hited nem ciki. Nem kell vitatkoznod, és nem kell visszaszúrnod. Egy nyugodt mondat, és továbbmész."),
+  ch:[[TX("„Hát… igazából nem is olyan fontos. Csak a mama miatt csináljuk.”"),TX("Letagadom"),"w2a",{h:-1,a:1},null,null,null,null,TX("🔸 Elhallgattad, ami fontos neked.")],
+   [TX("„Legalább nálunk nem a mobilod ül az asztalnál!”"),TX("Visszaszúrok"),"w2b",{h:1,b:-2,a:2},null,null,null,null,TX("🔸 A visszaszúrástól most ő lett az áldozat, te a bántó.")],
+   [TX("„Igen, mi megköszönjük az ételt Istennek. Nekem ez fontos.”"),TX("Nyugodtan, büszkén, és továbbmegyek"),"w2c",{h:2,a:3},null,null,null,null,TX("✅ Nyugodtan kimondtad, ami fontos neked, és nem maradtál egyedül.")],
+   [TX("„Igen, és ma este érted is imádkozom. Úgy látom, rád fér.” 😇"),TX("Álomválasz"),"wd",null,null,1]]},
+ wd:{dream:1,back:"w2",bg:"k_folyoso",L:{w:"osz_a",e:0},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
+  talk:[["you","{nev}",TX("Igen, és ma este érted is imádkozom. Úgy látom, rád fér. 😇")],["mil",TX("Dorka"),"…"]],txt:TX("Ezt elképzelni is jólesett. 😄 És a valóságban?")},
+ w2a:{bg:"k_folyoso",L:{w:"osz_a",e:0},R:{w:"you",e:"sad"},talk:[["mil",TX("Dorka"),TX("Tudtam.")],["think",TX("{nev}, magadban"),TX("Este fogom a mama kezét imádkozás közben… és szégyellem, hogy letagadtam.")]],next:"wbb"},
+ w2b:{bg:"k_folyoso",L:{w:"osz_a",e:0},R:{w:"you",e:"angry"},talk:[["mil",TX("Dorka"),TX("Halló, az én anyukám még Szenteste is dolgozik!")],["think",TX("{nev}, magadban"),TX("Most mindenki őt sajnálja… és engem néznek csúnyán.")]],next:"wbb"},
+ w2c:{bg:"k_folyoso",L:{w:"baratok",e:0},R:{w:"you",e:"happy"},talk:[["think",TX("{nev}, magadban"),TX("Dorka még utánam szól valamit, de senki nem nevet.")],["mil",TX("Osztálytárs"),TX("Nálunk a nagymamám is imádkozik. Csak nem mertem mondani.")]],next:"wbb"},
+ wbb:{bg:"k_folyoso",L:{w:"mentor",e:1},R:{w:"you",e:"calm"},
+  talk:[["mentor",TX("Baddie Blue"),TX("A hited nem ciki. Ha a csúfolás folytatódik, szólj a tanárnőnek vagy az osztályfőnöknek. Ez nem árulkodás, hanem segítségkérés.")]],next:"e1"},
+ e1:{bg:"k_konyha",L:{w:"anya",e:0},R:{w:"you",e:"sad"},card:"ksegit",
+  cap:TX("Szerda este. A konyhában mézeskalács-illat van. Anya látja, hogy alig eszel."),
+  talk:[["mil",TX("Anya"),TX("Kincsem, valami baj van? Olyan csendes vagy ma.")]],
+  god:{ref:TX("Galata 6:2"),v:TX("Egymás terhét hordozzátok, és így töltsétek be a Krisztus törvényét."),tip:TX("A szomorúságot könnyebb kétfelé osztani.")},
+  q:TX("Mit mondasz?"),hint:TX("Elmondani nem gyengeség, hanem bátorság. Anya azért kérdez, mert szeret."),
+  ch:[[TX("„Dorka kinevetett az ajándékom miatt… meg azért is, mert imádkozunk.”"),TX("Elmondom"),"e1a",{},null,null,null,"told",TX("✅ Elmondtad. Most már nem egyedül cipeled.")],
+   [TX("„Semmi. Csak fáradt vagyok.”"),TX("Hallgatok"),"e1b",{},null,null,null,"quiet",TX("🔸 Most még nem mondtad el. Semmi baj, később is lehet.")]]},
+ e1a:{bg:"k_konyha",L:{w:"anya",e:0},R:{w:"you",e:"calm"},talk:x=>[["mil",TX("Anya"),K3MOM[k3sofar(x)]],["mil",TX("Anya"),TX("És tudod mit? A te mézeskalácsod a legfinomabb. ❤️")]],next:"t1"},
+ e1b:{bg:"k_konyha",L:{w:"anya",e:0},R:{w:"you",e:"sad"},talk:[["mil",TX("Anya"),TX("Rendben. Ha szeretnéd, bármikor elmondhatod.")]],next:"e1c"},
+ e1c:{bg:"gyerekszoba_tel",L:{w:"mentor",e:1},R:{w:"you",e:"sad"},cap:TX("Később, a szobádban."),
+  talk:x=>[["mentor",TX("Baddie Blue"),K3MOM[k3sofar(x)]],["mentor",TX("Baddie Blue"),TX("Ha készen állsz, mondd el anyunak is. Ő biztosan meghallgat.")]],next:"t1"},
+ t1:{bg:"k_osztaly",L:{w:"baratok",e:0},R:{w:"you",e:"worried"},card:"khiba",
+  cap:TX("Csütörtök, szünet. Bence melletted ül, és viccelődik, ahogy szokott."),
+  hid:TX("Csak jó viccnek szántam… remélem, nem sértettem meg."),
+  talk:[["mil",TX("Bence"),TX("Na, itt jön a suli angyalkája! 😇 Már csak a glória hiányzik!")],["think",TX("{nev}, magadban"),TX("Még ő is? Pont ma?")]],
+  q:TX("Mit mondasz neki?"),hint:TX("Bence a barátod. Ha elmondod neki, mi fáj, meg fogja hallani."),
+  ch:[[TX("Elfordulok, és nem szólok semmit."),TX("Hallgatok"),"t1a",{h:-1},null,null,null,null,TX("🔸 Bence nem tudhatja, mi fáj, ha nem mondod el.")],
+   [TX("„Te is pont olyan vagy, mint Dorka! Hagyj békén!”"),TX("Kiabálok"),"t1b",{h:1,b:-2},null,null,null,null,TX("🔸 Dorka miatt tele volt a pohár, de Bence a barátod, nem az ellenfeled.")],
+   [TX("„Bence, ez most rosszul esett. Egész héten ezzel csúfolnak.”"),TX("Kimondom"),"t1c",{h:2},null,null,null,null,TX("✅ Kedvesen szóltál, és a barátod meghallotta.")]]},
+ t1a:{bg:"k_osztaly",L:{w:"baratok",e:0},R:{w:"you",e:"sad"},talk:[["mil",TX("Bence"),TX("Mi van veled?")],["think",TX("{nev}, magadban"),TX("Szomorú vagyok, ő pedig nem is tudja, mit rontott el.")]],next:"tbb"},
+ t1b:{bg:"k_osztaly",L:{w:"baratok",e:0},R:{w:"you",e:"angry"},talk:[["mil",TX("Bence"),TX("Hé, én csak viccelődtem…")],["think",TX("{nev}, magadban"),TX("Elment. Pár perc múlva visszajön.")],["mil",TX("Bence"),TX("Bocs, nem tudtam, hogy Dorka még mindig ezzel nyaggat. Kibékülünk?")]],next:"tbb"},
+ t1c:{bg:"k_osztaly",L:{w:"baratok",e:0},R:{w:"you",e:"happy"},talk:[["mil",TX("Bence"),TX("Jaj, bocs, nem akartalak megbántani. Nem tudtam, hogy Dorka még ezzel nyaggat.")]],next:"tbb"},
+ tbb:{bg:"k_osztaly",L:{w:"mentor",e:1},R:{w:"you",e:"calm"},
+  talk:[["mentor",TX("Baddie Blue"),TX("Nem mindenki Dorka. A jó barát is hibázhat, de ő meghallja, ha szólsz. Ez a különbség: a barát bocsánatot kér, Dorka nem.")]],next:"f1"},
+ f1:{bg:"k_folyoso",L:{w:"osz_a",e:0},R:{w:"you",e:"worried"},
+  cap:TX("Péntek, az utolsó nap a szünet előtt. Kicsengetnek. A kabátoknál Dorka megint ott áll."),
+  talk:[["mil",TX("Dorka"),TX("Na, {nev}, a szünet után is valami papírt hozol? Vagy minden óra előtt imádkozol? 😏")]],
+  next:x=>({a:"fa",d:"fd",c:"fc"})[k3s(x)]},
+ fa:{bg:"k_folyoso",L:{w:"baratok",e:0},R:{w:"you",e:"happy"},cap:TX("🌟 Kiálltam magamért"),
+  talk:[["you","{nev}",TX("Szép szünetet, Dorka.")],["think",TX("{nev}, magadban"),TX("Továbbmegyek. Bence már vár az ajtóban, a kezében az én könyvjelzőm. Dorka egyedül marad, most már senki nem nevet rajtam.")],["think",TX("{nev}, magadban"),TX("Nem kellett, hogy szeressen. Elég volt, hogy én tudom, mi a fontos nekem.")],
+   ["mentor",TX("Baddie Blue"),TX("Láttad? Dorka nem változott, te viszont igen. Egy nyugodt mondat és egy jó barát: ennyi kell.")],["mentor",TX("Baddie Blue"),TX("„Ne győzettessél meg a gonosztól, hanem győzd meg a jóval a gonoszt.” (Róma 12:21) Nem kell visszabántanod. A nyugodt szó erősebb.")]],end:1},
+ fd:{bg:"k_folyoso",L:{w:"tanarno",e:0},R:{w:"you",e:"angry"},cap:TX("🌋 Vulkán"),
+  talk:[["you","{nev}",TX("Fogd már be végre!")],["think",TX("{nev}, magadban"),TX("Pont ekkor lép ki a tanárnő az ajtón. Dorka rögtön sírni kezd. A tanárnő felhívja anyát, és mindent elmond neki.")],["think",TX("{nev}, magadban"),TX("Megint én lettem a rossz… pedig ő kezdte.")],
+   ["mentor",TX("Baddie Blue"),TX("A dühöd jogos volt, csak a módja nem segített. Dorka pont ezt akarta. Legközelebb: egy nyugodt mondat, és továbbmész. És mondd el anyunak, mi történt egész héten, ő meg fog érteni.")],["mentor",TX("Baddie Blue"),TX("„Ne győzettessél meg a gonosztól, hanem győzd meg a jóval a gonoszt.” (Róma 12:21) Nem kell visszabántanod. A nyugodt szó erősebb.")]],end:1},
+ fc:{bg:"k_park",L:{w:"baratok",e:0},R:{w:"you",e:"sad"},cap:TX("🐚 Csendben tűrtem"),
+  talk:x=>[["think",TX("{nev}, magadban"),TX("Lehajtott fejjel felveszem a kabátom, és nem szólok semmit. Dorka és a padtársai nevetnek.")],["mil",TX("Bence"),TX("Várj, veled megyek!")],["think",TX("{nev}, magadban"),TX("Legalább nem vagyok egyedül.")],
+   ["mentor",TX("Baddie Blue"),x.path==="told"?TX("Az első lépés már megvolt: elmondtad valakinek. A következő: kimondani neki egyetlen nyugodt mondatot."):TX("Nem kell egyedül cipelned. Mondd el anyunak, vagy egy felnőttnek, akiben bízol. És legközelebb próbáld ki: „Nekem ez fontos.”")],
+   ["mentor",TX("Baddie Blue"),TX("„Ne győzettessél meg a gonosztól, hanem győzd meg a jóval a gonoszt.” (Róma 12:21) Nem kell visszabántanod. A nyugodt szó erősebb.")]],end:1}
+};
+XS.k3=KX3;XA.k3={start:()=>"m1"};XK.k3={t:TX("Az utolsó hét"),sub:TX("Suli a szünet előtt"),bg:"k_osztaly",ic:"🎄",n:TX("· 5 nap")};
 const xkact=()=>xr&&typeof xr.act==="string"&&xr.act[0]==="k";
 const KSAFE=`<div class="take ksafe"><b>${TX("🤝 Kihez fordulhatsz?")}</b><p style="margin:4px 0">${TX("Ha otthon vagy az iskolában bántanak, az soha nem a te hibád. Mondd el egy felnőttnek, akiben megbízol: nagyszülő, osztályfőnök, iskolapszichológus, edző.")}</p><p style="margin:4px 0"><b>${TX("Gyermek- és ifjúsági lelkisegély-vonal: 116 111")}</b> ${TX("(ingyenes) ·")} <b>${TX("Veszélyben: 112")}</b></p></div>`;
 function vKSetup(){const p=xpick||{},kg=p.kg||((p.khero||st.x.khero||"g1")[0]),me=p.khero||st.x.khero;
@@ -1212,9 +1316,9 @@ function vKSetup(){const p=xpick||{},kg=p.kg||((p.khero||st.x.khero||"g1")[0]),m
  <button class="btn main" id="xkgo">${TX("Indulhat a kaland!")}</button></div>`}
 function vKMap(){const done=st.x.kacts||{};
  return `<div class="panel fade" style="display:flex;align-items:center;gap:10px;padding:10px"><img class="xav" src="${fimg("you","happy")}" alt=""><div style="flex:1"><h2 class="h2" style="font-size:20px;line-height:1.15">${TX("Szia,")} ${esc(st.x.kname)}!</h2><p style="margin:0;font-size:14px">${TX("Gyerek mód · Melyik házba mész be?")}</p></div><button class="btn" id="xedit">${TX("Szereplők")}</button></div>
- <div class="list">${Object.entries(XK).map(([k,a])=>`<button class="khouse" data-xk="${k}"><img src="img/bg_${a.bg}.webp" alt=""><span><b>${a.ic} ${a.t}</b><small>${a.sub} ${TX("· 3 jelenet")}${done[k]?TX(" · kész ✓"):""}</small></span></button>`).join("")}</div>
+ <div class="list">${Object.entries(XK).map(([k,a])=>`<button class="khouse" data-xk="${k}"><img src="img/bg_${a.bg}.webp" alt=""><span><b>${a.ic} ${a.t}</b><small>${a.sub} ${a.n||TX("· 3 jelenet")}${done[k]?TX(" · kész ✓"):""}</small></span></button>`).join("")}</div>
  <div class="panel pad fade">${KSAFE}</div>`}
-function vKEnd(){const m=xr.m,home=xr.act==="k1";
+function vKEnd(){const m=xr.m,home=xr.act==="k1"||xr.act==="k3";
  const msg=m.h>=4?TX("Kiálltál magadért, és nem kellett hozzá kiabálni. Szuper vagy! 💙"):m.h>=1?TX("Elindultál. Egy kis bátorság is bátorság!"):TX("Ma inkább hallgattál. Semmi baj: legközelebb kipróbálhatod a nyugodt határt is.");
  return `<div class="panel fade"><div class="pad"><h2 class="h2">${XK[xr.act].ic} ${XK[xr.act].t} ${TX("· vége")}</h2>
  <div class="xmeter"><div><span>${TX("Bátorság")}</span><i><b style="width:${Math.max(4,Math.min(100,50+m.h*8))}%;background:#1f4fd8"></b></i></div></div>
@@ -1394,7 +1498,7 @@ function vXStory(){
  const cap=n.capf?n.capf(xr):n.cap,fbb=xr.fb&&xr.fb.id===xr.id&&xr.fb.t&&xr.practice==null?`<div class="xfb fade">${xr.fb.t}</div>`:"";
  const pcard=xr.pc&&xr.pc.id===xr.id&&xr.practice==null?`<div class="panel fade xcwrap">${xccard(xr.pc.c,.3)}</div>`:"";
  if(cap&&!n.dream&&!xr.seen[xr.id])return top+fbb+pcard+`<div class="panel fade xintro"><img class="xibg" src="img/bg_${n.bg}.webp" alt=""><div class="xsnowf">${"❄".repeat(14).split("").map((c,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:-${(i*0.9)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div><div class="xicard"><div class="xiorn">✦ ❄ ✦</div><p class="xit">${xfill(cap)}</p><div class="xiorn">✦</div><button class="btn main xigo" id="xseen">${TX("Tovább ✨")}</button></div></div>`;
- let h=top+fbb+pcard+`<div class="panel fade">${xScene(n)}`;
+ let h=top+fbb+pcard+(cap&&!n.dream?`<div class="xcapmini fade">${xfill(cap)}</div>`:"")+`<div class="panel fade">${xScene(n)}`;
  if(n.card&&!n.ch)h+=xccard(n.card,del);
  if(n.dream)return h+`<div class="pad seq" style="animation-delay:${((talk.length+1)*2.4+.4).toFixed(1)}s"><button class="btn main" id="xreal">${TX("Vissza a valóságba")}</button></div></div>`;
  if(n.end&&xr.act==="j")return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${xr.m.h<0?TX("Legközelebb próbáld meg te kimondani. 💙"):`<b>${TX("Szép munka!")}</b> 🔮 ${TX("Ezt te döntöd el, nem a csillagok.")}`}</p><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div>`;
@@ -1474,6 +1578,7 @@ const XCSS=`.xhead{display:flex;gap:10px;align-items:center;padding:10px}.xhead 
 .xic small{color:#2f2a48!important;text-shadow:none!important;position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 1px 3px #000a}
 .xic.god{background:linear-gradient(#fffbe8,#fff1b8)}.xic.tip{background:linear-gradient(#e6fff4,#c9f5e2)}.xic.hid{background:linear-gradient(#3d2b5a,#2b2040)}
 @keyframes xicp{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.xcapmini{background:#1d2350;color:#fff;border-radius:14px;padding:9px 13px;font-size:15px;line-height:1.4;font-style:italic;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .xfb{background:#fffbe6;border:3px solid var(--ink);border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.35;font-weight:600}
 .xpop{position:absolute;left:5%;right:5%;top:8%;max-height:84%;overflow:auto;z-index:6;border-radius:18px;padding:16px 16px 14px;box-shadow:0 12px 30px rgba(8,18,80,.45);display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.35}
 .xpop b{display:flex;align-items:center;gap:6px;font-size:16px}.xpop b svg,.xpop b img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top}.xpop p{margin:0}
