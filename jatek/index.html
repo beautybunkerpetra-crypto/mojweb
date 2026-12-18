@@ -258,9 +258,9 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="en.js?v=47"></script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=48"><\/script>')})()</script>
 <script>
-{const LANG=(()=>{try{return localStorage.getItem("bb_lang")==="en"?"en":"hu"}catch(e){return "hu"}})();const TX=s=>LANG==="en"&&window.BB_EN&&Object.prototype.hasOwnProperty.call(window.BB_EN,s)?window.BB_EN[s]:s;document.documentElement.lang=LANG;const ACT=n=>LANG==="en"?"Act "+n:n+". felvonás";
+{const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Akt "+n,hu:n+". felvonás"});
 
 /* ---------- állapot ---------- */
 const DEF={char:null,gems:20,owned:[],best:{},seen:[],dream:false,conf:5};
@@ -610,7 +610,7 @@ function vMentor(){
  return `<div class="panel fade"><div class="scw bbcafe"><img class="bgc" src="img/bg_bb_kavezo.webp" alt=""><img class="bbf" src="img/x/mentor_1.webp" alt="${TX("Baddie Blue")}"></div><div class="talk" style="padding:10px 12px"><div class="bub mentor seq" style="animation-delay:.3s,.8s"><b>${TX("Baddie Blue")}</b>${TX("Szia,")} ${esc(st.x.name||st.char.name||"")}${TX("! Ülj le nyugodtan. Miben segíthetek ma?")}</div></div><div class="caption" style="background:#7fe0b5">${TX("Baddie Blue kedvenc helye")}<br><small style="font-weight:600">${TX("Beszéljetek meg mindent egy finom kávé vagy limonádé mellett.")}</small></div></div>
  <button class="btn" id="tomap" style="align-self:flex-start">${TX("← Vissza a városkába")}</button>
  ${bbCafe()}
- <div class="panel pad" style="font-size:14px"><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>116 123</b> ${TX("(ingyenes).")}</p></div>`}
+ <div class="panel pad" style="font-size:14px"><p>${TX("A tanácsok nem helyettesítik a terápiát. Ha nagy a baj, hívd a lelki elsősegély-vonalat:")} <b>${LL({sk:"0800 800 566",de:"0800 111 0 111",hu:"116 123"})}</b> ${TX("(ingyenes).")}</p></div>`}
 function bbCafe(){
  const X=st.x||{},acts=Object.keys(X.acts||{}).length,ends=(X.ends||[]).length,cards=X.cards||[],nc=Object.keys(XCARDS).length,vs=Object.keys(X.verses||{}).length,va=allVerseRefs().size,lv=X.lvl||1;
  const msg=acts===0?TX("Még csak most kezdted. Az első lépés a legnehezebb, de te már itt vagy! Anyósék háza vár rád."):acts<5?`${TX("Már")} ${acts} ${TX("felvonást végigjátszottál, és")} ${vs} ${TX("igét gyűjtöttél. Látom, egyre bátrabb vagy!")}`:TX("Végigértél a karácsonyon! Büszke vagyok rád. Próbáld ki a többi befejezést is, hátha más utat választasz.");
@@ -619,7 +619,7 @@ function bbCafe(){
   [TX("5-4-3-2-1: itt és most"),1,`<p>${TX("Ha elönt a feszültség, nézz körül, és keress: 5 dolgot, amit látsz; 4-et, amit megérinthetsz; 3-at, amit hallasz; 2-t, aminek érzed az illatát; és 1-et, aminek az ízét érzed. Ez visszahoz a jelenbe.")}</p>`],
   [TX("Igés légzés"),2,`<div class="breath"><i></i></div><p>${TX("Belégzésre mondd magadban: „Az Úr az én pásztorom;” kilégzésre: „nem szűkölködöm.” (Zsoltárok 23:1) Ismételd, amíg megnyugszol.")}</p>`],
   [TX("Mielőtt válaszolsz"),3,`<p>${TX("1. Állj meg egy pillanatra. 2. Vegyél egy mély levegőt. 3. Kérdezd meg magadtól: mit szeretnék valójában? 4. Válaszolj röviden és kedvesen, vagy kérj időt: „Átgondolom, és szólok.”")}</p>`]];
- const exs=EXS.map(([t,need,body])=>acts>=need?`<details><summary>🧘 ${t}</summary>${body}</details>`:`<div class="bblock">🔒 ${t} <small>· ${LANG==="en"?"unlocks after Act "+need:need+". felvonás után nyílik"}</small></div>`).join("");
+ const exs=EXS.map(([t,need,body])=>acts>=need?`<details><summary>🧘 ${t}</summary>${body}</details>`:`<div class="bblock">🔒 ${t} <small>· ${LL({en:"unlocks after Act "+need,sk:"otvorí sa po "+need+". dejstve",de:"ab Akt "+need,hu:need+". felvonás után nyílik"})}</small></div>`).join("");
  const crd=cards.length?cards.map(c=>XCARDS[c]?`<details><summary>🃏 ${XCARDS[c].t}</summary><p>${XCARDS[c].d}</p><div class="take"><b>${TX("Határ-mondat")}</b><q>${XCARDS[c].s}</q></div></details>`:"").join(""):`<p style="font-size:14px">${TX("Még nincs kártyád. Játszd végig az 1. felvonást!")}</p>`;
  return `<details class="panel pad bbsec" open><summary>🌱 ${TX("Az én fejlődésem")}</summary><div class="bub mentor" style="max-width:100%"><b>${TX("Baddie Blue")}</b>${msg}</div><div class="bbstats">${stat("🎄",TX("felvonás"),acts+"/5")}${stat("🏆",TX("befejezés"),ends+"/6")}${stat("🃏",TX("kártya"),cards.length)}${stat("🕊️",TX("ige"),vs+"/"+va)}${stat("🏡",TX("házad"),"★".repeat(lv))}</div>${X.path&&XPATH[X.path]?`<p style="font-size:14px;margin:6px 0 0">${TX("Az utolsó utad:")} <b>${esc(XPATH[X.path])}</b></p>`:""}</details>
  <details class="panel pad bbsec"><summary>🃏 ${TX("Megszerzett kártyáim")} · ${cards.length}</summary>${crd}</details>
@@ -1432,7 +1432,7 @@ function vXPick(n){const c=fv(n.ch)[xr.pick],e=c[3]||{},h=e.h||0,b=e.b||0;
 function vXSetup(){
  const g=xpick?.g||xg();const me=xpick?.hero||st.x.hero;
  const opts=g==="f"?HEROES.m:[...HEROES.f,"feleseg"];
- const fam=xpick?.fam||st.x.fam,kids=xpick?.kids||st.x.kids,pl=LANG==="en"?(fam==="elvalt"?"Your ex-partner":"Your partner"):(fam==="elvalt"?"A volt párod":"A párod");
+ const fam=xpick?.fam||st.x.fam,kids=xpick?.kids||st.x.kids,pl=LL({en:fam==="elvalt"?"Your ex-partner":"Your partner",sk:fam==="elvalt"?"Bývalý partner":"Partner",de:fam==="elvalt"?"Dein Ex-Partner":"Dein Partner",hu:fam==="elvalt"?"A volt párod":"A párod"});
  const face=(k,sel,attr)=>`<button class="xface" ${attr} aria-pressed="${sel}"><img src="img/x/${k==="feleseg"?"feleseg":"hero_"+k}_0.webp" alt=""></button>`;
  const mode=xpick?.mode||(st.x.kmode?"kid":"adult");
  const mtog=`<div class="panel pad fade">${xseg(TX("Mód"),"xmode",[["adult",TX("Felnőtt")],["kid",TX("Gyerek (8–12 év)")]],mode)}</div>`;
@@ -1444,7 +1444,7 @@ function vXSetup(){
  ${xseg(TX("Családi állapot"),"xfam",[["hazas",TX("Kapcsolatban vagyok")],["szingli",TX("Szingli vagyok (hamarosan)")],["elvalt",TX("Elvált vagyok (hamarosan)")]],fam)}
  ${xseg(TX("Gyerekek"),"xkids",[["nincs",TX("Nincs gyerekem")],["terhes",g==="f"?TX("Várandós vagyok"):TX("Babát várunk")],["egy",TX("1 gyerekem van")],["egyterhes",g==="f"?TX("1 gyerek + várandós"):TX("1 gyerek + babát várunk")],["tobb",TX("2 vagy több gyerek")]],kids)}
  ${fam==="szingli"?"":`<p class="lab">${pl}</p><div class="xgrid">${opts.map(k=>face(k,(xpick?.pt||st.x.pt)===k,`data-xpt="${k}"`)).join("")}</div>
- <div><p class="lab">${LANG==="en"?pl+"'s name":pl+" neve"}</p><input type="text" id="xpn" maxlength="16" placeholder="${g==="f"?TX("Bence"):TX("Réka")}" value="${esc(xpick?.pname??st.x.pname)}"></div>`}
+ <div><p class="lab">${LL({en:pl+"'s name",sk:"Meno: "+pl,de:"Name: "+pl,hu:pl+" neve"})}</p><input type="text" id="xpn" maxlength="16" placeholder="${g==="f"?TX("Bence"):TX("Réka")}" value="${esc(xpick?.pname??st.x.pname)}"></div>`}
  ${fam!=="hazas"?`<div class="take"><b>${TX("Hamarosan!")}</b> A ${fam==="szingli"?"szingli":TX("elvált")} ${TX("történet (")}${fam==="szingli"?TX("anyu hív karácsonykor"):TX("a volt anyós hív a gyerekek karácsonya miatt")}${TX(") most készül. Addig a párkapcsolatos történet játszható.")}</div>`:""}
  
  <button class="btn main" id="xgo">${TX("Indulhat a karácsony!")}</button></div>`}
@@ -1457,8 +1457,8 @@ function houseCard(){
  const L=st.x.lvl,dz=st.x.deco.map(d=>XDECO.find(x=>x[0]===d)).filter(Boolean);
  const pos=[[12,70],[82,62],[24,30],[70,28],[48,78],[90,84]];
  if(st.x.kmode)return `<div class="panel fade xhouse"><div class="scw bbcafe"><img class="bgc" src="img/bg_gyerekszoba_tel.webp" alt="${TX("A szobád")}"></div><div class="pad"><h2 class="h2">🧸 ${TX("Az én szobám")}</h2><p style="font-size:15px">${TX("Ez a te biztonságos helyed. Itt mindig megpihenhetsz, és ide hazajöhetsz, bármi történt a suliban vagy a játszótéren. 💙")}</p></div></div>`;
- return `<div class="panel fade xhouse"><div class="xhimg"><img src="img/x/otthon_haz_tel_${L}.webp" alt="${LANG==="en"?"Your home, level "+L:"Az otthonod, "+L+". szint"}">${dz.map((d,i)=>`<span class="xdz" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${d[1]}</span>`).join("")}</div>
- <div class="pad"><h2 class="h2">${TX("Az én karácsonyi házam")}</h2><div class="xstars" aria-label="${LANG==="en"?"Level "+L+" of 5":L+". szint az 5-ből"}">${[1,2,3,4,5].map(i=>`<span class="${i<=L?"on":""}">★</span>`).join("")}</div>
+ return `<div class="panel fade xhouse"><div class="xhimg"><img src="img/x/otthon_haz_tel_${L}.webp" alt="${LL({en:"Your home, level "+L,sk:"Tvoj domov, úroveň "+L,de:"Dein Zuhause, Stufe "+L,hu:"Az otthonod, "+L+". szint"})}">${dz.map((d,i)=>`<span class="xdz" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${d[1]}</span>`).join("")}</div>
+ <div class="pad"><h2 class="h2">${TX("Az én karácsonyi házam")}</h2><div class="xstars" aria-label="${LL({en:"Level "+L+" of 5",sk:"Úroveň "+L+" z 5",de:"Stufe "+L+" von 5",hu:L+". szint az 5-ből"})}">${[1,2,3,4,5].map(i=>`<span class="${i<=L?"on":""}">★</span>`).join("")}</div>
  <p style="font-size:14px">${TX("Minden felvonás után szépülhet a házad, ha kiálltál magadért. Szenteste kigyulladhat a gyertya az ablakban. 🕯️")}</p>${dz.length?`<p style="font-size:14px">${dz.map(d=>d[1]+" "+d[2]).join(" · ")}</p>`:""}</div></div>`}
 function vXMap(){
  const W=1568,HH=2352,K="#1e2a6e",R=Math.random,Z=2.3;
@@ -1536,7 +1536,7 @@ function vXStory(){
  if(n.dream)return h+`<div class="pad seq" style="animation-delay:${((talk.length+1)*2.4+.4).toFixed(1)}s"><button class="btn main" id="xreal">${TX("Vissza a valóságba")}</button></div></div>`;
  if(n.end&&xr.act==="j")return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${xr.m.h<0?TX("Legközelebb próbáld meg te kimondani. 💙"):`<b>${TX("Szép munka!")}</b> 🔮 ${TX("Ezt te döntöd el, nem a csillagok.")}`}</p><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div>`;
  if(n.end&&xkact())return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><button class="btn main" id="xkfin">${TX("Kész!")}</button></div></div>`;
- if(n.end)return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s">${n.fin?`<p><b>${TX("Boldog karácsonyt! 🎄")}</b> ${TX("Ez volt a történet vége. A Befejezéseim között megnézheted, melyik befejezést érted el.")}</p><button class="btn main" id="xfin">${TX("A történet vége")}</button>`:`<p><b>${TX("Szép munka!")}</b> 🕊️ ${LANG==="en"?"Act "+(xr.act+1)+" ("+XACTS[xr.act].t+") is waiting for you.":"A "+(xr.act+1)+". felvonás ("+XACTS[xr.act].t+") már vár rád."}</p><button class="btn main" id="xfin">${TX("Felvonás vége")}</button>`}</div></div>`;
+ if(n.end)return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s">${n.fin?`<p><b>${TX("Boldog karácsonyt! 🎄")}</b> ${TX("Ez volt a történet vége. A Befejezéseim között megnézheted, melyik befejezést érted el.")}</p><button class="btn main" id="xfin">${TX("A történet vége")}</button>`:`<p><b>${TX("Szép munka!")}</b> 🕊️ ${LL({en:"Act "+(xr.act+1)+" ("+XACTS[xr.act].t+") is waiting for you.",sk:(xr.act+1)+". dejstvo ("+XACTS[xr.act].t+") už na Teba čaká.",de:"Akt "+(xr.act+1)+" ("+XACTS[xr.act].t+") wartet schon auf dich.",hu:"A "+(xr.act+1)+". felvonás ("+XACTS[xr.act].t+") már vár rád."})}</p><button class="btn main" id="xfin">${TX("Felvonás vége")}</button>`}</div></div>`;
  if(n.next)return h+`<div class="pad seq" style="animation-delay:${del}s"><button class="btn main" id="xnext" data-n="${fv(n.next)}">${TX("Tovább →")}</button></div></div>`;
  if(xr.practice!=null&&xr.pick!=null&&!n.dream)return h+`</div><div class="panel fade">${vXPick(n)}</div>`;
  const gd=fv(n.god),god=!gd?"":xr.god===xr.id?`<div class="bub godb fade" style="max-width:100%"><b>${DOVE} ${TX("A Szentlélek súgja")}</b><i>„${esc(gd.v)}”</i> <small>(${esc(gd.ref)})</small><br>${esc(gd.tip)}</div>`:`<button class="btn dovebtn" id="xgod">${DOVE} ${TX("Mit súg neked Isten?")}</button>`;
@@ -1573,14 +1573,14 @@ function vXEnd(){
  const m=xr.m,L=st.x.lvl;
  const free=XDECO.filter(d=>!st.x.deco.includes(d[0])).slice(0,3);
  const msg=(xr.loud||0)>=1&&m.h>=1?TX("Kiálltál magadért, de közben egyszer-kétszer elszakadt a cérna. A nyugodt hangon kimondott határ még erősebb: nem ad okot a visszatámadásra vagy a megsértődésre."):m.h>=2?TX("Kiálltál magadért, és kiabálni sem kellett hozzá. Ez nagy haladás, gratulálok!"):m.h>=1?TX("Jó úton haladsz! Egy kis határ is határ!"):TX("Ma inkább a békét választottad. Semmi baj: a galamb megmutatja, hol lehetett volna másképp.");
- return `<div class="panel fade"><div class="xhimg xlvl${xr.lvlup?" up":""}"><img src="img/x/otthon_haz_tel_${L}.webp" alt="${LANG==="en"?"Your home, level "+L:"Az otthonod, "+L+". szint"}"></div>
- <div class="pad"><h2 class="h2">${LANG==="en"?"End of Act "+(xr.act||1):(xr.act||1)+". felvonás vége"}</h2>${xr.endk?`<div class="take" style="font-size:17px"><b>${TX("🏆 Elért befejezés:")} ${XENDS.find(e=>e[0]===xr.endk)[1].replace(TX("??? (titkos)"),TX("Az após szövetsége"))}</b></div>`:""}<p><b>${TX("Az utad:")}</b> ${XPATH[xr.path]||""}</p>
+ return `<div class="panel fade"><div class="xhimg xlvl${xr.lvlup?" up":""}"><img src="img/x/otthon_haz_tel_${L}.webp" alt="${LL({en:"Your home, level "+L,sk:"Tvoj domov, úroveň "+L,de:"Dein Zuhause, Stufe "+L,hu:"Az otthonod, "+L+". szint"})}"></div>
+ <div class="pad"><h2 class="h2">${LL({en:"End of Act "+(xr.act||1),sk:"Koniec "+(xr.act||1)+". dejstva",de:"Ende von Akt "+(xr.act||1),hu:(xr.act||1)+". felvonás vége"})}</h2>${xr.endk?`<div class="take" style="font-size:17px"><b>${TX("🏆 Elért befejezés:")} ${XENDS.find(e=>e[0]===xr.endk)[1].replace(TX("??? (titkos)"),TX("Az após szövetsége"))}</b></div>`:""}<p><b>${TX("Az utad:")}</b> ${XPATH[xr.path]||""}</p>
  <div class="xmeter">${[["h",TX("Határ"),"#1f4fd8"],["b",TX("Béke"),"#2a9d8f"],["p",TX("Egység a pároddal"),"#d65b86"]].map(([k,t,c])=>`<div><span>${t}</span><i><b style="width:${Math.max(4,Math.min(100,50+m[k]*12))}%;background:${c}"></b></i></div>`).join("")}</div>
  <p>${msg}</p>
  ${xSaid()}
  ${xBator()}
- ${st.x.kmode?"":`<details style="font-size:14px"><summary>${TX("🤝 Kihez fordulhatsz?")}</summary><p style="margin:6px 0">${TX("A játék nem pótolja a segítséget. Ha otthon bántanak (szóban, testileg vagy pénzzel), nem vagy egyedül: beszélj segítő szakemberrel, lelkésszel, vagy hívd az Országos Kríziskezelő és Információs Telefonszolgálatot:")} <b>${LANG==="en"?"0808 2000 247":"06 80 20 55 20"}</b> ${TX("(ingyenes, éjjel-nappal). Lelki elsősegély:")} <b>116 123</b>${TX(". Veszélyben:")} <b>${LANG==="en"?"999 / 112":"112"}</b>.</p></details>`}
- ${xr.lvlup?(xr.picked?`<div class="take"><b>${TX("Kész! A díszed már a házadon van. 🏡")}</b></div>`:`<div class="take"><b>${LANG==="en"?"Your house got prettier! ★ Level "+L+". Choose a decoration:":"A házad szépült! ★ "+L+". szint. Válassz egy díszt:"}</b><div class="seg" style="margin-top:6px">${free.map(d=>`<button data-xdeco="${d[0]}">${d[1]} ${d[2]}</button>`).join("")}</div></div>`):xr.up?`<div class="take"><b>${TX("Ezt a felvonást már végigjátszottad, a házad szintje marad. Próbálj ki más utat!")}</b></div>`:`<div class="bub godb" style="max-width:100%"><b>${DOVE} ${TX("A galamb súgja")}</b>${(xr.act||1)===1?TX("A „Még megbeszélem a pároddal…” vagy az „Idén otthon szeretnénk lenni” válasz is ott volt. Próbáld ki legközelebb!"):TX("A kedves, de világos válasz is ott volt minden jelenetben. Próbáld ki legközelebb!")} ${TX("A házad akkor szépül, ha kiállsz magadért.")}</div>`}
+ ${st.x.kmode?"":`<details style="font-size:14px"><summary>${TX("🤝 Kihez fordulhatsz?")}</summary><p style="margin:6px 0">${TX("A játék nem pótolja a segítséget. Ha otthon bántanak (szóban, testileg vagy pénzzel), nem vagy egyedül: beszélj segítő szakemberrel, lelkésszel, vagy hívd az Országos Kríziskezelő és Információs Telefonszolgálatot:")} <b>${LL({en:"0808 2000 247",sk:"0800 212 212",de:"116 016",hu:"06 80 20 55 20"})}</b> ${TX("(ingyenes, éjjel-nappal). Lelki elsősegély:")} <b>${LL({sk:"0800 800 566",de:"0800 111 0 111",hu:"116 123"})}</b>${TX(". Veszélyben:")} <b>${LL({en:"999 / 112",de:"110 / 112",hu:"112"})}</b>.</p></details>`}
+ ${xr.lvlup?(xr.picked?`<div class="take"><b>${TX("Kész! A díszed már a házadon van. 🏡")}</b></div>`:`<div class="take"><b>${LL({en:"Your house got prettier! ★ Level "+L+". Choose a decoration:",sk:"Tvoj dom je krajší! ★ Úroveň "+L+". Vyber si ozdobu:",de:"Dein Haus ist schöner geworden! ★ Stufe "+L+". Wähle eine Dekoration:",hu:"A házad szépült! ★ "+L+". szint. Válassz egy díszt:"})}</b><div class="seg" style="margin-top:6px">${free.map(d=>`<button data-xdeco="${d[0]}">${d[1]} ${d[2]}</button>`).join("")}</div></div>`):xr.up?`<div class="take"><b>${TX("Ezt a felvonást már végigjátszottad, a házad szintje marad. Próbálj ki más utat!")}</b></div>`:`<div class="bub godb" style="max-width:100%"><b>${DOVE} ${TX("A galamb súgja")}</b>${(xr.act||1)===1?TX("A „Még megbeszélem a pároddal…” vagy az „Idén otthon szeretnénk lenni” válasz is ott volt. Próbáld ki legközelebb!"):TX("A kedves, de világos válasz is ott volt minden jelenetben. Próbáld ki legközelebb!")} ${TX("A házad akkor szépül, ha kiállsz magadért.")}</div>`}
  ${rateCard()}
  <div class="row"><button class="btn main" id="xtomap">${TX("Vissza a városkába")}</button><button class="btn" data-xact="${xr.act||1}">${TX("Újrajátszom másképp")}</button></div></div></div>`}
 
@@ -1762,7 +1762,7 @@ function vIntro(){const h=st.x.hero||"f1",ph=(st.x.pt||"m1");
  return `<div class="bbi fade"><img class="bg" src="img/bg_town_tel.webp" alt="" style="object-position:8% 50%"><div class="xsnowf">${"❄".repeat(16).split("").map((c,i)=>`<i style="left:${(i*6.3+2)%100}%;animation-delay:-${(i*0.8)%7}s;animation-duration:${7+(i%5)}s">❄</i>`).join("")}</div>
  <div class="bbt"><b>${TX("Baddie Blue")}<sup style="font-size:.4em;vertical-align:super">™</sup></b><span>${TX("Határok városa")}</span></div>
  <div class="bbh"><img class="s" src="img/x/intro_anyos.webp" alt=""><img class="m" src="img/x/intro_hos.webp" alt=""><img class="s" src="img/x/intro_apos.webp" alt=""></div>
- <div class="bbl"><button data-lang="${LANG}" class="on">${TX("▶ Kezdjük!")}</button><button data-lang="${LANG==="en"?"hu":"en"}" class="lang2">${LANG==="en"?"🇭🇺 Magyarul":"🇬🇧 In English"}</button></div></div>`}
+ <div class="bbl"><button data-lang="${LANG}" class="on">${TX("▶ Kezdjük!")}</button>${[["hu","🇭🇺 Magyarul"],["en","🇬🇧 English"],["sk","🇸🇰 Slovensky"],["de","🇩🇪 Deutsch"]].filter(x=>x[0]!==LANG&&LAVAIL.includes(x[0])).map(x=>`<button data-lang="${x[0]}" class="lang2">${x[1]}</button>`).join("")}</div></div>`}
 function render(){
  stage.classList.remove("fast");
  document.getElementById("gems").textContent=st.gems;
@@ -1810,7 +1810,7 @@ stage.addEventListener("input",e=>{if(e.target.id==="nm")draft.name=e.target.val
 document.getElementById("snd").addEventListener("click",()=>MUS.toggle());
 document.getElementById("home").addEventListener("click",()=>{if(st.x.hero||st.x.khero){screen="xmap";render()}else if(st.char){screen="map";render()}});
 
-if(LANG==="en"){document.title="Baddie Blue: City of Boundaries";const _tw=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(t&&TX(t)!==t)n.textContent=n.textContent.replace(t,TX(t))}};document.querySelectorAll("[aria-label],[title]").forEach(e=>{for(const a of["aria-label","title"]){const v=e.getAttribute(a);if(v&&TX(v)!==v)e.setAttribute(a,TX(v))}});document.querySelectorAll("body > :not(#stage):not(script)").forEach(_tw);}
+if(LANG!=="hu"){document.title=LL({en:"Baddie Blue: City of Boundaries",sk:"Baddie Blue: Mesto hraníc",de:"Baddie Blue: Stadt der Grenzen"});const _tw=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(t&&TX(t)!==t)n.textContent=n.textContent.replace(t,TX(t))}};document.querySelectorAll("[aria-label],[title]").forEach(e=>{for(const a of["aria-label","title"]){const v=e.getAttribute(a);if(v&&TX(v)!==v)e.setAttribute(a,TX(v))}});document.querySelectorAll("body > :not(#stage):not(script)").forEach(_tw);}
 render();
 }
 </script>
