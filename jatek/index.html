@@ -260,7 +260,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=64"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=65"><\/script>')})()</script>
 <script>
 {const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk","de"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Kapitel "+n,hu:n+". felvonás"});
 
@@ -856,7 +856,7 @@ const X2={
   cap:TX("Még aznap este csengetnek. Most nem telefonál: Anyós személyesen áll az ajtóban, a karján Pamacs, a kutyája. „Csak beugrottam, hoztam a receptet!”"),
   hid:x=>xkid()?TX("Ha én nem mondom meg, hogyan kell, sosem tanulod meg."):TX("Az unoka nekem jár. A testedről és a családotokról én is dönthetek."),
   talk:x=>[["mil",TX("Anyós"),TX("Jaj, ne haragudj, Pamacs csak örül neked! Mindent megszimatol.")],["think",TX("{nev}, magadban"),TX("Pamacs már a táskámban turkál… meg a frissen sült sütiben.")],["mil",TX("Anyós"),st.x.kids==="nincs"?TX("Na és mikor lesz már unoka? Pamacs is szeretne egy kis játszótársat! A te korodban nekem már kettő volt!"):(st.x.kids==="terhes"||st.x.kids==="egyterhes")&&xg()==="m"?TX("És a feleséged ugye nem dolgozik még mindig? Egy kismamának otthon a helye."):xpreg()?TX("Ugye odafigyelsz, hogy egészségesen étkezz? De ne vidd túlzásba! Alig vagy terhes, és már milyen nagy a hasad!"):st.x.kids==="egy"?TX("És mikor jön a kistestvér? Egy gyerek nem gyerek. Szegénykének senkije sincs."):TX("Ennyi gyerek mellett persze nem csoda, hogy nincs idő rendet rakni.")]],
-  card:"magan",god:XGOD.pred31,q:TX("Mit mondasz?"),hint:TX("Ez a te és a párod magánügye. Kedvesen a tudtára adhatod, mennyit szeretnél beszélni erről a témáról."),
+  card:"magan",god:XGOD.pred31,q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("Ez a te és a párod magánügye. Kedvesen a tudtára adhatod, mennyit szeretnél beszélni erről a témáról."),
   ch:[[TX("Nevetek, és gyorsan témát váltok."),TX("Elviccelem"),"lista",{b:1}],[TX("Ez a mi magánügyünk. Erről most nem szeretnék beszélni."),TX("Kedves határ"),"lista",{h:2}],[TX("És te mikor tanulod meg, mi nem tartozik rád?"),TX("Elszakad a cérna"),"lista",{h:1,b:-2}],[TX("Unoka? Persze! Már rendeltem is egyet online. Szállítási idő: kilenc hónap."),TX("Álomválasz"),"d3",null,null,1]]},
  d3:{dream:1,back:"kutya",bg:"otthon_nappali_kari",L:{w:"anyos",e:"shock"},R:{w:"you",e:"happy"},
   talk:[["you","{nev}",TX("Unoka? Persze! Már rendeltem is egyet online. Szállítási idő: kilenc hónap.")]],txt:TX("Anyós már a csomagkövetést frissítgeti. 😂 De mit mondasz tényleg?")},
@@ -1034,7 +1034,7 @@ const X4={
   cap:TX("A következő csomag puha. Kibontod… és ismerős a színe."),
   hid:TX("Amit tőled kapok, annak nincs értéke. Jó, ha ezt te is tudod."),
   talk:[["think",TX("{nev}, magadban"),TX("Ez… az a sál, amit tavaly én vettem neki. Még a kártyám is benne van.")],["mil",TX("Anyós"),TX("Szép, ugye? Ahogy megláttam, rögtön rád gondoltam!")]],
-  god:XGOD.pel151,q:TX("Mit mondasz?"),hint:TX("Nem kell titkolnod, hogy észrevetted. Humorral is lehet határt húzni."),
+  god:XGOD.pel151,q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("Nem kell titkolnod, hogy észrevetted. Humorral is lehet határt húzni."),
   ch:[[TX("Úgy teszek, mintha nem venném észre."),TX("Lenyelem"),"arany",{h:-1,b:1}],[TX("Ismerős ez a sál! Úgy látom, neked nem tetszett. Semmi baj, legközelebb megkérdezlek, mit szeretnél."),TX("Kedvesen kimondom"),"arany",{h:2,b:1}],[TX("Ezt én vettem neked tavaly. Ennyit ért?"),TX("Megsértődöm"),"arany",{h:1,b:-2}],[TX("Köszönöm! Jövőre visszaadom, aztán te megint nekem. Ez lesz a családi hagyomány!"),TX("Álomválasz"),"d3",null,null,1]]},
  d3:{dream:1,back:"sal",bg:"otthon_nappali_kari",L:{w:"anyos",e:"shock"},R:{w:"you",e:"happy"},
   talk:[["you","{nev}",TX("Jövőre visszaadom, aztán te megint nekem. Ez lesz a családi hagyomány!")]],txt:TX("A sál már most családi örökség. 😂 És élesben?")},
@@ -1050,7 +1050,7 @@ const X4={
   cap:TX("Anyós minden szögből fotózza a kicsit. Aztán gyorsan pötyögni kezd a telefonján."),
   hid:TX("A te szabályod nálam nem érvényes. Az unokám az én büszkeségem is."),
   talk:[["mil",TX("Anyós"),TX("Kész, kitettem a Facebookra! Már 23-an lájkolták. Nézd, milyen cuki! Nem baj, ugye? Nagymamaként ennyi jár.")],["think",TX("{nev}, magadban"),TX("Megbeszéltük, hogy nem teszünk ki képet a gyerekről. Már kétszer elmondtam.")]],
-  god:XGOD.mt537f,q:TX("Mit mondasz?"),hint:TX("Kérd, hogy most, előtted vegye le. A nyugodt ismétlés erősebb a veszekedésnél. Az igazi határ az, amit te állítasz fel arra az esetre, ha nem tartják be: „Ha fent marad, nem küldünk több fotót.” Ez nem fenyegetés, csak következmény. Ehhez teljes jogod van, hiszen a te gyerekedről van szó."),
+  god:XGOD.mt537f,q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("Kérd, hogy most, előtted vegye le. A nyugodt ismétlés erősebb a veszekedésnél. Az igazi határ az, amit te állítasz fel arra az esetre, ha nem tartják be: „Ha fent marad, nem küldünk több fotót.” Ez nem fenyegetés, csak következmény. Ehhez teljes jogod van, hiszen a te gyerekedről van szó."),
   ch:[[TX("Hagyom, majd úgyis lekerül…"),TX("Lenyelem"),"sajat",{h:-1,b:1}],[TX("Kérlek, most vedd le a képet. Megbeszéltük, hogy a kicsiről nem teszünk ki fotót."),TX("Nyugodt ismétlés"),"sajat",{h:2,p:1}],[TX("Ha nem veszed le, letiltalak mindenhol!"),TX("Fenyegetőzöm"),"sajat",{h:1,b:-2}],[TX("Semmi gond, én is kiteszek egy képet: rólad, ahogy épp a gyerekemet fotózod. Már 40 lájk."),TX("Álomválasz"),"fd1",null,null,1]]},
  fd1:{dream:1,back:"kfoto",bg:"otthon_nappali_kari",L:{w:"anyos",e:"shock"},R:{w:"you",e:"happy"},
   talk:[["you","{nev}",TX("Semmi gond, én is kiteszek egy képet: rólad, ahogy épp a gyerekemet fotózod. Már 40 lájk.")]],txt:TX("Anyós hirtelen nagyon fontosnak tartja a magánszférát. 😂 Na, most jöjjön a valódi válasz!")},
@@ -1066,7 +1066,7 @@ const X4={
   cap:TX("Anyós odalép hozzád, és kérdezés nélkül a pocakodra teszi a kezét. Mindkettőt."),
   hid:TX("Ez a baba az enyém is. Nekem is jogom van dönteni róla."),
   talk:[["mil",TX("Anyós"),TX("Na, hogy van az unokám? Szia, kicsim, itt a mama! Ugye utánam kapja a nevét? Ha lány, Irénke. Ha fiú, mint az apja.")],["think",TX("{nev}, magadban"),TX("Kérdezés nélkül fog meg… és már a nevet is eldöntötte?")]],
-  god:XGOD.kor619,q:TX("Mit mondasz?"),hint:TX("A pocakod a tiéd. Kedvesen, de világosan kérheted, hogy előbb kérdezzen. A nevet pedig a baba szülei választják: te és a párod."),
+  god:XGOD.kor619,q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("A pocakod a tiéd. Kedvesen, de világosan kérheted, hogy előbb kérdezzen. A nevet pedig a baba szülei választják: te és a párod."),
   ch:[[TX("Mosolygok, és hagyom. Majd később kitaláljuk, hogyan mondjuk meg neki."),TX("Lenyelem"),xPN,{h:-1,b:1}],[TX("Kérlek, előbb kérdezz meg, mielőtt megfogod a pocakom. A nevet pedig mi ketten választjuk ki."),TX("Kedves határ"),xPN,{h:2,p:1}],[TX("Ne fogdoss! És ne is reménykedj, nem Irénke lesz."),TX("Elszakad a cérna"),xPN,{h:1,b:-2}],[TX("Jó ötlet! Ha lány, Előbbkérdezz Irénke. Ha fiú, Kezeketle Béla."),TX("Álomválasz"),"pd3",null,null,1]]},
  pd3:{dream:1,back:"pnev",bg:"otthon_nappali_kari",L:{w:"anyos",e:"shock"},R:{w:"you",e:"happy"},
   talk:[["you","{nev}",TX("Jó ötlet! Ha lány, Előbbkérdezz Irénke. Ha fiú, Kezeketle Béla.")]],txt:TX("Anyós szerint a második név még átgondolandó. 😂 És élesben?")},
@@ -1341,7 +1341,7 @@ const KX1={
   hid:TX("Úgyis kicsi vagy, nem mersz szólni. Ami a tiéd, az az enyém is."),
   talk:[["mil",TX("Nővéred"),TX("Mi van? Csak kölcsönvettem! Ne csinálj már ebből ügyet.")],["think",TX("{nev}, magadban"),TX("Megint meg sem kérdezte… És tegnap a töltőmet is elvitte.")]],
   god:{ref:TX("Lukács 6:31"),v:TX("És a mint akarjátok, hogy cselekedjenek veletek az emberek, ti is akképen cselekedjetek azokkal."),tip:TX("Te is kérdezel, mielőtt elveszel valamit. Ugyanezt kérheted a tesódtól is.")},
-  q:TX("Mit mondasz?"),hint:TX("Mondd ki nyugodtan, hogy a tiéd, és mit szeretnél. Nem kell kiabálni, és nem kell sírni."),
+  q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("Mondd ki nyugodtan, hogy a tiéd, és mit szeretnél. Nem kell kiabálni, és nem kell sírni."),
   ch:[[TX("Jó, akkor tartsd meg."),TX("Hagyom"),"s1a",{h:-1}],[TX("Ez az enyém. Kérlek, kérdezz meg, mielőtt elveszed."),TX("Nyugodt határ"),"s1b",{h:2}],[TX("Kikapom a kezéből, és rákiabálok."),TX("Elszakad a cérna"),"s1c",{h:1,b:-2}],[TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre."),TX("Álomválasz"),"d1",null,null,1]]},
  d1:{dream:1,back:"s1",bg:"k_konyha",L:{w:"tesok",e:0},R:{w:"you",e:5},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:[["you","{nev}",TX("Rendben. Akkor én is kölcsönveszem a telefonodat. Egy évre.")],["mil",TX("Nővéred"),"…"]],txt:TX("Jó volt elképzelni, ugye? 😄 De nézzük, mit mondanál a valóságban!")},
@@ -1419,7 +1419,7 @@ const KX3={
   hid:TX("Ha mindenki nevet, én vagyok a menő. Ha ő elpirul, az még jobb."),
   talk:[["mil",TX("Dorka"),TX("Ez minden? Egy papírkönyvjelző és égett kalács? Én fülhallgatót vettem annak, akit húztam!")],["mil",TX("Néhány osztálytárs"),TX("Hahaha!")],["mil",TX("Dorka"),TX("Jól van már, csak vicc volt. Ne legyél már ilyen érzékeny. 😏")],["think",TX("{nev}, magadban"),TX("Mindenki engem néz. Pedig olyan szép lett…")]],
   god:{ref:TX("1Sámuel 16:7"),v:TX("Mert nem azt nézi az Isten, a mit az ember néz; mert az ember azt nézi, a mi szeme előtt van, az Úr pedig azt nézi, mi a szívben van."),tip:TX("Az ajándék értékét nem az ár adja, hanem a szív.")},
-  q:TX("Mit teszel?"),hint:TX("Nem kell bocsánatot kérned valamiért, ami szép volt. Egy rövid, nyugodt mondat elég."),
+  q:TX("Mit mondasz?"),hint:TX("Nem kell bocsánatot kérned valamiért, ami szép volt. Egy rövid, nyugodt mondat elég."),
   ch:[[TX("„Bocsi… majd délután veszek neked valami jobbat.”"),TX("Bocsánatot kérek"),"m1a",{h:-1},"Mc",null,null,null,TX("🔸 Bocsánatot kértél valamiért, ami szép volt.")],
    [TX("„Akkor add vissza, ha ilyen vagy, nem érdemled meg!”"),TX("Visszavágok"),"m1b",{h:1,b:-2},"Md",null,null,null,TX("🔸 Jogos volt a dühöd, de Dorka pont ezt akarta: most te lettél a rossz.")],
    [TX("„Ezt én csináltam neked, szívből, sokat dolgoztam rajta. Nem az ár számít.”"),TX("Nyugodtan"),"m1c",{h:2},"Ma",null,null,null,TX("✅ Ügyesen! Nyugodtan kimondtad, hogy amit csináltál, értékes.")],
@@ -1442,7 +1442,7 @@ const KX3={
   hid:TX("A tanárnő előtt kedves vagyok. A szünetben majd folytatom."),
   talk:[["mil",TX("Dorka"),TX("Na, imádkozós! Ma is megköszönöd Jézusnak az uzsonnádat? 😏")]],
   god:{ref:TX("1Péter 3:15"),v:TX("Hanem az Úr Istent szenteljétek meg a ti szívetekben; mindenkor készek levén megfelelni mindenkinek, a ki számot kér tőletek a bennetek levő reménységről, szelídséggel és félelemmel."),tip:TX("Nem kell vitatkoznod. Elég, ha nyugodtan elmondod, mi fontos neked.")},
-  q:TX("Mit teszel?"),hint:TX("A hited nem ciki. Nem kell vitatkoznod, és nem kell visszaszúrnod. Egy nyugodt mondat, és továbbmész."),
+  q:TX("Mit mondasz?"),hint:TX("A hited nem ciki. Nem kell vitatkoznod, és nem kell visszaszúrnod. Egy nyugodt mondat, és továbbmész."),
   ch:[[TX("„Hát… igazából nem is olyan fontos. Csak a mama miatt csináljuk.”"),TX("Letagadom"),"w2a",{h:-1,a:1},null,null,null,null,TX("🔸 Elhallgattad, ami fontos neked.")],
    [TX("„Legalább nálunk nem a mobilod ül az asztalnál!”"),TX("Visszaszúrok"),"w2b",{h:1,b:-2,a:2},null,null,null,null,TX("🔸 A visszaszúrástól most ő lett az áldozat, te a bántó.")],
    [TX("„Igen, mi megköszönjük az ételt Istennek. Nekem ez fontos.”"),TX("Nyugodtan, büszkén, és továbbmegyek"),"w2c",{h:2,a:3},null,null,null,null,TX("✅ Nyugodtan kimondtad, ami fontos neked, és nem maradtál egyedül.")],
@@ -1469,7 +1469,7 @@ const KX3={
   cap:TX("Csütörtök, szünet. Bence melletted ül, és viccelődik, ahogy szokott."),
   hid:TX("Csak jó viccnek szántam… remélem, nem sértettem meg."),
   talk:[["mil",TX("Bence"),TX("Na, itt jön a suli angyalkája! 😇 Már csak a glória hiányzik!")],["think",TX("{nev}, magadban"),TX("Még ő is? Pont ma?")]],
-  q:TX("Mit mondasz neki?"),hint:TX("Bence a barátod. Ha elmondod neki, mi fáj, meg fogja hallani."),
+  q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("Bence a barátod. Ha elmondod neki, mi fáj, meg fogja hallani."),
   ch:[[TX("Elfordulok, és nem szólok semmit."),TX("Hallgatok"),"t1a",{h:-1},null,null,null,null,TX("🔸 Bence nem tudhatja, mi fáj, ha nem mondod el.")],
    [TX("„Te is pont olyan vagy, mint Dorka! Hagyj békén!”"),TX("Kiabálok"),"t1b",{h:1,b:-2},null,null,null,null,TX("🔸 Dorka miatt tele volt a pohár, de Bence a barátod, nem az ellenfeled.")],
    [TX("„Bence, ez most rosszul esett. Egész héten ezzel csúfolnak.”"),TX("Kimondom"),"t1c",{h:2},null,null,null,null,TX("✅ Kedvesen szóltál, és a barátod meghallotta.")]]},
@@ -1627,18 +1627,21 @@ function houseCard(){
 
 function xPathSum(){const L=(xr.said||[]);if(!L.length)return "";return `<details class="panel pad" open style="margin:6px 0"><summary><b>🧭 ${TX("Az utad")}</b></summary><ol class="xpath">${L.map(c=>`<li>${c.g?"✅":c.l?"💥":"🫥"} ${xfill(c.t)}</li>`).join("")}</ol><p style="font-size:13px;margin:4px 0 0;opacity:.8">✅ ${TX("kimondtad")} · 🫥 ${TX("lenyelted")} · 💥 ${TX("kirobbant")}</p></details>`}
 function xFw(){let h="";for(let i=0;i<26;i++)h+=`<i style="left:${(i*37)%100}%;top:${(i*53)%70}%;background:${["#ffd34d","#ff6b9a","#7fd4ff","#a98bff","#7fe0b5"][i%5]};animation-delay:${(i%9)*0.18}s"></i>`;return `<div class="fwx" aria-hidden="true">${h}</div>`}
-async function xShare(title,bg){try{const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+async function xShare(title,bg,sub){try{const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
  const ld=src=>new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=j;im.src=src});
  const b=await ld("img/bg_"+bg+".webp");const sc=Math.max(W/b.width,H/b.height);g.drawImage(b,(W-b.width*sc)/2,(H-b.height*sc)/2,b.width*sc,b.height*sc);
  const hi=await ld(fimg("you","happy"));const hh=620,hw=hi.width*hh/hi.height;g.drawImage(hi,W-hw-20,H-hh-300,hw,hh);
  const gr=g.createLinearGradient(0,H-420,0,H);gr.addColorStop(0,"rgba(30,42,110,0)");gr.addColorStop(.35,"rgba(30,42,110,.92)");gr.addColorStop(1,"rgba(30,42,110,1)");g.fillStyle=gr;g.fillRect(0,H-420,W,420);
  try{await document.fonts.load('800 72px "Baloo 2"')}catch(e){}
  g.fillStyle="#fff";g.textAlign="center";g.font='800 74px "Baloo 2", sans-serif';g.fillText(title,W/2,H-215);
- g.font='700 44px "Baloo 2", sans-serif';g.fillStyle="#ffd34d";g.fillText(TX("Szilveszter: Az ex is ott lesz"),W/2,H-140);
+ g.font='700 44px "Baloo 2", sans-serif';g.fillStyle="#ffd34d";g.fillText(sub||TX("Szilveszter: Az ex is ott lesz"),W/2,H-140);
  g.font='600 36px "Baloo 2", sans-serif';g.fillStyle="#fff";g.fillText("Baddie Blue™ · baddieblue.eu/jatek",W/2,H-70);
  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const f=new File([blob],"baddie-blue-szilveszter.png",{type:"image/png"});
- if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:TX("Ez lett a szilveszterem a Baddie Blue-ban 🎆 baddieblue.eu/jatek")})}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:TX("Ez lett az én befejezésem a Baddie Blue-ban 💙 baddieblue.eu/jatek")})}
  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast(TX("A kép letöltve 📸"))}}catch(e){if(e&&e.name!=="AbortError")toast(TX("Most nem sikerült a megosztás."))}}
+function xEndX(n,ok,title,sub){const dv=Object.keys(xr.dv||{}).length>=2;
+ const bb=t=>`<div class="bub mentor" style="max-width:100%"><b>${TX("Baddie Blue")}</b>${t}</div>`;
+ return `${ok?"":bb(TX("Ez most nehéz volt, de nem vagy rossz ember. Minden alkalommal, amikor újra próbálod, közelebb kerülsz ahhoz a mondathoz, amit ki szeretnél mondani. Én szurkolok neked! 💪"))}${dv?bb(ok?TX("Láttam, hogy közben a galambhoz is fordultál. Istenre támaszkodni nem gyengeség, hanem erő. Ő végig ott volt veled. 🕊️"):TX("Láttam, hogy közben a galambhoz is fordultál. Ne felejtsd: nem kell egyedül cipelned. Istenre akkor is támaszkodhatsz, amikor senki más nem ért meg. 🕊️")):""}${xPathSum()}<button class="btn main" id="xshare" data-t="${esc(title)}" data-s="${esc(sub)}" data-bg="${n.bg}" style="width:100%;margin:6px 0">📸 ${TX("Megosztom a befejezésemet")}</button>${ok?xFw():""}`}
 function szOk(){return !st.x.kmode&&LANG==="hu"&&st.x.fam==="hazas"}
 function szNew(){return szOk()&&!(st.x.side&&st.x.side.sz)}
 function vXMap(){
@@ -1715,10 +1718,10 @@ function vXStory(){
  if(cm&&stp<talk.length-1)return h+`<div class="pad xstepbar"><span class="xdots">${talk.map((t,i)=>`<i class="${i<=stp?"on":""}"></i>`).join("")}</span><button class="btn main" id="xstep">${TX("Tovább ▶")}</button></div></div>`;
  if(n.card&&!n.ch)h+=xccard(n.card,del);
  if(n.dream)return h+`<div class="pad seq" style="animation-delay:${((talk.length+1)*2.4+.4).toFixed(1)}s"><button class="btn main" id="xreal">${TX("Vissza a valóságba")}</button></div></div>`;
- if(n.end&&xr.act==="sz"){st.x.szE=st.x.szE||[];if(!st.x.szE.includes(n.ek)){st.x.szE.push(n.ek);save()}return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${n.ok?`<b>${TX("Szép munka!")}</b> 🎆 ${TX("Boldog új évet!")}`:TX("Próbáld újra! A galamb és Baddie Blue segít, ha elakadsz. 💙")}</p><p style="font-size:14px">${TX("Befejezések:")} ${SZENDS.map(([k,t])=>st.x.szE.includes(k)?t:"❔").join(" · ")} (${st.x.szE.length}/4)</p>${xPathSum()}<button class="btn main" id="xshare" data-t="${esc((SZENDS.find(e=>e[0]===n.ek)||["",""])[1])}" data-bg="${n.bg}" style="width:100%;margin:6px 0">📸 ${TX("Megosztom a befejezésemet")}</button>${n.ok?xFw():""}<button class="btn" id="gozbtn" style="width:100%;margin:6px 0">📝 ${TX("Engedd ki a gőzt: írd meg, amit sosem mondanál ki")}</button><div class="row"><button class="btn" data-xside="sz">${TX("Újra")}</button><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div></div>`}
- if(n.end&&xr.act==="j")return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${xr.m.h<0?TX("Legközelebb próbáld meg te kimondani. 💙"):`<b>${TX("Szép munka!")}</b> 🔮 ${TX("Ezt te döntöd el, nem a csillagok.")}`}</p><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div>`;
+ if(n.end&&xr.act==="sz"){st.x.szE=st.x.szE||[];if(!st.x.szE.includes(n.ek)){st.x.szE.push(n.ek);save()}return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${n.ok?`<b>${TX("Szép munka!")}</b> 🎆 ${TX("Boldog új évet!")}`:TX("Próbáld újra! A galamb és Baddie Blue segít, ha elakadsz. 💙")}</p><p style="font-size:14px">${TX("Befejezések:")} ${SZENDS.map(([k,t])=>st.x.szE.includes(k)?t:"❔").join(" · ")} (${st.x.szE.length}/4)</p>${xPathSum()}<button class="btn main" id="xshare" data-t="${esc((SZENDS.find(e=>e[0]===n.ek)||["",""])[1])}" data-s="${TX("Szilveszter: Az ex is ott lesz")}" data-bg="${n.bg}" style="width:100%;margin:6px 0">📸 ${TX("Megosztom a befejezésemet")}</button>${n.ok?xFw():""}<button class="btn" id="gozbtn" style="width:100%;margin:6px 0">📝 ${TX("Engedd ki a gőzt: írd meg, amit sosem mondanál ki")}</button><div class="row"><button class="btn" data-xside="sz">${TX("Újra")}</button><button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div></div>`}
+ if(n.end&&xr.act==="j")return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><p>${xr.m.h<0?TX("Legközelebb próbáld meg te kimondani. 💙"):`<b>${TX("Szép munka!")}</b> 🔮 ${TX("Ezt te döntöd el, nem a csillagok.")}`}</p>${xEndX(n,xr.m.h>=0,xr.m.h<0?TX("🔮 Próbáld újra!"):TX("🔮 A jövőmet én döntöm el"),TX("Madame Zafira jóslatai"))}<button class="btn main" id="xjfin">${TX("Vissza a városkába")}</button></div></div>`;
  if(n.end&&xkact())return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s"><button class="btn main" id="xkfin">${TX("Kész!")}</button></div></div>`;
- if(n.end)return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s">${n.fin?`<p><b>${TX("Boldog karácsonyt! 🎄")}</b> ${TX("Ez volt a történet vége. A Befejezéseim között megnézheted, melyik befejezést érted el.")}</p><button class="btn main" id="xfin">${TX("A történet vége")}</button>`:`<p><b>${TX("Szép munka!")}</b> 🕊️ ${LL({en:"Act "+(xr.act+1)+" ("+XACTS[xr.act].t+") is waiting for you.",sk:(xr.act+1)+". dejstvo ("+XACTS[xr.act].t+") už na Teba čaká.",de:"Kapitel "+(xr.act+1)+" ("+XACTS[xr.act].t+") wartet schon auf dich.",hu:"A "+(xr.act+1)+". felvonás ("+XACTS[xr.act].t+") már vár rád."})}</p><button class="btn main" id="xfin">${TX("Felvonás vége")}</button>`}</div></div>`;
+ if(n.end)return h+`<div class="pad seq" style="border-top:3px solid var(--ink);animation-delay:${del}s">${xEndX(n,xr.m.h>=0,(xr.m.h>=0?"🌟 ":"💙 ")+XACTS[(xr.act||1)-1].t,TX("Karácsonyi túlélés")+" · "+ACT(xr.act||1))}${n.fin?`<p><b>${TX("Boldog karácsonyt! 🎄")}</b> ${TX("Ez volt a történet vége. A Befejezéseim között megnézheted, melyik befejezést érted el.")}</p><button class="btn main" id="xfin">${TX("A történet vége")}</button>`:`<p><b>${TX("Szép munka!")}</b> 🕊️ ${LL({en:"Act "+(xr.act+1)+" ("+XACTS[xr.act].t+") is waiting for you.",sk:(xr.act+1)+". dejstvo ("+XACTS[xr.act].t+") už na Teba čaká.",de:"Kapitel "+(xr.act+1)+" ("+XACTS[xr.act].t+") wartet schon auf dich.",hu:"A "+(xr.act+1)+". felvonás ("+XACTS[xr.act].t+") már vár rád."})}</p><button class="btn main" id="xfin">${TX("Felvonás vége")}</button>`}</div></div>`;
  if(n.next)return h+`<div class="pad seq" style="animation-delay:${del}s"><button class="btn main" id="xnext" data-n="${fv(n.next)}">${TX("Tovább →")}</button></div></div>`;
  if(xr.practice!=null&&xr.pick!=null&&!n.dream)return h+`</div><div class="panel fade">${vXPick(n)}</div>`;
  const gd=fv(n.god),god=!gd?"":xr.god===xr.id?`<div class="bub godb fade" style="max-width:100%"><b>${DOVE} ${TX("A Szentlélek súgja")}</b><i>„${esc(gd.v)}”</i> <small>(${esc(gd.ref)})</small><br>${esc(gd.tip)}</div>`:`<button class="btn dovebtn" id="xgod">${DOVE} ${TX("Mit súg neked Isten?")}</button>`;
@@ -1961,7 +1964,7 @@ stage.addEventListener("click",e=>{
  if(e.target.closest(".talk")){stage.classList.add("fast");return}
  {const sb=e.target.closest("[data-season]");if(sb){SEASON=sb.dataset.season;render();return}}
  const b=e.target.closest("button,.mapnode");if(!b)return;
- if(b.id==="gozbtn"){gozOpen();return}if(b.id==="xshare"){xShare(b.dataset.t,b.dataset.bg);return}if(b.id==="nwlater"){st.x.nw=st.x.nw||{};st.x.nw.sz=1;save();render();return}if(b.id==="gozisten"){gozOpen("isten");return}
+ if(b.id==="gozbtn"){gozOpen();return}if(b.id==="xshare"){xShare(b.dataset.t,b.dataset.bg,b.dataset.s);return}if(b.id==="nwlater"){st.x.nw=st.x.nw||{};st.x.nw.sz=1;save();render();return}if(b.id==="gozisten"){gozOpen("isten");return}
  if(b.dataset.xpack){const i=+b.dataset.xpack,pr=PACK_PRICE[i]||0;if(st.gems<pr){toast(`${TX("Ehhez")} ${pr} ${TX("zafír kell. Játssz, és gyűjts!")}`);return}st.gems-=pr;st.packs=st.packs||[];if(!st.packs.includes(i))st.packs.push(i);PKOPEN=i;save();render();toast(TX("Kinyitva! Ez jó befektetés volt. 💙"));return}
  if(b.classList.contains("bld")&&document.getElementById("town")?.dataset.dragged)return;
  if(b.dataset.lang){const l=b.dataset.lang;if(l!==LANG){try{localStorage.setItem("bb_lang",l)}catch(e){}location.reload();return}st.lang=l;save();screen=XNEXT||"xsetup";render();return}
