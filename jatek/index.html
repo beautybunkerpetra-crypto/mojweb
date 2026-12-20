@@ -260,7 +260,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=63"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=64"><\/script>')})()</script>
 <script>
 {const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk","de"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Kapitel "+n,hu:n+". felvonás"});
 
@@ -1213,6 +1213,7 @@ const SZ_D1=TX("Tökéletes! Akkor én is meghívom az enyémet. Ő legalább t�
 const SZ_D2=TX("Ez a sztori olyan, mint a fesztiválkarszalag: aranyos, de egyszer le kell vágni.");
 const SZ_D3=()=>szm()?TX("Féltékeny? Én? Dehogy. Csak kíváncsi vagyok, hogy Márk a cipődet hozta vissza, vagy téged akar újra hazacipelni."):TX("Féltékeny? Én? Dehogy. Csak kíváncsi vagyok, Niki most a cipőjét keresi, vagy egy új fuvart hazáig.");
 const SZ_D4=TX("Elveszem tőle mindkét poharat, egyet a páromnak adok, a másikat én iszom meg: „Köszönöm, {EX}, igazán figyelmes vagy! Boldog új évet! 🥂”");
+const SZG=ok=>Object.keys(xr.dv||{}).length>=2?[["mentor",TX("Baddie Blue"),ok?TX("És láttam, hogy közben a galambhoz is fordultál. Istenre támaszkodni nem gyengeség, hanem erő. Ő ma este is ott volt veled. 🕊️"):TX("Láttam, hogy közben a galambhoz is fordultál. Ne felejtsd: nem kell egyedül cipelned. Istenre akkor is támaszkodhatsz, amikor senki más nem ért meg. Ő ma este is veled volt. 🕊️")]]:[];
 const XSZ={
  start:{bg:"otthon_nappali",L:{w:"pt",e:"happy"},R:{w:"you",e:"worried"},
   cap:TX("December 29. Pizza, a kedvenc sorozatotok 3. évada, és a takaró, amin mindig összevesztek."),
@@ -1310,15 +1311,15 @@ const XSZ={
  s4c:{bg:"buli_tuzijatek",L:{w:"ex",e:5},C:{w:"pt",e:"happy"},R:{w:"you",e:"calm"},cap:TX("{EX} nem adja fel könnyen."),
   talk:[["mil","{EX}",TX("Jaj, ne légy már ilyen érzékeny, csak egy koccintás! 😅")],["you","{nev}",TX("Boldog új évet, {EX}.")],["pt","{P}",TX("Boldog új évet! 🎆")]],next:"e_ohaza"},
  e_front:{end:1,ek:"front",ok:1,bg:"buli_kint",L:{w:"pt",e:"happy"},R:{w:"you",e:"happy"},cap:TX("🌟 Közös front. Hazafelé a párod a kezedet fogja. A telefonodon egy értesítés: megosztotta a közös éjféli képeteket. Csak titeket kettőtöket."),
-  talk:[["pt","{P}",TX("Köszönöm, hogy szóltál. Ha nem mondod el, fel sem tűnik, hogy ez neked rosszul esik.")],["mentor",TX("Baddie Blue"),TX("Nem vádoltál, és nem is hallgattál el semmit. Egyszerűen elmondtad, mire van szükséged. Így lett a féltékenységből közelség. 💙")]]},
+  talk:()=>[...[["pt","{P}",TX("Köszönöm, hogy szóltál. Ha nem mondod el, fel sem tűnik, hogy ez neked rosszul esik.")],["mentor",TX("Baddie Blue"),TX("Nem vádoltál, és nem is hallgattál el semmit. Egyszerűen elmondtad, mire van szükséged. Így lett a féltékenységből közelség. 💙")]],...SZG(1)]},
  e_ohaza:{end:1,ek:"ohaza",ok:1,bg:"buli_kint",L:{w:"pt",e:"calm"},R:{w:"you",e:"calm"},cap:TX("💬 Őszinte hazaút. Nem lett tökéletes az este. De hazafelé a taxiban a párod megszólal."),
-  talk:[["pt","{P}",TX("Bocsi, ma este nem figyeltem rád eléggé. Ha legközelebb ilyet érzel, szólj nyugodtan hamarabb, jó?")],["you","{nev}",TX("Szólni fogok.")],["mentor",TX("Baddie Blue"),TX("Nem kell, hogy minden este tökéletes legyen. Az számít, hogy ki merted mondani, ami fáj, és volt, aki meghallgatott. És amikor beszólt, nem magyarázkodtál. Így épül a bizalom, lépésről lépésre.")]]},
+  talk:()=>[...[["pt","{P}",TX("Bocsi, ma este nem figyeltem rád eléggé. Ha legközelebb ilyet érzel, szólj nyugodtan hamarabb, jó?")],["you","{nev}",TX("Szólni fogok.")],["mentor",TX("Baddie Blue"),TX("Nem kell, hogy minden este tökéletes legyen. Az számít, hogy ki merted mondani, ami fáj, és volt, aki meghallgatott. És amikor beszólt, nem magyarázkodtál. Így épül a bizalom, lépésről lépésre.")]],...SZG(1)]},
  e_egyedul:{end:1,ek:"egyedul",bg:"buli_kint",L:{w:"zsofi",e:2},R:{w:"you",e:"sad"},cap:TX("🌙 Egyedül. Ház előtt, éjfélkor. Hó, utcai lámpa, fent tűzijáték. A telefonod rezeg: egy „BÚÉK! 🎆” a családi csoportból. Aztán nyílik az ajtó: Zsófi jön ki, egy pléddel és két bögre forralt borral."),
-  talk:[["mil",TX("Zsófi"),TX("Láttam, mi ment bent. Nem vagy hisztis, én is észrevettem, miről van szó. Minden bulin ezt csinálja.")],["pt","{P}",TX("Hát itt vagy? Már mindenhol kerestelek!")],["mentor",TX("Baddie Blue"),TX("Jó, hogy kimentél levegőzni, ez megvédett. De ami bántott, az bent maradt. Zsófi látta, hogy nem képzelődtél, és ez jólesik. Csak a párod attól még nem tudja, mire lett volna szükséged: ezt neked kell elmondanod neki. Próbáld újra! Ha elakadsz, a galamb és én segítünk.")],["mentor",TX("Baddie Blue"),TX("És még valami: Zsófi ott ült melletted a hóban. Ez is számít. Nem vagy egyedül, akkor sem, ha annak érzed. 💙")]]},
+  talk:()=>[...[["mil",TX("Zsófi"),TX("Láttam, mi ment bent. Nem vagy hisztis, én is észrevettem, miről van szó. Minden bulin ezt csinálja.")],["pt","{P}",TX("Hát itt vagy? Már mindenhol kerestelek!")],["mentor",TX("Baddie Blue"),TX("Jó, hogy kimentél levegőzni, ez megvédett. De ami bántott, az bent maradt. Zsófi látta, hogy nem képzelődtél, és ez jólesik. Csak a párod attól még nem tudja, mire lett volna szükséged: ezt neked kell elmondanod neki. Próbáld újra! Ha elakadsz, a galamb és én segítünk.")],["mentor",TX("Baddie Blue"),TX("És még valami: Zsófi ott ült melletted a hóban. Ez is számít. Nem vagy egyedül, akkor sem, ha annak érzed. 💙")]],...SZG(0)]},
  e_nagy0:{bg:"buli_kint",R:{w:"you",e:"sad"},cap:TX("Kiviharzol a ház elé, és hívsz egy taxit. Fent durrog a tűzijáték, bent tovább szól a zene."),
   talk:[["think",TX("{nev}, magadban"),TX("Tizenkét perc, mire ideér. Ez lesz életem leghosszabb tizenkét perce.")]],next:"e_nagy"},
  e_nagy:{end:1,ek:"nagy",bg:"otthon_nappali",L:{w:"ex",e:1,phone:1},C:{w:"pt",e:"worried"},R:{w:"you",e:"sad"},cap:TX("💥 Nagy jelenet. Egyedül mentél haza taxival, a párod csak hajnalban ért haza. Másnap reggel a kanapén ültök, egymáshoz sem szóltok. Az Insta-sztorikban mindenki az éjfélt posztolja, a csoportchatben viszont rólad szól a történet. A párod telefonja rezeg."),
-  talk:()=>[["phone","{EX}",szm()?TX("Remélem, jól van. 💪"):TX("Remélem, jól van. 💔")],["pt","{P}",TX("{EX} írt. Kérdezi, hogy vagy.")],["think",TX("{nev}, magadban"),TX("Kérdezi, hogy vagyok. Pont ő.")],["mentor",TX("Baddie Blue"),TX("Nem te vagy a rossz ember. Amit éreztél, valódi volt. Csak a kiabálás után már mindenki a jelenetről beszél, és senki sem arról, ami neked fájt.")],["mentor",TX("Baddie Blue"),TX("És tudod mit? Egy rossz szilveszter nem jelent rossz kapcsolatot, és téged sem tesz rossz emberré. Ma még elmondhatod a párodnak, mi bántott: nyugodtan, egy kávé mellett. Az új év még csak egynapos. 💙")],["mentor",TX("Baddie Blue"),TX("Ha szeretnéd, próbáljuk újra: ha egy mondattal korábban szólsz, nem kell kiabálni. Én itt vagyok, és szurkolok neked! 💪")]]}};
+  talk:()=>[["phone","{EX}",szm()?TX("Remélem, jól van. 💪"):TX("Remélem, jól van. 💔")],["pt","{P}",TX("{EX} írt. Kérdezi, hogy vagy.")],["think",TX("{nev}, magadban"),TX("Kérdezi, hogy vagyok. Pont ő.")],["mentor",TX("Baddie Blue"),TX("Nem te vagy a rossz ember. Amit éreztél, valódi volt. Csak a kiabálás után már mindenki a jelenetről beszél, és senki sem arról, ami neked fájt.")],["mentor",TX("Baddie Blue"),TX("És tudod mit? Egy rossz szilveszter nem jelent rossz kapcsolatot, és téged sem tesz rossz emberré. Ma még elmondhatod a párodnak, mi bántott: nyugodtan, egy kávé mellett. Az új év még csak egynapos. 💙")],["mentor",TX("Baddie Blue"),TX("Ha szeretnéd, próbáljuk újra: ha egy mondattal korábban szólsz, nem kell kiabálni. Én itt vagyok, és szurkolok neked! 💪")],...SZG(0)]}};
 const SZENDS=[["front",TX("🌟 Közös front")],["ohaza",TX("💬 Őszinte hazaút")],["egyedul",TX("🌙 Egyedül")],["nagy",TX("💥 Nagy jelenet")]];
 function xInsta(){return `<div class="xinsta"><div class="xih"><b>📸 ${xfill("{EX}")}</b><span>…</span></div><div class="xiph"><img src="${fimg("ex",2)}" alt=""><img src="${fimg("pt","happy")}" alt=""></div><div class="xif"><b>♥ 23</b> ${TX("régi szép idők 🔥 #szilveszter")}</div></div>`}
 
@@ -1874,13 +1875,13 @@ function xClick(b){
  if(b.id==="xnext"){xr.h.push({id:xr.id,m:Object.assign({},xr.m),f:xr.f,path:xr.path});if(xnode().flag&&!xr.f)xr.f=xnode().flag;xr.id=b.dataset.n;render();return 1}
  if(b.id==="xreal"){xr.h.push({id:xr.id,m:Object.assign({},xr.m),f:xr.f,path:xr.path});xr.id=xnode().back;render();return 1}
  if(b.id==="xback"){const p=xr.h.pop();if(p){Object.assign(xr,{id:p.id,m:p.m,f:p.f,path:p.path,god:null,hint:null});if(xr.said&&p.sn!=null){xr.said.length=p.sn;xr.sub=p.sub;xr.loud=p.loud}}render();return 1}
- if(b.id==="xgod"){xr.god=xr.id;render();stage.classList.add("fast");return 1}
+ if(b.id==="xgod"){xr.god=xr.id;xr.dv=xr.dv||{};xr.dv[xr.id]=1;render();stage.classList.add("fast");return 1}
  if(b.id==="xcardok"){st.x.card1=1;save();const c=document.getElementById("xcpop");if(c)c.remove();return 1}
  if(b.id==="xseen"){xr.seen[xr.id]=1;render();window.scrollTo(0,0);return 1}
  if(b.id==="xfbok"){xr.fbAck=xr.id;render();window.scrollTo(0,0);return 1}
  if(b.id==="xpcok"){xr.pcAck=xr.id;st.x.card1=1;save();render();window.scrollTo(0,0);return 1}
  if(b.id==="xstep"){xr.step=(xr.step|0)+1;render();return 1}
- if(b.dataset.xpop){xr.pop=b.dataset.xpop;xr.popId=xr.id;const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
+ if(b.dataset.xpop){xr.pop=b.dataset.xpop;xr.popId=xr.id;if(xr.pop==="god"){xr.dv=xr.dv||{};xr.dv[xr.id]=1}const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
  if(b.id==="xpopx"){xr.pop=null;const y=window.scrollY;render();stage.classList.add("fast");window.scrollTo(0,y);return 1}
  if(b.id==="xhid"){xr.hidOn=xr.id;render();stage.classList.add("fast");return 1}
  if(b.id==="xhint"){xr.hint=xr.id;render();stage.classList.add("fast");return 1}
