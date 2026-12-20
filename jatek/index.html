@@ -260,7 +260,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=59"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=60"><\/script>')})()</script>
 <script>
 {const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk","de"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Kapitel "+n,hu:n+". felvonás"});
 
@@ -1227,8 +1227,10 @@ const XSZ={
   talk:[["you","{nev}",SZ_D1],["pt","{P}","…","suttog"]],txt:TX("Jólesett, ugye? 😄 A valóságban a humor jó, ha nyit, és nem szúr. Nézzük a valódi mondatot!")},
  s1a:{bg:"otthon_nappali",L:{w:"pt",e:"happy"},R:{w:"you",e:"sad"},
   talk:[["pt","{P}",TX("Szuper! Örülök, hogy ilyen lazán veszed.")],["think",TX("{nev}, magadban"),TX("Lazán. Persze. Már gyakorolom a „jaj, de jó látni téged” mosolyomat.")]],next:"s2pre"},
- s1b:{bg:"otthon_nappali",L:{w:"pt",e:"shock"},R:{w:"you",e:"angry"},cap:TX("Egész este nem beszéltek. Másnap reggel a „jó reggelt” üzenetedre csak annyi jön: látta. 31-én végül mégis együtt indultok. A kocsiban csak a rádió beszél."),
-  talk:[["pt","{P}",TX("Ez most komoly?")],["think",TX("{nev}, magadban"),TX("Nem így akartam. Csak nem akarom, hogy megint kimaradjak.")]],next:"s2pre"},
+ s1b:{bg:"otthon_nappali",L:{w:"pt",e:"shock"},R:{w:"you",e:"angry"},
+  talk:[["pt","{P}","…","suttog"],["think",TX("{nev}, magadban"),TX("Nem így akartam. Csak nem akarom, hogy megint kimaradjak.")]],next:"s1b2"},
+ s1b2:{bg:"otthon_nappali",L:{w:"pt",e:"sad"},R:{w:"you",e:"sad"},cap:TX("A párod nem szól semmit. Szótlanul nézitek tovább a sorozatot. Másnap reggel a „jó reggelt” üzenetedre csak annyi jön: látta. 31-én végül mégis együtt indultok. A kocsiban csak a rádió beszél."),
+  talk:[["think",TX("{nev}, magadban"),TX("Ez lesz életem leghosszabb szilvesztere.")]],next:"s2pre"},
  s1c:{bg:"otthon_nappali",L:{w:"pt",e:"calm"},R:{w:"you",e:"calm"},
   talk:[["pt","{P}",TX("Tavaly miatt?")],["you","{nev}",TX("Igen. Kimaradtam. Nem azt kérem, hogy ne menjünk, hanem hogy együtt töltsük az estét.")],["pt","{P}",TX("Oké. Együtt megyünk, együtt jövünk, és éjfélkor melletted leszek. Áll az alku?")],["you","{nev}",TX("Áll az alku! 💙")]],next:"s2pre"},
  s2pre:{bg:"buli_nappali",L:{w:"zsofi",e:1},C:{w:"pt",e:"happy"},R:{w:"you",e:"calm"},
