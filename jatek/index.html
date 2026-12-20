@@ -260,7 +260,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=60"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=61"><\/script>')})()</script>
 <script>
 {const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk","de"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Kapitel "+n,hu:n+". felvonás"});
 
@@ -1242,7 +1242,7 @@ const XSZ={
   talk:()=>szm()?[["mil","{EX}",TX("Szia! Ugyanolyan csinos vagy, mint a gimiben. Emlékszel a Szigeten, amikor a sárban elhagytad a cipődet, és a hátamon vittelek a sátorig? 😂")],["pt","{P}",TX("Ne is mondd! Mezítláb a sárban…")],["mil","{EX}",TX("…és közben végig azt kiabáltad, hogy ez életed legjobb napja! Megvan még a videó, várj!")],["think",TX("{nev}, magadban"),TX("Ott állok mellettük, mint egy kabátfogas. Egy kabátfogas, akinek viszont nincs ekkora bicepsze.")]]
    :[["mil","{EX}",TX("Szia! Nem változtál semmit, ugyanúgy nézel ki, mint a gimiben. Emlékszel a Szigeten, amikor a sárban elhagytam a cipőmet, és a hátadon vittél a sátorig? 😂")],["pt","{P}",TX("Ne is mondd! Mezítláb a sárban…")],["mil","{EX}",TX("…és közben végig azt kiabáltam, hogy ez életem legjobb napja! Megvan még a videó, várj!")],["think",TX("{nev}, magadban"),TX("Ott állok mellettük, mint egy kabátfogas. A Szigetet én csak az ő képeikről ismerem.")]],
   god:{ref:TX("Ézsaiás 43:4"),v:TX("Mivelhogy drága voltál szemeimben, becsültté lettél, és én szerettelek."),tip:TX("Akkor is értékes vagy, ha ma este más van a középpontban.")},
-  q:TX("Mit teszel?"),hint:TX("Amikor ketten csak a közös múltjukról mesélnek, aki nem volt ott, kimarad. Ezért nem kell megküzdened. Elég, ha te is bekapcsolódsz a beszélgetésbe."),
+  q:TX("Mit mondasz, vagy mit teszel?"),hint:TX("Amikor ketten csak a közös múltjukról mesélnek, aki nem volt ott, kimarad. Ezért nem kell megküzdened. Elég, ha te is bekapcsolódsz a beszélgetésbe."),
   ch:[[TX("Csendben félreállok, és a telefonomat nézem."),TX("Lenyelem"),"s2a",{h:-1},null,null,null,null,TX("A telefon menedék, de közben láthatatlanná tesz. Pedig ugyanúgy oda tartozol, mint ők.")],
    [TX("Ó, de jó, folytassátok csak a múltidézést, én majd szólok, ha eljutottatok a jelenig."),TX("Visszaszúrok"),"s2b",{h:1,b:-2},null,null,null,null,TX("Értem, miért csúszott ki. Csak a gúny miatt már mindenki rád figyel, nem arra, hogy kimaradtál.")],
    [TX("Hú, ezt a történetet még nem hallottam! És mi lett a cipővel? Mi tavaly nyáron a Balatonon…"),TX("Visszalépek a körbe"),"s2c",{h:2,p:1},null,null,null,null,TX("✅ Szép volt! Nem harcoltál, nem húzódtál vissza, egyszerűen beléptél a beszélgetésbe. A közös múlt nem a tiéd, de a jelen már igen.")],
@@ -1255,7 +1255,7 @@ const XSZ={
   talk:[["mil","{EX}",TX("Jaj, bocsi, nem akartam…")],["think",TX("{nev}, magadban"),TX("{P} zavartan néz rám. Most én lettem a rossz hangulat okozója.")]],next:"insta"},
  s2c:{bg:"buli_nappali",L:{w:"ex",e:1},C:{w:"pt",e:"happy"},R:{w:"you",e:"calm"},
   talk:[["mil","{EX}",TX("Jaj, ezt úgysem értenéd, ott kellett volna lenni! 😅")],["you","{nev}",TX("Lehet. Akkor majd mesélsz róla máskor. Szóval, mi tavaly nyáron a Balatonon…")],["pt","{P}",TX("Ja, a Balaton! Mondd el, amikor a kacsa ellopta a lángosodat!")]],
-  cap:TX("{EX} elengedi a párod karját, és odébb megy a pulthoz."),next:"insta"},
+  cap:TX("{EX} egy pillanatra elhallgat, aztán még egyszer próbálkozik."),next:"insta"},
  insta:{bg:"buli_nappali",insta:1,R:{w:"you",e:"shock"},
   cap:TX("22:47. Rezeg a telefonod. Instagram: a párodat megjelölték egy fotón. {EX} posztolta, és már 23-an lájkolták, köztük a közös barátaitok is."),
   hid:TX("Ha mindenki látja, kihez tartozom, te nem tudsz mit mondani anélkül, hogy kicsinyesnek tűnj."),
@@ -1283,7 +1283,7 @@ const XSZ={
    [SZ_D3(),TX("Álomválasz"),"s3d",null,null,1]]},
  s3d:{dream:1,back:"s3",bg:"buli_konyha",L:{w:"pt",e:"shock"},R:{w:"you",e:"happy"},cap:TX("Álomjelenet. Ezt most csak elképzeled…"),
   talk:()=>[["you","{nev}",SZ_D3()],["pt","{P}","…","suttog"]],txt:TX("Haha, ez csípett! 😄 Most nézzük azt a mondatot, ami nem a másikról szól, hanem rólad.")},
- s3a:{bg:"buli_konyha",L:{w:"pt",e:"happy"},R:{w:"you",e:"sad"},cap:TX("Visszamentek. {EX} már várja a következő sztorival."),
+ s3a:{bg:"buli_konyha",L:{w:"pt",e:"happy"},R:{w:"you",e:"sad"},
   talk:[["pt","{P}",TX("Tudtam, hogy te vagy a legjobb.")],["think",TX("{nev}, magadban"),TX("Akkor miért érzem magam a legrosszabbul?")]],next:"s4"},
  s3b:{bg:"buli_konyha",L:{w:"zsofi",e:3},R:{w:"you",e:"angry"},cap:TX("A hangod felmegy, a nappaliban elhallgat a zene. A párod kimegy a konyhából."),
   talk:[["mil",TX("Zsófi"),TX("Minden oké, srácok?")],["think",TX("{nev}, magadban"),TX("Nem. Semmi sem oké. És most még mindenki hallotta is.")]],next:"s4"},
