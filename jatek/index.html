@@ -244,7 +244,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
 .xstepbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.xdots{display:flex;gap:6px}.xdots i{width:10px;height:10px;border-radius:50%;background:#d9d4ea}.xdots i.on{background:#4c7bd6}
 .pack .bub{font-size:15px;line-height:1.45}.pack p{font-size:15px}.pack{border-top:1px dashed #0002;padding:6px 0}.pack>summary{font-weight:800;cursor:pointer}.pkh{margin:14px 0 4px;font-size:16px}.pkl{padding-left:20px;margin:6px 0}.pkl li{margin:4px 0}.pkt{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.pkt td{border:1px solid #0002;padding:6px;vertical-align:top}.pkt td:first-child{font-style:italic;width:45%}
 .goz{position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.gozbox{background:#fffaf2;border-radius:18px;padding:16px;max-width:460px;width:100%;position:relative;max-height:95vh;overflow:auto}.gozbox .bub{font-size:16px;line-height:1.45}.gozx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px}.gozpaper{margin:10px 0;transition:all 1.4s ease}.gozpaper textarea{width:100%;box-sizing:border-box;font:16px/1.5 Georgia,serif;padding:12px;border:1px solid #d8c9a8;border-radius:8px;background:repeating-linear-gradient(#fffdf6 0 27px,#e9e1cc 27px 28px)}.go-burn{animation:gzburn 1.5s forwards}.go-fly{animation:gzfly 1.5s forwards}.go-bin{animation:gzbin 1.5s forwards}@keyframes gzburn{40%{filter:sepia(1) saturate(4) hue-rotate(-20deg);transform:scale(.97)}100%{filter:sepia(1) brightness(.2);opacity:0;transform:scale(.6) translateY(-40px)}}@keyframes gzfly{100%{transform:translateY(-110vh) rotate(-8deg);opacity:.2}}@keyframes gzbin{50%{transform:scale(.4) rotate(220deg);border-radius:50%}100%{transform:scale(.05) rotate(540deg) translateY(300px);opacity:0}}
-.xinsta{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(-3deg);width:46%;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;font:600 12px/1.3 "Baloo 2";z-index:3}.xinsta .xih{display:flex;justify-content:space-between;padding:4px 8px;border-bottom:2px solid #eee}.xinsta .xiph{display:flex;background:linear-gradient(135deg,#ffd6e8,#ffe9c7)}.xinsta .xiph img{width:50%;height:auto;object-fit:cover}.xinsta .xif{padding:4px 8px}.x3 .xf{height:36%;max-width:36%}.x3 .xf.l{left:-3%}.x3 .xf.r{right:-3%}.x3 .xf.c{height:38%;max-width:36%;z-index:1}.x3 .xbar{top:8px!important;bottom:auto!important}</style>
+.xinsta{position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(-3deg);width:46%;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;font:600 12px/1.3 "Baloo 2";z-index:3}.xinsta .xih{display:flex;justify-content:space-between;padding:4px 8px;border-bottom:2px solid #eee}.xinsta .xiph{display:flex;background:linear-gradient(135deg,#ffd6e8,#ffe9c7)}.xinsta .xiph img{width:50%;height:auto;object-fit:cover}.xinsta .xif{padding:4px 8px}.x3 .xf{height:36%;max-width:36%}.x3 .xf.l{left:-3%}.x3 .xf.r{right:-3%}.x3 .xf.c{height:38%;max-width:36%;z-index:1}.x3 .xbar{top:8px!important;bottom:auto!important}.gozbig{width:100%;margin:8px 0;font-size:18px;padding:14px}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d2350">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -260,7 +260,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=57"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=58"><\/script>')})()</script>
 <script>
 {const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk","de"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Kapitel "+n,hu:n+". felvonás"});
 
@@ -604,6 +604,7 @@ function vIsten(){
  const got=st.x.verses||{},keys=Object.keys(got),all=allVerseRefs();keys.forEach(k=>all.add(k));const left=Math.max(0,all.size-keys.length);
  return `<div class="panel fade isten"><div class="scw bbcafe"><img class="bgc" src="img/bg_isten_belso.webp" alt=""></div><div class="istenh"><h2 class="h2">🕊️ ${TX("Isten háza")}</h2><p>${TX("Itt gyűlnek össze az igék, amelyeket a játék közben kaptál. Olvasd el őket bármikor, amikor erőt szeretnél.")}</p><small>${keys.length} / ${all.size} ${TX("ige")}</small></div></div>
  <button class="btn" id="tomap" style="align-self:flex-start">${TX("← Vissza a városkába")}</button>
+ ${st.x&&st.x.kmode?"":`<button class="btn main gozbig" id="gozisten">🙏 ${TX("Írd le Istennek, ami bánt")}</button>`}
  <div class="list">${keys.map(k=>`<div class="panel pad istenv"><b>${esc(k)}</b><i>„${esc(got[k].v)}”</i>${got[k].tip?`<p>${esc(got[k].tip)}</p>`:""}</div>`).join("")}
  ${left?`<div class="panel pad istenv lock"><b>🔒 ${left} ${TX("ige még vár rád")}</b><p>${TX("Játssz tovább, és minden új jelenetben kaphatsz egy újat.")}</p></div>`:""}</div>`}
 function vMentor(){
@@ -624,30 +625,31 @@ function bbPacks(){const own=st.packs||[];return PACKS.map(([ic,t,b],i)=>{const 
  if(open)return `<details class="pack"${PKOPEN===i?" open":""}><summary>${ic} ${t}${pr?` <small style="font-weight:600;opacity:.7">· ✓ ${TX("a tiéd")}</small>`:""}</summary>${b()}</details>`;
  return `<details class="pack"><summary>🔒 ${ic} ${t} <small style="font-weight:600;opacity:.7">· ${pr} ${TX("zafír")}</small></summary><p style="font-size:15px">${TX("Ezt a csomagot a játékban gyűjtött zafírjaidért nyithatod ki. Egyszer nyitod ki, és utána mindig a tiéd marad.")}</p><button class="btn main" data-xpack="${i}">💎 ${TX("Kinyitom")} · ${pr} ${TX("zafír")}</button><small style="display:block;margin-top:6px">${TX("Most ennyi zafírod van:")} ${st.gems}</small></details>`}).join("")}
 
-function gozOpen(){if(st.x&&st.x.kmode)return;document.getElementById("goz")?.remove();
+function gozOpen(mode){if(st.x&&st.x.kmode)return;const GI=mode==="isten";document.getElementById("goz")?.remove();
  const who=[["anyos",TX("Anyósomnak")],["fonok",TX("A főnökömnek")],["ex",TX("Az exemnek")],["anya",TX("Anyámnak")],["mas",TX("Valaki másnak")]];
  const d=document.createElement("div");d.id="goz";d.className="goz";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
  d.innerHTML=`<div class="gozbox"><button class="gozx" aria-label="${TX("Bezárás")}">✕</button>
- <h2 class="h2">📝 ${TX("Engedd ki a gőzt!")}</h2>
+ ${GI?`<h2 class="h2">🙏 ${TX("Írd le Istennek, ami bánt")}</h2>
+ <p>${TX("Istennek mindent elmondhatsz, úgy, ahogy van. Nem kell szépen fogalmaznod, ő így is érti. A levelet nem mentjük el, és nem küldjük sehova: csak köztetek marad.")}</p>`:`<h2 class="h2">📝 ${TX("Engedd ki a gőzt!")}</h2>
  <p>${TX("Írd meg neki azt, amit sosem mernél szemtől szembe kimondani. Senki nem olvassa el: nem mentjük el, és nem küldjük el sehova. Csak neked szól.")}</p>
- <p class="lab">${TX("Kinek írsz?")}</p><div class="seg gozwho">${who.map(([k,l])=>`<button data-gw="${k}">${l}</button>`).join("")}</div>
- <p class="lab">${TX("Mennyire forr most benned? (1–10)")} <b id="gozv1">7</b></p><input type="range" min="1" max="10" value="7" id="gozr1" style="width:100%">
- <div class="gozpaper" id="gozp"><textarea id="gozt" rows="7" maxlength="4000" placeholder="${TX("Kedves …, most végre elmondom…")}"></textarea></div>
+ <p class="lab">${TX("Kinek írsz?")}</p><div class="seg gozwho">${who.map(([k,l])=>`<button data-gw="${k}">${l}</button>`).join("")}</div>`}
+ <p class="lab">${GI?TX("Mennyire nehéz most a szíved? (1–10)"):TX("Mennyire forr most benned? (1–10)")} <b id="gozv1">7</b></p><input type="range" min="1" max="10" value="7" id="gozr1" style="width:100%">
+ <div class="gozpaper" id="gozp"><textarea id="gozt" rows="7" maxlength="4000" placeholder="${GI?TX("Uram, most elmondom neked…"):TX("Kedves …, most végre elmondom…")}"></textarea></div>
  <p class="gozlock" style="font-size:13px;opacity:.75;margin:4px 0 8px">🔒 ${TX("A szöveg csak ezen a képernyőn létezik. Ha bezárod, eltűnik.")}</p>
- <div class="seg gozact"><button data-ga="burn">🔥 ${TX("Elégetem")}</button><button data-ga="fly">🎈 ${TX("Elengedem")}</button><button data-ga="bin">🗑️ ${TX("Összegyűröm")}</button></div>
- <div id="gozafter" hidden><div class="bub mentor" style="max-width:100%"><b>Baddie Blue</b>${TX("Jobb? 💙 Ami benned volt, most kint van. Ha egyszer élőben is el akarod mondani, a kávézóban segítek nyugodt, határozott mondatokat találni.")}</div>
- <p class="lab">${TX("És most mennyire forr benned?")} <b id="gozv2">4</b></p><input type="range" min="1" max="10" value="4" id="gozr2" style="width:100%"><p id="gozdiff" style="font-weight:700"></p>
- <button class="btn main gozok" style="width:100%">${TX("Kész, megkönnyebbültem")}</button></div></div>`;
+ <div class="seg gozact">${GI?`<button data-ga="fly">🕊️ ${TX("Istenre bízom")}</button>`:`<button data-ga="burn">🔥 ${TX("Elégetem")}</button><button data-ga="fly">🎈 ${TX("Elengedem")}</button><button data-ga="bin">🗑️ ${TX("Összegyűröm")}</button>`}</div>
+ <div id="gozafter" hidden>${GI?`<div class="panel pad istenv"><b>${TX("1Péter 5:7")}</b><i>„${TX("Minden gondotokat ő reá vessétek, mert néki gondja van reátok.")}”</i><p>${TX("Nem kell egyedül cipelned. Amit leírtál, most már nála van.")}</p></div>`:`<div class="bub mentor" style="max-width:100%"><b>Baddie Blue</b>${TX("Jobb? 💙 Ami benned volt, most kint van. Ha egyszer élőben is el akarod mondani, a kávézóban segítek nyugodt, határozott mondatokat találni.")}</div>`}
+ <p class="lab">${GI?TX("És most mennyire nehéz a szíved?"):TX("És most mennyire forr benned?")} <b id="gozv2">4</b></p><input type="range" min="1" max="10" value="4" id="gozr2" style="width:100%"><p id="gozdiff" style="font-weight:700"></p>
+ <button class="btn main gozok" style="width:100%">${GI?TX("Ámen. Köszönöm 💙"):TX("Kész, megkönnyebbültem")}</button></div></div>`;
  document.body.appendChild(d);
  const $=s=>d.querySelector(s),close=()=>{const ta=$("#gozt");if(ta)ta.value="";d.remove()};
  $(".gozx").onclick=close;d.addEventListener("click",e=>{if(e.target===d)close()});
  d.querySelectorAll("[data-gw]").forEach(b=>b.onclick=()=>{d.querySelectorAll("[data-gw]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
  $("#gozr1").oninput=e=>$("#gozv1").textContent=e.target.value;
- const upd=()=>{const a=+$("#gozr1").value,b=+$("#gozr2").value;$("#gozv2").textContent=b;$("#gozdiff").textContent=b<a?`${TX("Lement")} ${a-b} ${TX("fokot. Szép munka! 🌬️")}`:TX("Semmi baj. Néha többször kell kiengedni. Gyere vissza bármikor.")};
+ const upd=()=>{const a=+$("#gozr1").value,b=+$("#gozr2").value;$("#gozv2").textContent=b;$("#gozdiff").textContent=b<a?(GI?`${TX("Könnyebb lett a szíved")} ${a-b} ${TX("fokkal. 🕊️")}`:`${TX("Lement")} ${a-b} ${TX("fokot. Szép munka! 🌬️")}`):TX("Semmi baj. Néha többször kell kiengedni. Gyere vissza bármikor.")};
  $("#gozr2").oninput=upd;
  d.querySelectorAll("[data-ga]").forEach(b=>b.onclick=()=>{const ta=$("#gozt");if(!ta.value.trim()){toast(TX("Előbb írj valamit, akár csak egy mondatot. 🙂"));return}
   const p=$("#gozp");p.classList.add("go-"+b.dataset.ga);d.querySelector(".gozact").style.display="none";d.querySelector(".gozlock").style.display="none";
-  setTimeout(()=>{ta.value="";p.remove();$("#gozafter").hidden=false;upd();const day=new Date().toDateString();if(st.gozDay!==day){st.gozDay=day;st.gems+=1;save();toast(TX("+1 zafír a gőzkiengedésért"))}},1500)});
+  setTimeout(()=>{ta.value="";p.remove();$("#gozafter").hidden=false;upd();const day=new Date().toDateString();if(st.gozDay!==day){st.gozDay=day;st.gems+=1;save();toast(GI?TX("+1 zafír 🕊️"):TX("+1 zafír a gőzkiengedésért"))}},1500)});
  $(".gozok").onclick=()=>{close();render()};
  setTimeout(()=>$("#gozt")?.focus(),300)}
 function bbCafe(){
@@ -660,10 +662,10 @@ function bbCafe(){
   [TX("Mielőtt válaszolsz"),3,`<p>${TX("1. Állj meg egy pillanatra. 2. Vegyél egy mély levegőt. 3. Kérdezd meg magadtól: mit szeretnék valójában? 4. Válaszolj röviden és kedvesen, vagy kérj időt: „Átgondolom, és szólok.”")}</p>`]];
  const exs=EXS.map(([t,need,body])=>acts>=need?`<details><summary>🧘 ${t}</summary>${body}</details>`:`<div class="bblock">🔒 ${t} <small>· ${LL({en:"unlocks after Act "+need,sk:"otvorí sa po "+need+". dejstve",de:"ab Kapitel "+need,hu:need+". felvonás után nyílik"})}</small></div>`).join("");
  const crd=cards.length?cards.map(c=>XCARDS[c]?`<details><summary>🃏 ${XCARDS[c].t}</summary><p>${XCARDS[c].d}</p><div class="take"><b>${TX("Határ-mondat")}</b><q>${XCARDS[c].s}</q></div></details>`:"").join(""):`<p style="font-size:14px">${TX("Még nincs kártyád. Játszd végig az 1. felvonást!")}</p>`;
- return `<details class="panel pad bbsec" open><summary>🌱 ${TX("Az én fejlődésem")}</summary><div class="bub mentor" style="max-width:100%"><b>${TX("Baddie Blue")}</b>${msg}</div><div class="bbstats">${stat("🎄",TX("felvonás"),acts+"/5")}${stat("🏆",TX("befejezés"),ends+"/6")}${stat("🃏",TX("kártya"),cards.length)}${stat("🕊️",TX("ige"),vs+"/"+va)}${stat("🏡",TX("házad"),"★".repeat(lv))}</div>${X.path&&XPATH[X.path]?`<p style="font-size:14px;margin:6px 0 0">${TX("Az utolsó utad:")} <b>${esc(XPATH[X.path])}</b></p>`:""}</details>
+ return `${X.kmode?"":`<button class="btn main gozbig" id="gozbtn">📝 ${TX("Engedd ki a gőzt: írd meg, amit sosem mondanál ki")}</button>`}<details class="panel pad bbsec" open><summary>🌱 ${TX("Az én fejlődésem")}</summary><div class="bub mentor" style="max-width:100%"><b>${TX("Baddie Blue")}</b>${msg}</div><div class="bbstats">${stat("🎄",TX("felvonás"),acts+"/5")}${stat("🏆",TX("befejezés"),ends+"/6")}${stat("🃏",TX("kártya"),cards.length)}${stat("🕊️",TX("ige"),vs+"/"+va)}${stat("🏡",TX("házad"),"★".repeat(lv))}</div>${X.path&&XPATH[X.path]?`<p style="font-size:14px;margin:6px 0 0">${TX("Az utolsó utad:")} <b>${esc(XPATH[X.path])}</b></p>`:""}</details>
  <details class="panel pad bbsec"><summary>🃏 ${TX("Megszerzett kártyáim")} · ${cards.length}</summary>${crd}</details>
  <details class="panel pad bbsec"><summary>🧘 ${TX("Gyakorlatok")} · ${EXS.filter(e=>acts>=e[1]).length}/${EXS.length}</summary>${exs}</details>
- ${X.kmode?"":`<button class="btn" id="gozbtn" style="width:100%;margin:8px 0">📝 ${TX("Engedd ki a gőzt: írd meg, amit sosem mondanál ki")}</button>`}
+ 
  ${X.kmode?"":`<details class="panel pad bbsec"><summary>🎒 ${TX("Segítség-csomagok")}</summary><p style="font-size:14px;margin:0 0 8px">${TX("Kidolgozott technikák arra az esetre, ha a határ-mondat nem elég.")}</p><div class="list">${bbPacks()}</div></details>`}
  <details class="panel pad bbsec"><summary>💬 ${TX("Baddie Blue tanácsai")}</summary><div class="list">${FAQC.filter(c=>FAQ.some(f=>f[2]===c[0])).map(c=>`<details class="faqcat"><summary><b>${c[1]}</b></summary><div class="list">${FAQ.filter(f=>f[2]===c[0]).map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></details>`).join("")}</div></details>
  ${X.kmode?"":`<div class="panel pad bbsec" style="opacity:.7;font-weight:700">🛍️ ${TX("Bolt")} <small>· ${TX("hamarosan: a könyv és új történetek")}</small></div>`}`}
@@ -1937,7 +1939,7 @@ stage.addEventListener("click",e=>{
  if(e.target.closest(".talk")){stage.classList.add("fast");return}
  {const sb=e.target.closest("[data-season]");if(sb){SEASON=sb.dataset.season;render();return}}
  const b=e.target.closest("button,.mapnode");if(!b)return;
- if(b.id==="gozbtn"){gozOpen();return}
+ if(b.id==="gozbtn"){gozOpen();return}if(b.id==="gozisten"){gozOpen("isten");return}
  if(b.dataset.xpack){const i=+b.dataset.xpack,pr=PACK_PRICE[i]||0;if(st.gems<pr){toast(`${TX("Ehhez")} ${pr} ${TX("zafír kell. Játssz, és gyűjts!")}`);return}st.gems-=pr;st.packs=st.packs||[];if(!st.packs.includes(i))st.packs.push(i);PKOPEN=i;save();render();toast(TX("Kinyitva! Ez jó befektetés volt. 💙"));return}
  if(b.classList.contains("bld")&&document.getElementById("town")?.dataset.dragged)return;
  if(b.dataset.lang){const l=b.dataset.lang;if(l!==LANG){try{localStorage.setItem("bb_lang",l)}catch(e){}location.reload();return}st.lang=l;save();screen=XNEXT||"xsetup";render();return}
