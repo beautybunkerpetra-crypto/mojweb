@@ -260,7 +260,7 @@ body{background:radial-gradient(circle at 20% 0,#34408f,#1d2350 60%)}
   <p class="small"><span>Baddie Blue™ · </span>A zafírt játékkal gyűjtöd, valódi pénzes vásárlás nincs. · <a href="/privacy/" style="color:inherit">Adatvédelem</a></p>
 </div>
 <div class="toast" id="toast"></div>
-<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=65"><\/script>')})()</script>
+<script>(function(){var l="hu";try{l=localStorage.getItem("bb_lang")||"hu"}catch(e){}if(l==="en"||l==="sk"||l==="de")document.write('<script src="'+l+'.js?v=66"><\/script>')})()</script>
 <script>
 {const LANG=(()=>{try{return (l=>["en","sk","de"].includes(l)?l:"hu")(localStorage.getItem("bb_lang"))}catch(e){return "hu"}})();const TXD=LANG==="en"?window.BB_EN:LANG==="sk"?window.BB_SK:LANG==="de"?window.BB_DE:null;const TX=s=>TXD&&Object.prototype.hasOwnProperty.call(TXD,s)?TXD[s]:s;const LL=o=>o[LANG]!==undefined?o[LANG]:o.hu;const LAVAIL=["hu","en","sk","de"];document.documentElement.lang=LANG;const ACT=n=>LL({en:"Act "+n,sk:n+". dejstvo",de:"Kapitel "+n,hu:n+". felvonás"});
 
@@ -2002,6 +2002,9 @@ document.getElementById("home").addEventListener("click",()=>{if(st.x.hero||st.x
 if(LANG!=="hu"){document.title=LL({en:"Baddie Blue: City of Boundaries",sk:"Baddie Blue: Mesto asertivity",de:"Baddie Blue: Stadt der Grenzen"});const _tw=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(t&&TX(t)!==t)n.textContent=n.textContent.replace(t,TX(t))}};document.querySelectorAll("[aria-label],[title]").forEach(e=>{for(const a of["aria-label","title"]){const v=e.getAttribute(a);if(v&&TX(v)!==v)e.setAttribute(a,TX(v))}});document.querySelectorAll("body > :not(#stage):not(script)").forEach(_tw);}
 render();
 }
+
+;(function(){try{if(st&&st.x&&st.x.kmode)return;if(document.getElementById("cfb"))return;const e=document.createElement("script");e.id="cfb";e.defer=true;e.src="https://static.cloudflareinsights.com/beacon.min.js";e.setAttribute("data-cf-beacon",'{"token":"269373f12677444ea7c97b2d7515291a"}');document.body.appendChild(e);
+ if(st&&st.x&&!st.x.pv1){st.x.pv1=1;save();setTimeout(()=>toast(TX("Frissítettük az adatvédelmi tájékoztatót: névtelen látogatottsági statisztikát mérünk, sütik nélkül.")),2500)}}catch(err){}})();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
